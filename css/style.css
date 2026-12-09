@@ -507,7 +507,7 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .addon-card p{margin:0;}
 .addon-price{margin:0;font-size:1.7rem;font-weight:300;color:var(--text);white-space:nowrap;letter-spacing:.04em;}
 .addon-price .pkg-was{color:var(--muted);margin-right:.3em;text-decoration-thickness:2px;}
-.addon-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.addon-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;}
 .side .cart{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:-8px 0 20px;display:grid;gap:6px;font-size:.92rem;}
 .side .cart div{display:flex;justify-content:space-between;gap:12px;}
 .side .cart .cart-total{font-weight:600;color:var(--accent);padding-top:6px;border-top:1px dashed var(--line);}

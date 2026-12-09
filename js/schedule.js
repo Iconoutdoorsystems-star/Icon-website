@@ -151,7 +151,6 @@
     renderAddons();
   });
   $('addonYes').addEventListener('click', () => { startDateStep(); });
-  $('addonNo').addEventListener('click', () => { state.addons = []; startDateStep(); });
   // Lighting build from lighting-builder.html (an estimate, not paid online).
   const buildOf = () => {
     if (state.packageId !== 'build') return null;
