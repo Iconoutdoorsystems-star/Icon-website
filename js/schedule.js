@@ -71,7 +71,7 @@
     const i = pkg(); if (!i) return null;
     const lines = [];
     // Fixed price (repair call-out) or a deposit (maintenance) is paid online.
-    const dep = typeof i.p.price !== 'number' && typeof i.p.deposit === 'number';
+    const dep = typeof i.p.deposit === 'number';
     const fixed = typeof i.p.price === 'number' || dep;
     lines.push([dep ? `${i.p.name} deposit` : i.p.name, dep ? i.p.deposit : fixed ? i.p.price : i.p.startingAt]);
     const a = addonOf();

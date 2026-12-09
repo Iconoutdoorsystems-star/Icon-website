@@ -29,7 +29,7 @@
   const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
   const price = (p) => {
     if (typeof p.deposit === 'number' && typeof p.price !== 'number') return `${money(p.deposit)} <span class="pkg-dep">deposit</span>`;
-    if (typeof p.price === 'number') return `${typeof p.listPrice === 'number' ? `<s class="pkg-was">${money(p.listPrice)}</s> ` : ''}${money(p.price)}`;
+    if (typeof p.price === 'number') return `${typeof p.listPrice === 'number' ? `<s class="pkg-was">${money(p.listPrice)}</s> ` : ''}${money(p.price)}${typeof p.deposit === 'number' ? `<span class="pkg-dep-line">${money(p.deposit)} to book</span>` : ''}`;
     return typeof p.startingAt === 'number' ? `Starting at ${money(p.startingAt)}` : 'Custom quote';
   };
 

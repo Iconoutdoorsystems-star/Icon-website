@@ -532,3 +532,5 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .pkg-grid.single .pkg .pkg-meta .pkg-price{font-size:clamp(1.9rem,2.8vw,2.4rem);}
 .pkg-grid.single .pkg .pkg-meta .pkg-was{font-size:1em;}
 .pkg-price .pkg-dep{font-size:.45em;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:.3em;}
+.pkg-price .pkg-dep-line{display:block;flex-basis:100%;font-size:.42em;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+.pkg-grid.single .pkg .pkg-meta .pkg-price{flex-wrap:wrap;}

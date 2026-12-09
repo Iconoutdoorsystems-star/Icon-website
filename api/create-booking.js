@@ -57,12 +57,14 @@ module.exports = async (req, res) => {
   // Repair call-outs have a fixed price and can carry an inspection add-on.
   const addon = body.addon === true && found.addon ? found.addon : null;
   // Paid online: a fixed price (repair call-out) or a deposit (maintenance).
-  const isDeposit = typeof pkg.price !== 'number' && typeof pkg.deposit === 'number';
-  const base = typeof pkg.price === 'number' ? pkg.price : isDeposit ? pkg.deposit : null;
+  const isDeposit = typeof pkg.deposit === 'number';
+  const base = isDeposit ? pkg.deposit : typeof pkg.price === 'number' ? pkg.price : null;
   const fixed = base !== null;
   const total = fixed ? base + (addon ? addon.price : 0) : pkg.startingAt;
   const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
-  const priceLabel = isDeposit ? 'Deposit (rest due when the job is done)' : fixed ? 'Price' : 'Starting price';
+  const priceLabel = isDeposit
+    ? `Deposit${typeof pkg.price === 'number' ? ` (package ${money(pkg.price)}, ${money(pkg.price - pkg.deposit)} due when the job is done)` : ' (rest due when the job is done)'}`
+    : fixed ? 'Price' : 'Starting price';
   const priceText = fixed ? money(base) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
   const addonText = addon ? `${addon.name} (${money(addon.price)})` : 'None';
   const totalText = fixed ? money(total) : priceText;

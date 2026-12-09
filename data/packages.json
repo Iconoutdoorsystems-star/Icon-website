@@ -70,7 +70,7 @@
             {
               "id": "1",
               "name": "Yearly light care",
-              "startingAt": null,
+              "startingAt": 599,
               "includes": [
                 "We deep clean every light",
                 "We oil the parts",
@@ -82,7 +82,9 @@
                 "We come once a year"
               ],
               "deposit": 200,
-              "fine": "Pay $200 now to book. Pay the rest when we finish."
+              "fine": "Pay $200 now to book. Pay the other $399 when we finish.",
+              "price": 599,
+              "listPrice": 899
             }
           ]
         }
