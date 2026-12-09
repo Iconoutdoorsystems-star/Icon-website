@@ -19,6 +19,7 @@
   const typeIds = Object.keys(svc.types);
   const type = typeIds.includes(q.get('type')) ? q.get('type') : typeIds[0];
   const t = svc.types[type];
+  if (t.builder) { location.replace(t.builder); return; }
 
   document.body.setAttribute('data-service', service);
   back.href = service + '.html';

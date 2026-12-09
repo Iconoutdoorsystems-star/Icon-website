@@ -1,0 +1,866 @@
+{
+  "_readme": "Lighting build-your-estimate page (lighting-builder.html). Prices are per item, installed, in dollars. PLACEHOLDER PRICES: replace with Icon's real prices. Tiers show top to bottom in this order (most expensive first). Each brand has 30 slots. To add a product photo, put the image in assets/img/lights/ and set \"photo\" to its path (e.g. \"assets/img/lights/b-spot-1.jpg\"). Change \"name\", \"blurb\" and \"price\" to the real product. Wire, the connection kit, transformers and upgrades are in \"extras\" (shown in that order under the brands).",
+  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
+  "tiers": [
+    {
+      "id": "brilliance",
+      "brand": "Brilliance",
+      "collection": "Signature Collection",
+      "tagline": "The finest landscape light made. Solid brass, hand-finished, and built to outlast your home.",
+      "fixtures": [
+        {
+          "id": "b-spot-1",
+          "type": "spot",
+          "name": "Spotlight · Style 1",
+          "blurb": "Lights up trees and walls",
+          "price": 325,
+          "photo": ""
+        },
+        {
+          "id": "b-spot-2",
+          "type": "spot",
+          "name": "Spotlight · Style 2",
+          "blurb": "Lights up trees and walls",
+          "price": 345,
+          "photo": ""
+        },
+        {
+          "id": "b-spot-3",
+          "type": "spot",
+          "name": "Spotlight · Style 3",
+          "blurb": "Lights up trees and walls",
+          "price": 365,
+          "photo": ""
+        },
+        {
+          "id": "b-spot-4",
+          "type": "spot",
+          "name": "Spotlight · Style 4",
+          "blurb": "Lights up trees and walls",
+          "price": 385,
+          "photo": ""
+        },
+        {
+          "id": "b-spot-5",
+          "type": "spot",
+          "name": "Spotlight · Style 5",
+          "blurb": "Lights up trees and walls",
+          "price": 405,
+          "photo": ""
+        },
+        {
+          "id": "b-path-1",
+          "type": "path",
+          "name": "Path light · Style 1",
+          "blurb": "Lights your walkways",
+          "price": 365,
+          "photo": ""
+        },
+        {
+          "id": "b-path-2",
+          "type": "path",
+          "name": "Path light · Style 2",
+          "blurb": "Lights your walkways",
+          "price": 385,
+          "photo": ""
+        },
+        {
+          "id": "b-path-3",
+          "type": "path",
+          "name": "Path light · Style 3",
+          "blurb": "Lights your walkways",
+          "price": 405,
+          "photo": ""
+        },
+        {
+          "id": "b-path-4",
+          "type": "path",
+          "name": "Path light · Style 4",
+          "blurb": "Lights your walkways",
+          "price": 425,
+          "photo": ""
+        },
+        {
+          "id": "b-path-5",
+          "type": "path",
+          "name": "Path light · Style 5",
+          "blurb": "Lights your walkways",
+          "price": 445,
+          "photo": ""
+        },
+        {
+          "id": "b-flood-1",
+          "type": "flood",
+          "name": "Flood light · Style 1",
+          "blurb": "Washes a wide area in light",
+          "price": 345,
+          "photo": ""
+        },
+        {
+          "id": "b-flood-2",
+          "type": "flood",
+          "name": "Flood light · Style 2",
+          "blurb": "Washes a wide area in light",
+          "price": 365,
+          "photo": ""
+        },
+        {
+          "id": "b-flood-3",
+          "type": "flood",
+          "name": "Flood light · Style 3",
+          "blurb": "Washes a wide area in light",
+          "price": 385,
+          "photo": ""
+        },
+        {
+          "id": "b-flood-4",
+          "type": "flood",
+          "name": "Flood light · Style 4",
+          "blurb": "Washes a wide area in light",
+          "price": 405,
+          "photo": ""
+        },
+        {
+          "id": "b-flood-5",
+          "type": "flood",
+          "name": "Flood light · Style 5",
+          "blurb": "Washes a wide area in light",
+          "price": 425,
+          "photo": ""
+        },
+        {
+          "id": "b-well-1",
+          "type": "well",
+          "name": "Well light · Style 1",
+          "blurb": "Sits in the ground, shines up",
+          "price": 395,
+          "photo": ""
+        },
+        {
+          "id": "b-well-2",
+          "type": "well",
+          "name": "Well light · Style 2",
+          "blurb": "Sits in the ground, shines up",
+          "price": 415,
+          "photo": ""
+        },
+        {
+          "id": "b-well-3",
+          "type": "well",
+          "name": "Well light · Style 3",
+          "blurb": "Sits in the ground, shines up",
+          "price": 435,
+          "photo": ""
+        },
+        {
+          "id": "b-well-4",
+          "type": "well",
+          "name": "Well light · Style 4",
+          "blurb": "Sits in the ground, shines up",
+          "price": 455,
+          "photo": ""
+        },
+        {
+          "id": "b-well-5",
+          "type": "well",
+          "name": "Well light · Style 5",
+          "blurb": "Sits in the ground, shines up",
+          "price": 475,
+          "photo": ""
+        },
+        {
+          "id": "b-wall-1",
+          "type": "wall",
+          "name": "Wall light · Style 1",
+          "blurb": "Lights steps and low walls",
+          "price": 295,
+          "photo": ""
+        },
+        {
+          "id": "b-wall-2",
+          "type": "wall",
+          "name": "Wall light · Style 2",
+          "blurb": "Lights steps and low walls",
+          "price": 315,
+          "photo": ""
+        },
+        {
+          "id": "b-wall-3",
+          "type": "wall",
+          "name": "Wall light · Style 3",
+          "blurb": "Lights steps and low walls",
+          "price": 335,
+          "photo": ""
+        },
+        {
+          "id": "b-wall-4",
+          "type": "wall",
+          "name": "Wall light · Style 4",
+          "blurb": "Lights steps and low walls",
+          "price": 355,
+          "photo": ""
+        },
+        {
+          "id": "b-wall-5",
+          "type": "wall",
+          "name": "Wall light · Style 5",
+          "blurb": "Lights steps and low walls",
+          "price": 375,
+          "photo": ""
+        },
+        {
+          "id": "b-down-1",
+          "type": "down",
+          "name": "Down light · Style 1",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 345,
+          "photo": ""
+        },
+        {
+          "id": "b-down-2",
+          "type": "down",
+          "name": "Down light · Style 2",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 365,
+          "photo": ""
+        },
+        {
+          "id": "b-down-3",
+          "type": "down",
+          "name": "Down light · Style 3",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 385,
+          "photo": ""
+        },
+        {
+          "id": "b-down-4",
+          "type": "down",
+          "name": "Down light · Style 4",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 405,
+          "photo": ""
+        },
+        {
+          "id": "b-down-5",
+          "type": "down",
+          "name": "Down light · Style 5",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 425,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "fx",
+      "brand": "FX Luminaire",
+      "collection": "Designer Collection",
+      "tagline": "Designer-grade light with pro-level precision. The pick of top landscape designers.",
+      "fixtures": [
+        {
+          "id": "f-spot-1",
+          "type": "spot",
+          "name": "Spotlight · Style 1",
+          "blurb": "Lights up trees and walls",
+          "price": 265,
+          "photo": ""
+        },
+        {
+          "id": "f-spot-2",
+          "type": "spot",
+          "name": "Spotlight · Style 2",
+          "blurb": "Lights up trees and walls",
+          "price": 285,
+          "photo": ""
+        },
+        {
+          "id": "f-spot-3",
+          "type": "spot",
+          "name": "Spotlight · Style 3",
+          "blurb": "Lights up trees and walls",
+          "price": 305,
+          "photo": ""
+        },
+        {
+          "id": "f-spot-4",
+          "type": "spot",
+          "name": "Spotlight · Style 4",
+          "blurb": "Lights up trees and walls",
+          "price": 325,
+          "photo": ""
+        },
+        {
+          "id": "f-spot-5",
+          "type": "spot",
+          "name": "Spotlight · Style 5",
+          "blurb": "Lights up trees and walls",
+          "price": 345,
+          "photo": ""
+        },
+        {
+          "id": "f-path-1",
+          "type": "path",
+          "name": "Path light · Style 1",
+          "blurb": "Lights your walkways",
+          "price": 295,
+          "photo": ""
+        },
+        {
+          "id": "f-path-2",
+          "type": "path",
+          "name": "Path light · Style 2",
+          "blurb": "Lights your walkways",
+          "price": 315,
+          "photo": ""
+        },
+        {
+          "id": "f-path-3",
+          "type": "path",
+          "name": "Path light · Style 3",
+          "blurb": "Lights your walkways",
+          "price": 335,
+          "photo": ""
+        },
+        {
+          "id": "f-path-4",
+          "type": "path",
+          "name": "Path light · Style 4",
+          "blurb": "Lights your walkways",
+          "price": 355,
+          "photo": ""
+        },
+        {
+          "id": "f-path-5",
+          "type": "path",
+          "name": "Path light · Style 5",
+          "blurb": "Lights your walkways",
+          "price": 375,
+          "photo": ""
+        },
+        {
+          "id": "f-flood-1",
+          "type": "flood",
+          "name": "Flood light · Style 1",
+          "blurb": "Washes a wide area in light",
+          "price": 285,
+          "photo": ""
+        },
+        {
+          "id": "f-flood-2",
+          "type": "flood",
+          "name": "Flood light · Style 2",
+          "blurb": "Washes a wide area in light",
+          "price": 305,
+          "photo": ""
+        },
+        {
+          "id": "f-flood-3",
+          "type": "flood",
+          "name": "Flood light · Style 3",
+          "blurb": "Washes a wide area in light",
+          "price": 325,
+          "photo": ""
+        },
+        {
+          "id": "f-flood-4",
+          "type": "flood",
+          "name": "Flood light · Style 4",
+          "blurb": "Washes a wide area in light",
+          "price": 345,
+          "photo": ""
+        },
+        {
+          "id": "f-flood-5",
+          "type": "flood",
+          "name": "Flood light · Style 5",
+          "blurb": "Washes a wide area in light",
+          "price": 365,
+          "photo": ""
+        },
+        {
+          "id": "f-well-1",
+          "type": "well",
+          "name": "Well light · Style 1",
+          "blurb": "Sits in the ground, shines up",
+          "price": 325,
+          "photo": ""
+        },
+        {
+          "id": "f-well-2",
+          "type": "well",
+          "name": "Well light · Style 2",
+          "blurb": "Sits in the ground, shines up",
+          "price": 345,
+          "photo": ""
+        },
+        {
+          "id": "f-well-3",
+          "type": "well",
+          "name": "Well light · Style 3",
+          "blurb": "Sits in the ground, shines up",
+          "price": 365,
+          "photo": ""
+        },
+        {
+          "id": "f-well-4",
+          "type": "well",
+          "name": "Well light · Style 4",
+          "blurb": "Sits in the ground, shines up",
+          "price": 385,
+          "photo": ""
+        },
+        {
+          "id": "f-well-5",
+          "type": "well",
+          "name": "Well light · Style 5",
+          "blurb": "Sits in the ground, shines up",
+          "price": 405,
+          "photo": ""
+        },
+        {
+          "id": "f-wall-1",
+          "type": "wall",
+          "name": "Wall light · Style 1",
+          "blurb": "Lights steps and low walls",
+          "price": 245,
+          "photo": ""
+        },
+        {
+          "id": "f-wall-2",
+          "type": "wall",
+          "name": "Wall light · Style 2",
+          "blurb": "Lights steps and low walls",
+          "price": 265,
+          "photo": ""
+        },
+        {
+          "id": "f-wall-3",
+          "type": "wall",
+          "name": "Wall light · Style 3",
+          "blurb": "Lights steps and low walls",
+          "price": 285,
+          "photo": ""
+        },
+        {
+          "id": "f-wall-4",
+          "type": "wall",
+          "name": "Wall light · Style 4",
+          "blurb": "Lights steps and low walls",
+          "price": 305,
+          "photo": ""
+        },
+        {
+          "id": "f-wall-5",
+          "type": "wall",
+          "name": "Wall light · Style 5",
+          "blurb": "Lights steps and low walls",
+          "price": 325,
+          "photo": ""
+        },
+        {
+          "id": "f-down-1",
+          "type": "down",
+          "name": "Down light · Style 1",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 285,
+          "photo": ""
+        },
+        {
+          "id": "f-down-2",
+          "type": "down",
+          "name": "Down light · Style 2",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 305,
+          "photo": ""
+        },
+        {
+          "id": "f-down-3",
+          "type": "down",
+          "name": "Down light · Style 3",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 325,
+          "photo": ""
+        },
+        {
+          "id": "f-down-4",
+          "type": "down",
+          "name": "Down light · Style 4",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 345,
+          "photo": ""
+        },
+        {
+          "id": "f-down-5",
+          "type": "down",
+          "name": "Down light · Style 5",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 365,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "lp",
+      "brand": "Landscape Products",
+      "collection": "Classic Collection",
+      "tagline": "Warm, beautiful light built to last, at a price that feels too good to be true.",
+      "fixtures": [
+        {
+          "id": "l-spot-1",
+          "type": "spot",
+          "name": "Spotlight · Style 1",
+          "blurb": "Lights up trees and walls",
+          "price": 195,
+          "photo": ""
+        },
+        {
+          "id": "l-spot-2",
+          "type": "spot",
+          "name": "Spotlight · Style 2",
+          "blurb": "Lights up trees and walls",
+          "price": 215,
+          "photo": ""
+        },
+        {
+          "id": "l-spot-3",
+          "type": "spot",
+          "name": "Spotlight · Style 3",
+          "blurb": "Lights up trees and walls",
+          "price": 235,
+          "photo": ""
+        },
+        {
+          "id": "l-spot-4",
+          "type": "spot",
+          "name": "Spotlight · Style 4",
+          "blurb": "Lights up trees and walls",
+          "price": 255,
+          "photo": ""
+        },
+        {
+          "id": "l-spot-5",
+          "type": "spot",
+          "name": "Spotlight · Style 5",
+          "blurb": "Lights up trees and walls",
+          "price": 275,
+          "photo": ""
+        },
+        {
+          "id": "l-path-1",
+          "type": "path",
+          "name": "Path light · Style 1",
+          "blurb": "Lights your walkways",
+          "price": 215,
+          "photo": ""
+        },
+        {
+          "id": "l-path-2",
+          "type": "path",
+          "name": "Path light · Style 2",
+          "blurb": "Lights your walkways",
+          "price": 235,
+          "photo": ""
+        },
+        {
+          "id": "l-path-3",
+          "type": "path",
+          "name": "Path light · Style 3",
+          "blurb": "Lights your walkways",
+          "price": 255,
+          "photo": ""
+        },
+        {
+          "id": "l-path-4",
+          "type": "path",
+          "name": "Path light · Style 4",
+          "blurb": "Lights your walkways",
+          "price": 275,
+          "photo": ""
+        },
+        {
+          "id": "l-path-5",
+          "type": "path",
+          "name": "Path light · Style 5",
+          "blurb": "Lights your walkways",
+          "price": 295,
+          "photo": ""
+        },
+        {
+          "id": "l-flood-1",
+          "type": "flood",
+          "name": "Flood light · Style 1",
+          "blurb": "Washes a wide area in light",
+          "price": 205,
+          "photo": ""
+        },
+        {
+          "id": "l-flood-2",
+          "type": "flood",
+          "name": "Flood light · Style 2",
+          "blurb": "Washes a wide area in light",
+          "price": 225,
+          "photo": ""
+        },
+        {
+          "id": "l-flood-3",
+          "type": "flood",
+          "name": "Flood light · Style 3",
+          "blurb": "Washes a wide area in light",
+          "price": 245,
+          "photo": ""
+        },
+        {
+          "id": "l-flood-4",
+          "type": "flood",
+          "name": "Flood light · Style 4",
+          "blurb": "Washes a wide area in light",
+          "price": 265,
+          "photo": ""
+        },
+        {
+          "id": "l-flood-5",
+          "type": "flood",
+          "name": "Flood light · Style 5",
+          "blurb": "Washes a wide area in light",
+          "price": 285,
+          "photo": ""
+        },
+        {
+          "id": "l-well-1",
+          "type": "well",
+          "name": "Well light · Style 1",
+          "blurb": "Sits in the ground, shines up",
+          "price": 245,
+          "photo": ""
+        },
+        {
+          "id": "l-well-2",
+          "type": "well",
+          "name": "Well light · Style 2",
+          "blurb": "Sits in the ground, shines up",
+          "price": 265,
+          "photo": ""
+        },
+        {
+          "id": "l-well-3",
+          "type": "well",
+          "name": "Well light · Style 3",
+          "blurb": "Sits in the ground, shines up",
+          "price": 285,
+          "photo": ""
+        },
+        {
+          "id": "l-well-4",
+          "type": "well",
+          "name": "Well light · Style 4",
+          "blurb": "Sits in the ground, shines up",
+          "price": 305,
+          "photo": ""
+        },
+        {
+          "id": "l-well-5",
+          "type": "well",
+          "name": "Well light · Style 5",
+          "blurb": "Sits in the ground, shines up",
+          "price": 325,
+          "photo": ""
+        },
+        {
+          "id": "l-wall-1",
+          "type": "wall",
+          "name": "Wall light · Style 1",
+          "blurb": "Lights steps and low walls",
+          "price": 175,
+          "photo": ""
+        },
+        {
+          "id": "l-wall-2",
+          "type": "wall",
+          "name": "Wall light · Style 2",
+          "blurb": "Lights steps and low walls",
+          "price": 195,
+          "photo": ""
+        },
+        {
+          "id": "l-wall-3",
+          "type": "wall",
+          "name": "Wall light · Style 3",
+          "blurb": "Lights steps and low walls",
+          "price": 215,
+          "photo": ""
+        },
+        {
+          "id": "l-wall-4",
+          "type": "wall",
+          "name": "Wall light · Style 4",
+          "blurb": "Lights steps and low walls",
+          "price": 235,
+          "photo": ""
+        },
+        {
+          "id": "l-wall-5",
+          "type": "wall",
+          "name": "Wall light · Style 5",
+          "blurb": "Lights steps and low walls",
+          "price": 255,
+          "photo": ""
+        },
+        {
+          "id": "l-down-1",
+          "type": "down",
+          "name": "Down light · Style 1",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 205,
+          "photo": ""
+        },
+        {
+          "id": "l-down-2",
+          "type": "down",
+          "name": "Down light · Style 2",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 225,
+          "photo": ""
+        },
+        {
+          "id": "l-down-3",
+          "type": "down",
+          "name": "Down light · Style 3",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 245,
+          "photo": ""
+        },
+        {
+          "id": "l-down-4",
+          "type": "down",
+          "name": "Down light · Style 4",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 265,
+          "photo": ""
+        },
+        {
+          "id": "l-down-5",
+          "type": "down",
+          "name": "Down light · Style 5",
+          "blurb": "Hangs in trees like moonlight",
+          "price": 285,
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "title": "Wire and connections",
+      "tagline": "Heavy-duty low-voltage cable, buried out of sight, plus the kit to connect it all.",
+      "items": [
+        {
+          "id": "w-250",
+          "type": "wire",
+          "name": "250 ft spool",
+          "blurb": "Small yards",
+          "price": 189,
+          "photo": ""
+        },
+        {
+          "id": "w-500",
+          "type": "wire",
+          "name": "500 ft spool",
+          "blurb": "Most homes",
+          "price": 349,
+          "photo": ""
+        },
+        {
+          "id": "w-1000",
+          "type": "wire",
+          "name": "1000 ft spool",
+          "blurb": "Big properties",
+          "price": 649,
+          "photo": ""
+        },
+        {
+          "id": "k-bundle",
+          "type": "kit",
+          "name": "Wire nuts + tape bundle",
+          "blurb": "Waterproof wire nuts and electrical tape, one pack",
+          "price": 49,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "title": "Transformers",
+      "tagline": "Powers your lights and turns them on and off by themselves.",
+      "items": [
+        {
+          "id": "t-150",
+          "type": "transformer",
+          "name": "150 watt",
+          "blurb": "Up to about 15 lights",
+          "price": 495,
+          "photo": ""
+        },
+        {
+          "id": "t-300",
+          "type": "transformer",
+          "name": "300 watt",
+          "blurb": "Up to about 30 lights",
+          "price": 695,
+          "photo": ""
+        },
+        {
+          "id": "t-600",
+          "type": "transformer",
+          "name": "600 watt",
+          "blurb": "Up to about 60 lights",
+          "price": 995,
+          "photo": ""
+        },
+        {
+          "id": "t-900",
+          "type": "transformer",
+          "name": "900 watt",
+          "blurb": "Up to about 90 lights",
+          "price": 1295,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "title": "Upgrades",
+      "tagline": "Little extras that make your lights even better.",
+      "items": [
+        {
+          "id": "u-app",
+          "type": "upgrade",
+          "name": "Phone app control",
+          "blurb": "Turn lights on and off from your phone",
+          "price": 295,
+          "photo": ""
+        },
+        {
+          "id": "u-sensor",
+          "type": "upgrade",
+          "name": "Dusk-to-dawn sensor",
+          "blurb": "Lights turn on at sunset by themselves",
+          "price": 95,
+          "photo": ""
+        },
+        {
+          "id": "u-zones",
+          "type": "upgrade",
+          "name": "Extra lighting zone",
+          "blurb": "Run part of your yard on its own schedule",
+          "price": 245,
+          "photo": ""
+        },
+        {
+          "id": "u-warranty",
+          "type": "upgrade",
+          "name": "5-year care plan",
+          "blurb": "We fix any problem for 5 years",
+          "price": 399,
+          "photo": ""
+        }
+      ]
+    }
+  ]
+}

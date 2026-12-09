@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Lighting Estimate — Icon Outdoor Systems</title>
+<meta name="description" content="Pick your landscape lights, wire and transformer and see your estimate change as you build it.">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="assets/img/icon-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261209h">
+<script src="js/site.js" defer></script>
+<script src="js/builder.js" defer></script>
+<script src="js/terms-modal.js" defer></script>
+</head>
+<body data-page="builder" data-service="lighting">
+
+<div id="site-header"></div>
+
+<main class="section waves builder-main" style="padding-top:40px;">
+  <div class="wrap">
+    <a class="page-logo" href="index.html" aria-label="Icon Outdoor Systems home"><img src="assets/img/icon-logo.png" alt="Icon Outdoor Systems" width="924" height="208"></a>
+    <div class="section-head">
+      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);">Build your lighting</h1>
+      <p class="muted builder-sub">Pick your lights. Watch your price change as you go.</p>
+    </div>
+    <div id="builder"></div>
+    <p class="center note" id="builderNote" style="margin-top:28px;"></p>
+    <p class="center" style="margin-top:28px;"><a class="btn btn-quiet" href="lighting.html">&larr; Back</a></p>
+  </div>
+</main>
+
+<div class="build-bar" id="buildBar">
+  <div class="wrap build-bar-in">
+    <div>
+      <p class="build-count" id="buildCount">Nothing picked yet</p>
+      <p class="build-total"><span>Your estimate</span> <strong id="buildTotal">$0</strong></p>
+    </div>
+    <div class="build-actions">
+      <button class="btn btn-quiet" type="button" id="buildClear">Clear</button>
+      <a class="btn btn-solid" id="buildBook" href="schedule.html?service=lighting&amp;type=install&amp;package=build" data-terms="Lighting · New installation · Custom lighting build" aria-disabled="true">Book my install</a>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+</body>
+</html>

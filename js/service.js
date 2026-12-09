@@ -13,6 +13,8 @@
   needGrid.innerHTML = Object.keys(svc.types).map((t) => `
     <div class="need-card">
       <h3>${esc(svc.types[t].name)}</h3>
-      <a class="btn btn-quiet" href="packages.html?service=${service}&type=${t}">View packages</a>
+      ${svc.types[t].builder
+        ? `<a class="btn btn-quiet" href="${esc(svc.types[t].builder)}">Build your estimate</a>`
+        : `<a class="btn btn-quiet" href="packages.html?service=${service}&type=${t}">View packages</a>`}
     </div>`).join('');
 })();

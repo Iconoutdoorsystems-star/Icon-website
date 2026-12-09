@@ -66,6 +66,8 @@ module.exports = async (req, res) => {
     ? `Deposit${typeof pkg.price === 'number' ? ` (package ${money(pkg.price)}, ${money(pkg.price - pkg.deposit)} due when the job is done)` : ' (rest due when the job is done)'}`
     : fixed ? 'Price' : 'Starting price';
   const priceText = fixed ? money(base) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
+  const build = found.pkg && body.packageId === 'build' && typeof body.build === 'string'
+    ? body.build.replace(/[^\S\n]+/g, ' ').replace(/[<>]/g, '').slice(0, 2000).trim() : '';
   const addonText = addon ? `${addon.name} (${money(addon.price)})` : 'None';
   const totalText = fixed ? money(total) : priceText;
   const date = body.date;
@@ -110,6 +112,7 @@ module.exports = async (req, res) => {
         `${priceLabel}: ${priceText}\n` +
         (found.addon ? `Add-on: ${addonText}\n` : '') +
         (fixed ? `Total: ${totalText}\nPayment: ${paidText}\n` : '') +
+        (build ? `Lighting build (estimate):\n${build}\n` : '') +
         `Notes: ${contact.notes || 'none'}\nMarketing texts/emails OK: ${contact.marketingConsent ? 'Yes' : 'No'}\n` +
         `Agreed to pricing terms + terms of service: Yes (${new Date().toISOString()})`,
       startDateTime: start,
@@ -124,7 +127,7 @@ module.exports = async (req, res) => {
 
     const followUps = [
       sendLeadWebhook({
-        type: 'booking', service: body.service, serviceName, jobType: body.type, jobTypeName: typeName,
+        type: 'booking', build: build || null, service: body.service, serviceName, jobType: body.type, jobTypeName: typeName,
         packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt, price: fixed ? base : null, deposit: isDeposit,
         addon: addon ? addon.name : null, addonPrice: addon ? addon.price : null, total: fixed ? total : null,
         paid: !!payment, squarePaymentId: payment ? payment.id : null,
@@ -134,7 +137,7 @@ module.exports = async (req, res) => {
       saveLead({
         Type: 'Booking', Status: 'Scheduled', Name: contact.name, Phone: contact.phone, Email: contact.email,
         Address: contact.address, Service: serviceName, 'Job type': typeName, Package: pkg.name + (addon ? ` + ${addon.name}` : '') + (fixed ? ` (total ${totalText}${payment ? ', paid online' : ', not paid'})` : ''),
-        Date: date, 'Arrival window': win.label, 'Customer notes': contact.notes,
+        Date: date, 'Arrival window': win.label, 'Customer notes': (build ? `Lighting build:\n${build}\n\n` : '') + (contact.notes || ''),
         'Marketing OK': contact.marketingConsent ? 'Yes' : 'No', 'Calendar event ID': event.id,
       }),
       (async () => {
@@ -155,6 +158,7 @@ module.exports = async (req, res) => {
               ? [[priceLabel, priceText], ...(addon ? [['Add-on', addonText]] : []), [payment ? 'Paid' : 'Total due', totalText]]
               : [['Starting price', typeof pkg.startingAt === 'number' ? priceText : 'Quoted on site']]),
           ])}
+          ${build ? `<p style="margin:16px 0 4px;font-weight:600;">Lighting build (estimate)</p><p style="margin:0 0 12px;font-size:14px;line-height:1.6;">${escapeHtml(build).replace(/\n/g, '<br>')}</p>` : ''}
           ${payment && payment.receiptUrl ? `<p style="font-size:14px;"><a href="${escapeHtml(payment.receiptUrl)}" style="color:${ACCENTS[body.service]};">View your receipt</a></p>` : ''}
           ${pkg.fine ? `<p style="color:#a29d94;font-size:14px;">${escapeHtml(pkg.fine)}</p>` : ''}
           <p style="color:#a29d94;font-size:14px;">We'll call to confirm before we head out. Final pricing depends on what we find on site, and we'll always check with you before doing extra work.</p>
@@ -172,6 +176,7 @@ module.exports = async (req, res) => {
             ['Date', dateLabel], ['Window', win.label], ['Notes', contact.notes],
             ['Marketing OK', contact.marketingConsent ? 'Yes' : 'No'],
           ])}
+          ${build ? `<p style="margin:16px 0 4px;font-weight:600;">Lighting build (estimate)</p><p style="margin:0 0 12px;font-size:14px;line-height:1.6;">${escapeHtml(build).replace(/\n/g, '<br>')}</p>` : ''}
         `, ACCENTS[body.service]),
       }),
     ];

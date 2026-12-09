@@ -131,8 +131,24 @@
   }
   $('addonYes').addEventListener('click', () => { state.addon = true; startDateStep(); });
   $('addonNo').addEventListener('click', () => { state.addon = false; startDateStep(); });
+  // Lighting build from lighting-builder.html (an estimate, not paid online).
+  const buildOf = () => {
+    if (state.packageId !== 'build') return null;
+    try { const b = JSON.parse(sessionStorage.getItem('iconBuild') || 'null'); return b && b.lines && b.lines.length ? b : null; } catch (e) { return null; }
+  };
+  const buildText = () => {
+    const b = buildOf(); if (!b) return undefined;
+    return b.lines.map((l) => `${l.qty} x ${l.group} ${l.name} @ ${money(l.price)}`).join('\n') + `\nEstimated total: ${money(b.total)}`;
+  };
   function renderCart() {
     const c = cart(); const el = $('sideCart');
+    const b = buildOf();
+    if (b) {
+      el.innerHTML = b.lines.map((l) => `<div><span>${l.qty} × ${esc(l.name)}<small>${esc(l.group)}</small></span><span>${money(l.qty * l.price)}</span></div>`).join('') +
+        `<div class="cart-total"><span>Estimate</span><span>${money(b.total)}</span></div>` +
+        `<a class="cart-edit" href="lighting-builder.html">Change my lights</a>`;
+      el.hidden = false; return;
+    }
     if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }
     el.innerHTML = c.lines.map(([n, v]) => `<div><span>${esc(n)}</span><span>${money(v)}</span></div>`).join('') +
       `<div class="cart-total"><span>Total</span><span>${money(c.total)}</span></div>` +
@@ -286,7 +302,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          service: state.service, type: state.type, packageId: state.packageId, addon: state.addon === true,
+          service: state.service, type: state.type, packageId: state.packageId, addon: state.addon === true, build: buildText(),
           sourceId: token ? token.token : undefined, verificationToken: token && token.verificationToken ? token.verificationToken : undefined,
           date: state.date, windowId: state.windowId,
           name: $('fName').value.trim(), phone: $('fPhone').value.trim(), email: $('fEmail').value.trim(),

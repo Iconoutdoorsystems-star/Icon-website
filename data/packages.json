@@ -8,36 +8,17 @@
           "name": "New installation",
           "packages": [
             {
-              "id": "1",
-              "name": "Package 01",
+              "id": "build",
+              "name": "Custom lighting build",
               "startingAt": null,
               "includes": [
-                "Walkthrough and lighting design",
-                "Path and entry lights",
-                "Low-voltage transformer and timer"
-              ]
-            },
-            {
-              "id": "2",
-              "name": "Package 02",
-              "startingAt": null,
-              "includes": [
-                "Everything in Package 01",
-                "Tree and wall uplighting",
-                "Smart app control"
-              ]
-            },
-            {
-              "id": "3",
-              "name": "Package 03",
-              "startingAt": null,
-              "includes": [
-                "Everything in Package 02",
-                "Full-property design",
-                "Architectural and patio accents"
+                "The lights, wire and transformer you picked",
+                "Full install by our team",
+                "Your tech confirms the final design and price on site"
               ]
             }
-          ]
+          ],
+          "builder": "lighting-builder.html"
         },
         "repair": {
           "name": "Repair",
