@@ -1,0 +1,99 @@
+{
+  "_readme": "Edit this one file to change package names, prices and what's included. The website and the booking backend both read it. Set startingAt to a number like 450 to show 'Starting at $450', or leave it null to show 'Custom quote'.",
+  "services": {
+    "lighting": {
+      "name": "Lighting",
+      "types": {
+        "install": {
+          "name": "New installation",
+          "packages": [
+            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Walkthrough and lighting design", "Path and entry lights", "Low-voltage transformer and timer"] },
+            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Tree and wall uplighting", "Smart app control"] },
+            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property design", "Architectural and patio accents"] }
+          ]
+        },
+        "repair": {
+          "name": "Repair",
+          "packages": [
+            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Bulb and lens replacement", "Connection check"] },
+            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Wire fault tracing and splice repair", "Fixture replacement"] },
+            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Transformer replacement", "System upgrade to LED"] }
+          ]
+        },
+        "maintenance": {
+          "name": "Maintenance",
+          "packages": [
+            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Seasonal fixture cleaning and aiming", "Timer adjustment", "Bulb and connection check"] }
+          ]
+        }
+      }
+    },
+    "irrigation": {
+      "name": "Irrigation",
+      "types": {
+        "install": {
+          "name": "New installation",
+          "packages": [
+            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Site walkthrough and zone plan", "Drip or spray zones", "Controller install"] },
+            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Smart Wi-Fi controller", "Additional zones"] },
+            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property system", "Turf and bed coverage design"] }
+          ]
+        },
+        "repair": {
+          "name": "Repair",
+          "packages": [
+            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Head and nozzle replacement", "Leak check"] },
+            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Valve repair or replacement", "Line break repair"] },
+            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Controller replacement", "Zone rework"] }
+          ]
+        },
+        "maintenance": {
+          "name": "Maintenance",
+          "packages": [
+            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Seasonal schedule adjustment", "Head cleaning and alignment", "Leak and pressure check"] }
+          ]
+        }
+      }
+    },
+    "drainage": {
+      "name": "Drainage",
+      "types": {
+        "install": {
+          "name": "New installation",
+          "packages": [
+            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Grading and runoff assessment", "Channel or area drains", "Downspout tie-ins"] },
+            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "French drain", "Pop-up emitters"] },
+            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property drainage plan", "Dry creek bed or sump"] }
+          ]
+        },
+        "repair": {
+          "name": "Repair",
+          "packages": [
+            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Drain clearing", "Grate replacement"] },
+            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Pipe repair", "Emitter replacement"] },
+            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Section replacement", "Regrading problem areas"] }
+          ]
+        },
+        "maintenance": {
+          "name": "Maintenance",
+          "packages": [
+            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Pre-monsoon drain flush", "Grate and emitter cleaning", "Flow test"] }
+          ]
+        }
+      }
+    }
+  },
+  "schedule": {
+    "_readme": "Arrival windows customers can pick (Arizona time). workDays: 1 = Monday ... 5 = Friday, 6 = Saturday. jobsPerWindow: how many bookings one window can hold. leadDays: earliest bookable day counted from today. To block a whole day, add an all-day event to the Icon Google Calendar.",
+    "timezoneOffset": "-07:00",
+    "workDays": [1, 2, 3, 4, 5],
+    "jobsPerWindow": 1,
+    "leadDays": 2,
+    "maxDaysAhead": 90,
+    "windows": [
+      { "id": "am1", "label": "8:00–10:00 AM", "start": "08:00", "end": "10:00" },
+      { "id": "am2", "label": "10:00 AM–12:00 PM", "start": "10:00", "end": "12:00" },
+      { "id": "pm1", "label": "1:00–3:00 PM", "start": "13:00", "end": "15:00" }
+    ]
+  }
+}

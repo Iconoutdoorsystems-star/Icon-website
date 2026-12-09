@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request an Estimate — Icon Outdoor Systems</title>
+<meta name="description" content="Tell us about your lighting, irrigation or drainage project and Icon Outdoor Systems will get back to you with a free estimate.">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="assets/img/icon-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/site.js" defer></script>
+</head>
+<body data-page="estimate" data-service="lighting">
+
+<div id="site-header"></div>
+
+<main class="section waves" style="padding-top:48px;">
+  <div class="wrap" style="max-width:900px;">
+    <div class="section-head">
+      <h1>Request an estimate.</h1>
+      <p>Tell us what's going on and we'll call you back within one business day.</p>
+    </div>
+
+    <form class="book-panel" id="estimateForm" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="eName">Name</label><input id="eName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="ePhone">Phone</label><input id="ePhone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="eEmail">Email</label><input id="eEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="eAddress">Project address</label><input id="eAddress" name="address" autocomplete="street-address" required></div>
+        <div class="field"><label for="eService">Service</label>
+          <select id="eService" name="service">
+            <option value="lighting">Lighting</option>
+            <option value="irrigation">Irrigation</option>
+            <option value="drainage">Drainage</option>
+            <option value="multiple">More than one</option>
+          </select>
+        </div>
+        <div class="field"><label for="eType">What you need</label>
+          <select id="eType" name="type">
+            <option value="install">New installation</option>
+            <option value="repair">Repair</option>
+            <option value="maintenance">Maintenance</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="field full"><label for="eNotes">Project details</label><textarea id="eNotes" name="notes" placeholder="What would you like done? Rough size of the yard, what's not working, timing…"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check full"><input type="checkbox" id="eConsent"> I agree to receive texts and emails from Icon Outdoor Systems about offers and updates. Message and data rates may apply. Reply STOP to opt out. (Optional.)</label>
+      </div>
+      <p class="err" id="estErr" role="alert" hidden></p>
+      <div style="margin-top:26px;text-align:right;"><button class="btn btn-glow" type="submit" id="estBtn">Request estimate</button></div>
+    </form>
+
+    <div class="book-panel done-box" id="estDone" hidden>
+      <div class="tickmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2>Request received.</h2>
+      <p class="muted">We'll call you within one business day. A copy of your request is in your inbox.</p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+  (function () {
+    const p = new URLSearchParams(location.search);
+    const svc = p.get('service');
+    const sel = document.getElementById('eService');
+    if (svc && sel.querySelector(`option[value="${CSS.escape(svc)}"]`)) sel.value = svc;
+    const setAccent = () => document.body.setAttribute('data-service', ['irrigation', 'drainage'].includes(sel.value) ? sel.value : 'lighting');
+    sel.addEventListener('change', setAccent); setAccent();
+
+    const form = document.getElementById('estimateForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('estErr');
+      err.hidden = true;
+      for (const id of ['eName', 'ePhone', 'eEmail', 'eAddress']) {
+        const el = document.getElementById(id);
+        if (!el.checkValidity()) { el.reportValidity(); return; }
+      }
+      const btn = document.getElementById('estBtn');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const body = Object.fromEntries(new FormData(form).entries());
+        body.marketingConsent = document.getElementById('eConsent').checked;
+        const r = await fetch('/api/request-estimate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok || out.error) throw new Error(out.error || 'Your request didn\'t go through. Please try again, or call ' + window.ICON.PHONE_DISPLAY + '.');
+        form.hidden = true;
+        document.getElementById('estDone').hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (ex) {
+        err.textContent = ex.message; err.hidden = false;
+      } finally {
+        btn.disabled = false; btn.textContent = 'Request estimate';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

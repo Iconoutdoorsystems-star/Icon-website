@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Icon Outdoor Systems</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="assets/img/icon-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .admin{max-width:1240px;margin:0 auto;padding:40px 24px 80px;}
+  .lock{max-width:380px;margin:12vh auto;text-align:center;}
+  .lock img{width:240px;margin:0 auto 30px;}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:100px;padding:7px 14px;font-family:var(--font);font-size:.85rem;cursor:pointer;}
+  .chip[aria-pressed="true"]{color:var(--text);border-color:var(--accent);}
+  .lead{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:1.2fr 1.3fr 1fr;gap:18px 28px;margin-bottom:14px;}
+  .lead h3{font-size:1.15rem;font-weight:500;margin-bottom:4px;}
+  .lead .meta{font-size:.85rem;color:var(--muted);line-height:1.7;}
+  .lead .meta a{color:var(--text);}
+  .tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;padding:3px 10px;border-radius:100px;border:1px solid var(--line);margin-right:6px;color:var(--muted);}
+  .tag.booking{border-color:var(--lighting);color:var(--lighting);}
+  .tag.estimate{border-color:var(--irrigation);color:var(--irrigation);}
+  .lead select,.lead textarea{width:100%;background:#0f1215;border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--font);font-size:.9rem;padding:9px 10px;}
+  .lead textarea{min-height:64px;margin-top:8px;resize:vertical;}
+  .lead .save{margin-top:8px;padding:9px 16px;font-size:.85rem;}
+  .saved{font-size:.8rem;color:var(--drainage);margin-left:8px;}
+  @media (max-width:860px){ .lead{grid-template-columns:1fr;} }
+</style>
+</head>
+<body data-service="lighting">
+
+<div class="lock" id="lock">
+  <img src="assets/img/icon-logo.png" alt="Icon Outdoor Systems">
+  <form id="lockForm">
+    <div class="field"><label for="secret">Admin password</label><input type="password" id="secret" autocomplete="current-password"></div>
+    <button class="btn btn-solid btn-block" style="margin-top:14px;">Unlock</button>
+    <p class="err" id="lockErr" hidden>That password didn't work.</p>
+  </form>
+</div>
+
+<div class="admin" id="app" hidden>
+  <div class="bar">
+    <div>
+      <h1 style="font-size:2rem;">Leads &amp; bookings</h1>
+      <p class="muted" id="count"></p>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-quiet" id="refresh" type="button">Refresh</button>
+      <button class="btn btn-quiet" id="logout" type="button">Lock</button>
+    </div>
+  </div>
+  <div class="filters" id="filters" style="margin-bottom:22px;"></div>
+  <p class="note" id="notice" hidden></p>
+  <div id="list"></div>
+</div>
+
+<script>
+(function () {
+  const KEY = 'icon_admin_secret';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let leads = [], statuses = [], filter = 'Open';
+  const OPEN = ['New', 'Contacted', 'Scheduled', 'Quoted'];
+
+  const getSecret = () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } };
+  const setSecret = (v) => { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {} };
+
+  async function load() {
+    const secret = getSecret();
+    if (!secret) return;
+    const r = await fetch('/api/admin/leads', { headers: { 'X-Admin-Secret': secret } });
+    if (r.status === 401) { setSecret(null); $('lockErr').hidden = false; $('lock').hidden = false; $('app').hidden = true; return; }
+    const data = await r.json();
+    $('lock').hidden = true; $('app').hidden = false;
+    leads = data.leads || []; statuses = data.statuses || [];
+    $('notice').hidden = !data.notConfigured && !data.error;
+    $('notice').textContent = data.error ? 'Error: ' + data.error : 'The Leads sheet isn\'t connected yet (GOOGLE_LEADS_SHEET_ID). New requests still arrive by email.';
+    render();
+  }
+
+  function render() {
+    const tabs = ['Open', 'All', ...statuses];
+    $('filters').innerHTML = tabs.map((t) => `<button class="chip" data-f="${t}" aria-pressed="${t === filter}">${t}</button>`).join('');
+    const shown = leads.filter((l) => filter === 'All' || (filter === 'Open' ? OPEN.includes(l.Status) : l.Status === filter));
+    $('count').textContent = `${shown.length} shown · ${leads.filter((l) => l.Status === 'New').length} new`;
+    $('list').innerHTML = shown.length ? shown.map((l) => `
+      <article class="lead">
+        <div>
+          <span class="tag ${l.Type === 'Booking' ? 'booking' : 'estimate'}">${esc(l.Type)}</span>
+          <h3>${esc(l.Name)}</h3>
+          <p class="meta"><a href="tel:${esc(l.Phone)}">${esc(l.Phone)}</a><br><a href="mailto:${esc(l.Email)}">${esc(l.Email)}</a><br>${esc(l.Address)}</p>
+        </div>
+        <div class="meta">
+          <strong style="color:var(--text);font-weight:500;">${esc([l.Service, l['Job type'], l.Package].filter(Boolean).join(' · '))}</strong><br>
+          ${l.Date ? `${esc(l.Date)}, ${esc(l['Arrival window'])}<br>` : ''}
+          ${l['Customer notes'] ? `“${esc(l['Customer notes'])}”<br>` : ''}
+          Received ${esc(new Date(l.Created).toLocaleString('en-US', { timeZone: 'America/Phoenix', dateStyle: 'medium', timeStyle: 'short' }))}
+          · Marketing OK: ${esc(l['Marketing OK'] || 'No')}
+        </div>
+        <div>
+          <select data-row="${l.row}" aria-label="Status for ${esc(l.Name)}">${statuses.map((s) => `<option${s === l.Status ? ' selected' : ''}>${s}</option>`).join('')}</select>
+          <textarea data-notes="${l.row}" placeholder="Your notes" aria-label="Notes for ${esc(l.Name)}">${esc(l['Admin notes'])}</textarea>
+          <button class="btn btn-quiet save" data-save="${l.row}" type="button">Save</button><span class="saved" id="ok-${l.row}"></span>
+        </div>
+      </article>`).join('') : '<p class="muted">Nothing here yet. New bookings and estimate requests show up automatically.</p>';
+  }
+
+  $('filters').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } });
+  $('list').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-save]');
+    if (!b) return;
+    const row = b.dataset.save;
+    const status = document.querySelector(`[data-row="${row}"]`).value;
+    const adminNotes = document.querySelector(`[data-notes="${row}"]`).value;
+    const lead = leads.find((l) => String(l.row) === row);
+    if (status === 'Cancelled' && lead && lead['Calendar event ID'] && lead.Status !== 'Cancelled' &&
+        !confirm('Cancel this booking? Its calendar event will be removed and the time slot opens back up.')) return;
+    b.disabled = true; b.textContent = 'Saving…';
+    const r = await fetch('/api/admin/leads', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Secret': getSecret() },
+      body: JSON.stringify({ row: Number(row), status, adminNotes }),
+    });
+    b.disabled = false; b.textContent = 'Save';
+    if (r.ok) { if (lead) { lead.Status = status; lead['Admin notes'] = adminNotes; } $('ok-' + row).textContent = 'Saved'; setTimeout(() => { const el = $('ok-' + row); if (el) el.textContent = ''; }, 2000); }
+    else { const out = await r.json().catch(() => ({})); alert(out.error || 'Saving failed. Please try again.'); }
+  });
+
+  $('lockForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('secret').value.trim(); if (!v) return; $('lockErr').hidden = true; setSecret(v); load(); });
+  $('refresh').addEventListener('click', load);
+  $('logout').addEventListener('click', () => { setSecret(null); location.reload(); });
+  load();
+})();
+</script>
+</body>
+</html>
