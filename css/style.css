@@ -638,3 +638,6 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .btn-pay.btn-solid{background:#000;box-shadow:0 0 16px -2px #22a85a;}
 .btn-pay.btn-solid:hover:not(:disabled){box-shadow:0 0 24px 0 #22a85a;}
 .btn-pay.btn-solid::before{display:none;}
+.need-card .btn-quiet,.need-card .btn-quiet:hover{box-shadow:none;border:2px solid #fff;}
+#termsGo,#termsGo:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);font-weight:600;border-color:var(--accent);box-shadow:none;text-transform:none;letter-spacing:.08em;}
+#termsGo::before{display:none;}
