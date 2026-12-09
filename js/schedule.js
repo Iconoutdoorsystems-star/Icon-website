@@ -138,7 +138,7 @@
         </div>
         <div class="addon-side">
           <p class="addon-price">${typeof a.listPrice === 'number' ? `<s class="pkg-was">${money(a.listPrice)}</s> ` : ''}${money(a.price)}</p>
-          <button type="button" class="btn ${on ? 'btn-solid' : 'btn-quiet'} addon-toggle" data-addon="${esc(a.id)}" aria-pressed="${on}">${on ? 'Added ✓' : 'Add'}</button>
+          <button type="button" class="btn btn-solid btn-pay addon-toggle${on ? ' is-on' : ''}" data-addon="${esc(a.id)}" aria-pressed="${on}">${on ? 'Added ✓' : 'Add'}</button>
         </div>
       </div>`;
     }).join('');
