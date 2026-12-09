@@ -508,3 +508,7 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .side .cart .cart-edit{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.82rem;cursor:pointer;justify-self:start;padding:2px 0;}
 .total-line{font-weight:600;color:var(--accent);margin:0 0 24px;}
 @media (max-width:640px){.addon-card{flex-direction:column;align-items:flex-start;}}
+/* Square card form */
+.pay-box{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
+.pay-head{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin:0 0 12px;color:var(--accent);}
+#cardBox{min-height:90px;}

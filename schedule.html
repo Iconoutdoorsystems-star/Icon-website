@@ -100,6 +100,11 @@
         <label class="check full"><input type="checkbox" id="fTerms" required> I agree to the pricing terms and the <a href="terms.html" target="_blank" rel="noopener">terms of service</a>.</label>
         <label class="check full"><input type="checkbox" id="fConsent"> I agree to receive texts and emails from Icon Outdoor Systems about offers and updates. Message and data rates may apply. Reply STOP to opt out. (Optional. You'll get your booking confirmation either way.)</label>
       </div>
+      <div class="pay-box" id="payBox" hidden>
+        <p class="pay-head">Payment</p>
+        <div id="cardBox"></div>
+        <p class="note" id="payNote">Your card is charged when you book. Card details go straight to Square, our payment processor.</p>
+      </div>
       <p class="err" id="bookErr" role="alert" hidden></p>
       <div style="display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap;">
         <button class="btn btn-quiet" type="button" id="backToDate">Back</button>

@@ -24,6 +24,33 @@
     addon: null, // null = not asked yet, true = added, false = declined
   };
 
+  // ---------- Square card form (fixed-price packages only) ----------
+  // Shown only when /api/square-config says Square is set up. Until then
+  // bookings go through unpaid, exactly as before.
+  const pay = { cfg: null, card: null, loading: null };
+  const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+  async function setupPayment() {
+    const c = cart();
+    const needs = !!(c && c.fixed);
+    if (!needs) { $('payBox').hidden = true; return; }
+    if (!pay.cfg) pay.cfg = await fetch('/api/square-config').then((r) => (r.ok ? r.json() : { enabled: false })).catch(() => ({ enabled: false }));
+    if (!pay.cfg.enabled) { $('payBox').hidden = true; return; }
+    $('payBox').hidden = false;
+    if (pay.card) return;
+    if (!pay.loading) {
+      pay.loading = (async () => {
+        await loadScript(pay.cfg.env === 'production' ? 'https://web.squarecdn.com/v1/square.js' : 'https://sandbox.web.squarecdn.com/v1/square.js');
+        const payments = window.Square.payments(pay.cfg.appId, pay.cfg.locationId);
+        const card = await payments.card({ style: { input: { color: '#f2ede4' }, 'input::placeholder': { color: '#8d877d' }, '.input-container': { borderColor: '#3a3f46', borderRadius: '8px' }, '.input-container.is-focus': { borderColor: '#f2ede4' } } });
+        await card.attach('#cardBox');
+        pay.card = card;
+      })().catch((e) => { pay.loading = null; console.error(e); $('payNote').textContent = 'The card form didn\'t load. Please refresh the page, or call us to book.'; });
+    }
+    await pay.loading;
+  }
+  const paying = () => !$('payBox').hidden;
+  function bookLabel() { const c = cart(); return paying() && c ? `Pay ${money(c.total)} & book` : 'Book my visit'; }
+
   // ---------- helpers ----------
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -222,6 +249,7 @@
     $('detailsTotal').hidden = !(c && c.fixed);
     if (c && c.fixed) $('detailsTotal').textContent = `${c.lines.map(([n, v]) => `${n} ${money(v)}`).join(' + ')} · Total due: ${money(c.total)}`;
     setStep('details');
+    setupPayment().then(() => { $('bookBtn').textContent = bookLabel(); });
     $('fName').focus({ preventScroll: true });
   });
   $('backToDate').addEventListener('click', () => setStep('date'));
@@ -240,11 +268,24 @@
     btn.disabled = true;
     btn.textContent = 'Booking…';
     try {
+      let token = null;
+      if (paying()) {
+        if (!pay.card) throw new Error('The card form is still loading. Please wait a moment and try again.');
+        const c = cart();
+        const [first, ...rest] = $('fName').value.trim().split(/\s+/);
+        const result = await pay.card.tokenize({
+          amount: c.total.toFixed(2), currencyCode: 'USD', intent: 'CHARGE', customerInitiated: true, sellerKeyedIn: false,
+          billingContact: { givenName: first, familyName: rest.join(' '), email: $('fEmail').value.trim(), phone: $('fPhone').value.trim() },
+        });
+        if (result.status !== 'OK') throw new Error((result.errors && result.errors[0] && result.errors[0].message) || 'Please check your card details.');
+        token = result;
+      }
       const resp = await fetch('/api/create-booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           service: state.service, type: state.type, packageId: state.packageId, addon: state.addon === true,
+          sourceId: token ? token.token : undefined, verificationToken: token && token.verificationToken ? token.verificationToken : undefined,
           date: state.date, windowId: state.windowId,
           name: $('fName').value.trim(), phone: $('fPhone').value.trim(), email: $('fEmail').value.trim(),
           address: $('fAddress').value.trim(), notes: $('fNotes').value.trim(),
@@ -256,7 +297,7 @@
         if (out.code === 'slot_taken') { state.windowId = null; await loadMonth(); renderWindows(); setStep('date'); }
         throw new Error(out.error || 'We couldn\'t save your booking. Please try again, or call us.');
       }
-      $('doneText').textContent = `${dateLabel(state.date)}, arriving ${winLabel(state.windowId)}.`;
+      $('doneText').textContent = `${dateLabel(state.date)}, arriving ${winLabel(state.windowId)}.${out.paid ? ` Paid ${money(cart().total)}.` : ''}`;
       setStep('done');
     } catch (ex) {
       err.textContent = ex.message;
@@ -265,7 +306,7 @@
       else alert(ex.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Book my visit';
+      btn.textContent = bookLabel();
     }
   });
 
