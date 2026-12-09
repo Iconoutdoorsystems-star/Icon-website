@@ -449,3 +449,8 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .addr-list{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:6px 0;list-style:none;z-index:20;background:#0f1215;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);}
 .addr-list li{padding:10px 14px;font-size:.92rem;cursor:pointer;color:var(--text);}
 .addr-list li:hover,.addr-list li.on{background:var(--panel-2);}
+
+/* Topographic background for inner pages (same as the home page) */
+.topo-bg{position:relative;isolation:isolate;}
+.topo-bg::selection{background:transparent;}
+.topo-bg > .topo{position:absolute;inset:0;z-index:-2;background:url('../assets/img/topo.svg') center top/cover repeat-y;opacity:.6;pointer-events:none;}
