@@ -523,3 +523,9 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 @media (max-width:600px){.svc-hero{padding-top:64px;}}
 /* Keep the cards above the lights in the bottom photo (photo is ~22vw tall). */
 @media (min-width:821px){.svc-main .need{padding:56px 0 calc(max(260px,22.07vw) * .8);align-items:flex-start;}.svc-main .need .section-head{margin-bottom:32px;}}
+/* Single-package card (repair call-out): bigger, centred left column. */
+.pkg-grid.single .pkg{align-items:stretch;}
+.pkg-grid.single .pkg .pkg-meta{align-items:center;justify-content:center;text-align:center;}
+.pkg-grid.single .pkg .pkg-meta .pkg-name{font-size:1.6rem;}
+.pkg-grid.single .pkg .pkg-meta .pkg-price{font-size:clamp(2.6rem,4.4vw,3.6rem);margin:14px 0 30px;}
+.pkg-grid.single .pkg .pkg-meta .btn{font-size:1.05rem;padding:20px 44px;}
