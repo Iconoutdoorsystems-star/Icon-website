@@ -32,7 +32,7 @@
       .filter(Boolean).map((t) => t.replace(/, USA$/, ''));
   };
   const fromPhoton = async (q) => {
-    const r = await fetch('https://photon.komoot.io/api/?limit=6&lang=en&lat=' + CENTER.lat + '&lon=' + CENTER.lng + '&q=' + encodeURIComponent(q));
+    const r = await fetch('https://photon.komoot.io/api/?limit=6&lang=en&lat=' + CENTER.lat + '&lon=' + CENTER.lng + '&q=' + encodeURIComponent(q), { signal: AbortSignal.timeout(4000) });
     const data = await r.json();
     return (data.features || []).map((f) => f.properties || {})
       .filter((p) => p.countrycode === 'US' && (p.street || p.housenumber)).map(fmt);
