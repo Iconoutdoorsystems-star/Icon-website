@@ -77,7 +77,7 @@ module.exports = async (req, res) => {
   results.forEach((r, i) => { if (r.status === 'rejected') console.error(`[request-estimate ${names[i]}]`, r.reason && r.reason.message); });
 
   if (!saved) {
-    res.status(503).json({ error: 'Your request didn\'t go through. Please call 480-283-1930 and we\'ll take it over the phone.' });
+    res.status(503).json({ error: 'Your request didn\'t go through. Please call 480-263-1930 and we\'ll take it over the phone.' });
     return;
   }
 

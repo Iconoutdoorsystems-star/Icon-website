@@ -3,8 +3,8 @@
    and sets data-page (and optionally data-service) on <body>.
    Change the phone number or footer links here once and every page updates. */
 (function () {
-  const PHONE_DISPLAY = '480-283-1930';
-  const PHONE_TEL = '4802831930';
+  const PHONE_DISPLAY = '480-263-1930';
+  const PHONE_TEL = '4802631930';
   window.ICON = { PHONE_DISPLAY, PHONE_TEL };
 
   // No top bar: the site opens clean, with nothing across the top.
