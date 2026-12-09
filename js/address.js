@@ -7,7 +7,7 @@
    Until then, or if Google can't be reached, it uses Photon (free, no key,
    OpenStreetMap). If neither answers, the field is a normal text box. */
 (function () {
-  const GOOGLE_MAPS_KEY = '';
+  const GOOGLE_MAPS_KEY = 'AIzaSyAfCs2eb7HZI66Li-Ho9EiSA7JYiUvfbPs'; // Icon's own key (Icon Website project), website-restricted
   const CENTER = { lat: 33.45, lng: -112.07 }; // Phoenix
 
   let googlePlaces = null; // Promise of the Places library, or null
