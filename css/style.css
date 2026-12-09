@@ -517,3 +517,7 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .svc-main{display:flex;flex-direction:column;}
 .svc-main .need{flex:1;display:flex;align-items:center;padding:40px 0 16vh;}
 .svc-main .need > .wrap{width:100%;}
+/* Service pages: logo matches the home page logo's size and position. */
+.svc-hero{padding-top:clamp(36px,calc((100vh - 700px) / 2),110px);}
+.svc-hero .hero-logo{width:min(560px,78vw);margin-bottom:0;}
+@media (max-width:600px){.svc-hero{padding-top:64px;}}
