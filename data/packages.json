@@ -49,20 +49,19 @@
               "listPrice": 159,
               "startingAt": 99,
               "includes": [
-                "A tech drives out to your property",
-                "Meets with you on site",
-                "Diagnoses the issue",
-                "Schedules the repair if it can't be done the same day",
-                "The $99 is credited toward your repair total"
+                "We come to your home",
+                "We find the problem",
+                "We fix it today, or set a day to come back",
+                "Your $99 goes toward the fix"
               ],
-              "fine": "If you decide not to go ahead with the repair, the $99 call-out is non-refundable. It covers the tech's labor, drive time and overhead."
+              "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
             }
           ],
           "addon": {
             "id": "inspection",
             "name": "Drainage & irrigation inspection",
             "price": 49.5,
-            "blurb": "While your tech is on site, add a full drainage and irrigation check for half the call-out price."
+            "blurb": "While we're there, we check your sprinklers and drains. Half price."
           }
         },
         "maintenance": {
@@ -130,20 +129,19 @@
               "listPrice": 159,
               "startingAt": 99,
               "includes": [
-                "A tech drives out to your property",
-                "Meets with you on site",
-                "Diagnoses the issue",
-                "Schedules the repair if it can't be done the same day",
-                "The $99 is credited toward your repair total"
+                "We come to your home",
+                "We find the problem",
+                "We fix it today, or set a day to come back",
+                "Your $99 goes toward the fix"
               ],
-              "fine": "If you decide not to go ahead with the repair, the $99 call-out is non-refundable. It covers the tech's labor, drive time and overhead."
+              "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
             }
           ],
           "addon": {
             "id": "inspection",
             "name": "Drainage & irrigation inspection",
             "price": 49.5,
-            "blurb": "While your tech is on site, add a full drainage and irrigation check for half the call-out price."
+            "blurb": "While we're there, we check your sprinklers and drains. Half price."
           }
         },
         "maintenance": {
@@ -211,20 +209,19 @@
               "listPrice": 159,
               "startingAt": 99,
               "includes": [
-                "A tech drives out to your property",
-                "Meets with you on site",
-                "Diagnoses the issue",
-                "Schedules the repair if it can't be done the same day",
-                "The $99 is credited toward your repair total"
+                "We come to your home",
+                "We find the problem",
+                "We fix it today, or set a day to come back",
+                "Your $99 goes toward the fix"
               ],
-              "fine": "If you decide not to go ahead with the repair, the $99 call-out is non-refundable. It covers the tech's labor, drive time and overhead."
+              "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
             }
           ],
           "addon": {
             "id": "inspection",
             "name": "Drainage & irrigation inspection",
             "price": 49.5,
-            "blurb": "While your tech is on site, add a full drainage and irrigation check for half the call-out price."
+            "blurb": "While we're there, we check your sprinklers and drains. Half price."
           }
         },
         "maintenance": {
