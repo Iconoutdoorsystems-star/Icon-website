@@ -1,0 +1,41 @@
+/* Packages page: packages.html?service=lighting&type=install shows just
+   that one set of packages, from data/packages.json. */
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const grid = document.getElementById('pkgGrid');
+  const titleEl = document.getElementById('pkgTitle');
+  const back = document.getElementById('backLink');
+  const TITLES = { install: 'installation packages', repair: 'repair packages', maintenance: 'maintenance packages' };
+
+  let data;
+  try {
+    data = await fetch('data/packages.json').then((r) => r.json());
+  } catch (e) {
+    grid.innerHTML = '<p class="center muted">Packages could not load. Call us at <a data-phone href="#"></a> and we\'ll walk you through them.</p>';
+    return;
+  }
+  const service = data.services[q.get('service')] ? q.get('service') : 'lighting';
+  const svc = data.services[service];
+  const typeIds = Object.keys(svc.types);
+  const type = typeIds.includes(q.get('type')) ? q.get('type') : typeIds[0];
+  const t = svc.types[type];
+
+  document.body.setAttribute('data-service', service);
+  back.href = service + '.html';
+  titleEl.textContent = `${svc.name} ${TITLES[type] || t.name.toLowerCase()}`;
+  document.title = `${svc.name} ${t.name} — Icon Outdoor Systems`;
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const price = (p) => (typeof p.startingAt === 'number' ? `Starting at $${p.startingAt.toLocaleString('en-US')}` : 'Custom quote');
+
+  grid.classList.toggle('single', t.packages.length === 1);
+  grid.innerHTML = t.packages.map((p) => {
+    const href = `schedule.html?service=${service}&type=${type}&package=${encodeURIComponent(p.id)}`;
+    const terms = esc(`${svc.name} · ${t.name} · ${p.name}`);
+    const list = `<ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+    if (t.packages.length === 1) {
+      return `<article class="pkg"><div class="pkg-meta"><p class="pkg-name">${esc(p.name)}</p><p class="pkg-price">${price(p)}</p><a class="btn btn-solid" href="${href}" data-terms="${terms}">Select package</a></div><div><p class="inc-label">Includes</p>${list}</div></article>`;
+    }
+    return `<article class="pkg"><p class="pkg-name">${esc(p.name)}</p><p class="pkg-price">${price(p)}</p><p class="inc-label">Includes</p>${list}<a class="btn btn-solid" href="${href}" data-terms="${terms}">Select package</a></article>`;
+  }).join('');
+})();
