@@ -512,3 +512,8 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .pay-box{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
 .pay-head{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin:0 0 12px;color:var(--accent);}
 #cardBox{min-height:90px;}
+/* Service pages: centre the "Select what you need" block in the space below
+   the logo, with a bit more room under the logo. */
+.svc-main{display:flex;flex-direction:column;}
+.svc-main .need{flex:1;display:flex;align-items:center;padding:40px 0 16vh;}
+.svc-main .need > .wrap{width:100%;}
