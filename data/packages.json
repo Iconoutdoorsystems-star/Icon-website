@@ -241,7 +241,7 @@
             {
               "id": "1",
               "name": "Drainage care plan",
-              "startingAt": null,
+              "startingAt": 900,
               "includes": [
                 "We clean out your drains",
                 "We flush the lines",
@@ -249,7 +249,13 @@
                 "We patch cracks",
                 "We replace small parts if needed",
                 "We come 4 times a year"
-              ]
+              ],
+              "price": 900,
+              "listPrice": 1260,
+              "deposit": 225,
+              "priceNote": "4 visits · $225 each",
+              "depositLabel": "first visit",
+              "fine": "Pay $225 now for your first visit. Then pay $225 after each of the other 3 visits is done."
             }
           ]
         }
