@@ -643,3 +643,7 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 #termsGo::before{display:none;}
 .btn-quiet,.btn-quiet:hover{box-shadow:none;border:2px solid #fff;}
 .btn-pay.btn-solid,.btn-pay.btn-solid:hover:not(:disabled){box-shadow:none;}
+/* No glow on any button: clean outline only. */
+.btn-solid,.btn-glow,.btn-white,.btn-solid:hover:not(:disabled),.btn-glow:hover,.btn-white:hover{box-shadow:none;}
+.btn-solid::before,.btn-glow::before{display:none;}
+.btn-solid,.btn-glow{background:#000;}
