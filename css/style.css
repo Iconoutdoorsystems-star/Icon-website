@@ -224,20 +224,20 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 }
 
 /* ---------- Service page hero ---------- */
-.svc-hero{position:relative;min-height:min(78vh,760px);display:flex;align-items:center;text-align:center;overflow:hidden;padding:80px 0;}
+.svc-hero{position:relative;display:flex;align-items:center;text-align:center;overflow:hidden;padding:36px 0 8px;}
 .svc-hero .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center bottom;}
 .svc-hero .bg::after{content:'';position:absolute;inset:0;background:
   radial-gradient(ellipse at 50% 45%, rgba(7,9,12,.82) 0%, rgba(7,9,12,.55) 45%, rgba(7,9,12,.2) 80%),
   linear-gradient(to bottom, var(--bg) 0%, transparent 30%, transparent 70%, var(--bg) 100%);}
 .svc-hero .wrap{width:100%;}
-.svc-hero .hero-logo{width:min(500px,72vw);margin:0 auto 26px;}
+.svc-hero .hero-logo{width:min(420px,66vw);margin:0 auto 18px;}
 .svc-title{display:flex;align-items:center;justify-content:center;gap:.4em;font-size:clamp(2.2rem,6vw,4.4rem);font-weight:400;letter-spacing:.28em;margin-bottom:18px;text-transform:uppercase;}
 .svc-title .slashes{color:var(--accent);letter-spacing:-.05em;font-style:italic;font-weight:600;}
 .svc-sub{display:flex;align-items:center;justify-content:center;gap:22px;letter-spacing:.32em;font-size:clamp(.85rem,1.6vw,1.2rem);margin-bottom:42px;flex-wrap:wrap;text-transform:uppercase;}
 .svc-sub i{width:9px;height:9px;background:var(--accent);display:inline-block;}
 
 /* ---------- Need cards over the scene ---------- */
-.need{position:relative;padding:72px 0 0;overflow:hidden;}
+.need{position:relative;padding:28px 0 0;overflow:hidden;}
 .need .scene{height:clamp(220px,32vw,420px);background-size:cover;background-position:center;margin-top:-90px;position:relative;z-index:-1;}
 .need .scene::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom, var(--bg) 0%, transparent 40%, transparent 70%, var(--bg) 100%);}
 .need-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
