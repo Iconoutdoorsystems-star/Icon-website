@@ -545,9 +545,9 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .builder-main{padding-bottom:150px !important;}
 .builder-sub{font-size:1.05rem;}
 .bld-tier{margin:56px 0 0;padding:40px clamp(16px,3vw,36px) 36px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));position:relative;--tier:var(--accent);}
-.bld-tier.tier-1{--tier:#d8b56a;border-color:rgba(216,181,106,.45);box-shadow:0 0 60px -30px rgba(216,181,106,.6);}
-.bld-tier.tier-2{--tier:#c9d2dc;border-color:rgba(201,210,220,.32);}
-.bld-tier.tier-3{--tier:var(--accent);border-color:rgba(242,140,40,.32);}
+body[data-service="lighting"] .bld-tier.tier-1{--tier:#d8b56a;border-color:rgba(216,181,106,.45);box-shadow:0 0 60px -30px rgba(216,181,106,.6);}
+body[data-service="lighting"] .bld-tier.tier-2{--tier:#c9d2dc;border-color:rgba(201,210,220,.32);}
+body[data-service="lighting"] .bld-tier.tier-3{--tier:var(--accent);border-color:rgba(242,140,40,.32);}
 .bld-head{text-align:center;max-width:640px;margin:0 auto 28px;}
 .bld-kicker{margin:0 0 6px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tier);}
 .bld-head h2{margin:0 0 10px;font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:300;letter-spacing:.06em;}
@@ -653,3 +653,11 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .reviews-actions .btn-glow{background:rgba(7,9,12,.75);box-shadow:0 0 14px -2px var(--accent), inset 0 0 12px -4px var(--accent);}
 .reviews-actions .btn-glow:hover{box-shadow:0 0 22px 0 var(--accent), inset 0 0 14px -4px var(--accent);}
 .reviews-actions .btn-glow::before{display:block;}
+/* Irrigation builder: item detail lists, 2-item rows */
+.bld-details{list-style:none;margin:0 0 12px;padding:0;text-align:left;width:100%;display:grid;gap:5px;font-size:.8rem;color:#cfc8bc;flex:1;}
+.bld-details li{position:relative;padding-left:16px;line-height:1.4;}
+.bld-details li::before{content:"✓";position:absolute;left:0;color:var(--tier);font-weight:700;}
+.bld-n2 .bld-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin:0 auto;}
+@media (max-width:600px){.bld-n2 .bld-grid{grid-template-columns:1fr 1fr;}}
+body[data-service="irrigation"] .bld-art svg{width:40%;}
+@media (max-width:600px){body[data-service="irrigation"] .bld-tier:not(.bld-extra) .bld-grid{grid-template-columns:1fr;}body[data-service="irrigation"] .bld-tier:not(.bld-extra) .bld-art{aspect-ratio:16/9;}}

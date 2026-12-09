@@ -159,7 +159,7 @@
   // Lighting build from lighting-builder.html (an estimate, not paid online).
   const buildOf = () => {
     if (state.packageId !== 'build') return null;
-    try { const b = JSON.parse(sessionStorage.getItem('iconBuild') || 'null'); return b && b.lines && b.lines.length ? b : null; } catch (e) { return null; }
+    try { const b = JSON.parse(sessionStorage.getItem('iconBuild') || 'null'); return b && b.lines && b.lines.length && (b.service || 'lighting') === state.service ? b : null; } catch (e) { return null; }
   };
   const buildText = () => {
     const b = buildOf(); if (!b) return undefined;
@@ -172,7 +172,7 @@
       el.innerHTML = b.lines.map((l) => `<div><span>${l.qty} × ${esc(l.name)}<small>${esc(l.group)}</small></span><span>${money(l.qty * l.price)}</span></div>`).join('') +
         (b.was > b.total ? `<div class="cart-was"><span>Original price</span><s>${money(b.was)}</s></div>` : '') +
         `<div class="cart-total"><span>Your price</span><span>${money(b.total)}</span></div>` +
-        `<a class="cart-edit" href="lighting-builder.html">Change my lights</a>`;
+        `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`;
       el.hidden = false; return;
     }
     if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }

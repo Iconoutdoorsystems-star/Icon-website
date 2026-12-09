@@ -1,0 +1,316 @@
+{
+  "_readme": "Irrigation build-your-estimate page (irrigation-builder.html). Same layout as the lighting builder. PLACEHOLDER PRICES: replace with Icon's real prices. \"details\" is the small list on each card. To add a photo, put it in assets/img/irrigation/ and set \"photo\".",
+  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
+  "tiers": [
+    {
+      "id": "std",
+      "brand": "Standard drip",
+      "collection": "For plants and beds",
+      "tagline": "Flexible thin-wall poly tubing. A clean, reliable system at a great price.",
+      "fixtures": [
+        {
+          "id": "ds-1",
+          "type": "drip",
+          "name": "2-zone drip system",
+          "blurb": "",
+          "details": [
+            "Up to 300 ft main line",
+            "50 ft of drip (spaghetti) tubing",
+            "Up to 50 plants",
+            "Standard thin-wall flexible poly tubing",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Standard 4-zone timer, ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 1895,
+          "photo": ""
+        },
+        {
+          "id": "ds-2",
+          "type": "drip",
+          "name": "4-zone drip system",
+          "blurb": "",
+          "details": [
+            "Up to 600 ft main line",
+            "100 ft of drip (spaghetti) tubing",
+            "Up to 100 plants",
+            "Standard thin-wall flexible poly tubing",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Standard 6-zone timer, ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 3295,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "hd",
+      "brand": "Heavy-duty drip",
+      "collection": "For plants and beds",
+      "tagline": "Thick-wall flexible tubing that stands up to sun, roots and foot traffic.",
+      "fixtures": [
+        {
+          "id": "dh-1",
+          "type": "drip",
+          "name": "2-zone drip system",
+          "blurb": "",
+          "details": [
+            "Up to 300 ft main line",
+            "50 ft of drip (spaghetti) tubing",
+            "Up to 50 plants",
+            "Heavy-duty thick-wall flexible tubing",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Standard 4-zone timer, ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 2295,
+          "photo": ""
+        },
+        {
+          "id": "dh-2",
+          "type": "drip",
+          "name": "4-zone drip system",
+          "blurb": "",
+          "details": [
+            "Up to 600 ft main line",
+            "100 ft of drip (spaghetti) tubing",
+            "Up to 100 plants",
+            "Heavy-duty thick-wall flexible tubing",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Standard 6-zone timer, ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 3895,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "pvc",
+      "brand": "Schedule 40 PVC drip",
+      "collection": "For plants and beds",
+      "tagline": "Rigid Schedule 40 PVC tied right into your main water supply. Built to last for years.",
+      "fixtures": [
+        {
+          "id": "dp-1",
+          "type": "drip",
+          "name": "2-zone drip system",
+          "blurb": "",
+          "details": [
+            "Up to 300 ft main line",
+            "50 ft of drip (spaghetti) tubing",
+            "Up to 50 plants",
+            "Schedule 40 PVC, tied into your main water supply",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Standard 4-zone timer, ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 2795,
+          "photo": ""
+        },
+        {
+          "id": "dp-2",
+          "type": "drip",
+          "name": "4-zone drip system",
+          "blurb": "",
+          "details": [
+            "Up to 600 ft main line",
+            "100 ft of drip (spaghetti) tubing",
+            "Up to 100 plants",
+            "Schedule 40 PVC, tied into your main water supply",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Standard 6-zone timer, ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 4595,
+          "photo": ""
+        },
+        {
+          "id": "dp-3",
+          "type": "drip",
+          "name": "4-zone drip system, large yard",
+          "blurb": "",
+          "details": [
+            "Up to 1,000 ft main line",
+            "200 ft of drip (spaghetti) tubing",
+            "Schedule 40 PVC, tied into your main water supply",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Standard 6-zone timer, ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 6495,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "grass",
+      "brand": "Grass sprinklers",
+      "collection": "Schedule 40 PVC",
+      "tagline": "Full sprinkler coverage for your lawn, built on PVC.",
+      "fixtures": [
+        {
+          "id": "gs-10",
+          "type": "sprinkler",
+          "name": "10-sprinkler lawn system",
+          "blurb": "",
+          "details": [
+            "1\" main line, branching to 3/4\"",
+            "Swing riser on every sprinkler",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Timer ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 3495,
+          "photo": ""
+        },
+        {
+          "id": "gs-15",
+          "type": "sprinkler",
+          "name": "15-sprinkler lawn system",
+          "blurb": "",
+          "details": [
+            "1\" main line, branching to 3/4\"",
+            "Swing riser on every sprinkler",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Timer ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 4695,
+          "photo": ""
+        },
+        {
+          "id": "gs-20",
+          "type": "sprinkler",
+          "name": "20-sprinkler lawn system",
+          "blurb": "",
+          "details": [
+            "1\" main line, branching to 3/4\"",
+            "Swing riser on every sprinkler",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Timer ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 5895,
+          "photo": ""
+        },
+        {
+          "id": "gs-25",
+          "type": "sprinkler",
+          "name": "25-sprinkler lawn system",
+          "blurb": "",
+          "details": [
+            "1\" main line, branching to 3/4\"",
+            "Swing riser on every sprinkler",
+            "Standard protective valve box",
+            "UF wire to every valve",
+            "Timer ready for a Wi-Fi upgrade",
+            "Timer plugs into a GFI outlet"
+          ],
+          "price": 6995,
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "title": "Timer upgrades",
+      "tagline": "Every timer plugs into a GFI outlet. Make it smarter here.",
+      "items": [
+        {
+          "id": "tu-wifi",
+          "type": "timer",
+          "name": "Wi-Fi smart timer",
+          "blurb": "Run your watering from your phone",
+          "price": 295,
+          "photo": ""
+        },
+        {
+          "id": "tu-rain",
+          "type": "timer",
+          "name": "Rain sensor",
+          "blurb": "Skips watering when it rains",
+          "price": 145,
+          "photo": ""
+        },
+        {
+          "id": "tu-soil",
+          "type": "timer",
+          "name": "Soil moisture sensor",
+          "blurb": "Waters only when the ground is dry",
+          "price": 245,
+          "photo": ""
+        },
+        {
+          "id": "tu-12",
+          "type": "timer",
+          "name": "12-zone timer",
+          "blurb": "Room to add more zones later",
+          "price": 395,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "title": "Specialty",
+      "tagline": "Extra protection and control for your system.",
+      "items": [
+        {
+          "id": "sp-backflow",
+          "type": "backflow",
+          "name": "New backflow preventer",
+          "blurb": "Keeps yard water out of your drinking water",
+          "price": 495,
+          "photo": ""
+        },
+        {
+          "id": "sp-breaker",
+          "type": "plug",
+          "name": "Wire timer to breaker panel",
+          "blurb": "Hard-wired power instead of a plug",
+          "price": 395,
+          "photo": ""
+        },
+        {
+          "id": "sp-deepbox",
+          "type": "box",
+          "name": "Deep protective valve box",
+          "blurb": "More room and protection for your valves",
+          "price": 145,
+          "photo": ""
+        },
+        {
+          "id": "sp-meter",
+          "type": "meter",
+          "name": "Irrigation water meter",
+          "blurb": "See how much water your system uses",
+          "price": 345,
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "package": {
+    "title": "Your custom irrigation package",
+    "markup": 1.4,
+    "includes": [
+      "Your custom irrigation design",
+      "The system and parts you picked",
+      "Pro install by our own crew",
+      "Full clean-up when we're done",
+      "Backed by a 2-year limited warranty"
+    ]
+  }
+}

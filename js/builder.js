@@ -8,7 +8,8 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   let cat;
-  try { cat = await fetch('data/lighting-catalog.json').then((r) => r.json()); } catch (e) {
+  const service = document.body.getAttribute('data-service') || 'lighting';
+  try { cat = await fetch(root.dataset.catalog || 'data/lighting-catalog.json').then((r) => r.json()); } catch (e) {
     root.innerHTML = '<p class="center muted">The lighting catalog could not load. Call us at <a data-phone href="#"></a>.</p>';
     return;
   }
@@ -25,12 +26,20 @@
     wire: '<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="8"/><path d="M32 10c10 4 16 12 18 22M32 54c-10-4-16-12-18-22"/>',
     kit: '<path d="M20 22h14l4 8v14a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V30z"/><path d="M22 22v-8h10v8"/><circle cx="48" cy="40" r="10"/><circle cx="48" cy="40" r="4"/>',
     upgrade: '<path d="M32 6l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 23l16-2z" class="ray"/>',
+    drip: '<path d="M10 20h44"/><path d="M18 20v10M32 20v14M46 20v10"/><path d="M18 36c-2 3-2 5 0 6 2-1 2-3 0-6zM32 40c-2 3-2 5 0 6 2-1 2-3 0-6zM46 36c-2 3-2 5 0 6 2-1 2-3 0-6z" class="ray"/>',
+    sprinkler: '<path d="M32 58V34M24 58h16"/><rect x="26" y="26" width="12" height="8" rx="2"/><path d="M28 24c-6-8-14-10-22-10M36 24c6-8 14-10 22-10M32 24V8" class="ray"/>',
+    timer: '<rect x="12" y="12" width="40" height="40" rx="6"/><circle cx="32" cy="32" r="11"/><path d="M32 25v7l5 4" class="ray"/>',
+    backflow: '<path d="M6 40h14M44 40h14"/><path d="M20 30h24v20H20z"/><path d="M26 30v-12h12v12M28 14h8" /><path d="M24 40h16" class="ray"/>',
+    plug: '<rect x="18" y="8" width="28" height="48" rx="4"/><path d="M28 22v6M36 22v6M28 38v6M36 38v6" class="ray"/>',
+    box: '<path d="M8 26h48l-6 26H14z"/><path d="M14 26l4-10h28l4 10"/><path d="M26 38h12" class="ray"/>',
+    meter: '<circle cx="32" cy="34" r="20"/><path d="M32 34l10-10" class="ray"/><path d="M6 34h6M52 34h6"/>',
     transformer: '<rect x="14" y="10" width="36" height="44" rx="4"/><path d="M34 18l-8 14h10l-8 14" class="ray"/>',
   };
   const icon = (type) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[type] || ''}</svg>`;
 
   const all = {}; // id -> { name, price, group }
-  const qty = JSON.parse(sessionStorage.getItem('iconBuildQty') || '{}');
+  const qtyKey = 'iconBuildQty-' + service;
+  const qty = JSON.parse(sessionStorage.getItem(qtyKey) || '{}');
 
   const card = (it, group) => {
     all[it.id] = { name: it.name, price: it.price, group };
@@ -38,7 +47,8 @@
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}<span class="bld-soon">Photo coming soon</span>`}</div>
       <p class="bld-name">${esc(it.name)}</p>
-      <p class="bld-blurb">${esc(it.blurb || '')}</p>
+      ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
+      ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <p class="bld-price">${money(it.price)} <span>each</span></p>
       <div class="stepper" role="group" aria-label="How many ${esc(it.name)}">
         <button type="button" data-step="-1" aria-label="One less">−</button>
@@ -50,7 +60,7 @@
 
   let html = '';
   cat.tiers.forEach((t, i) => {
-    html += `<section class="bld-tier tier-${i + 1}">
+    html += `<section class="bld-tier tier-${i + 1} bld-n${Math.min(t.fixtures.length, 5)}">
       <header class="bld-head">
         <p class="bld-kicker">${esc(t.collection)}</p>
         <h2>${esc(t.brand)}</h2>
@@ -70,7 +80,7 @@
   const $ = (id) => document.getElementById(id);
   const bar = { total: $('buildTotal'), was: $('buildWas'), count: $('buildCount'), see: $('buildSee') };
   const pk = cat.package || { includes: [], markup: 1.4 };
-  $('myPkgTitle').textContent = pk.title || 'Your custom lighting package';
+  $('myPkgTitle').textContent = pk.title || 'Your custom package';
   $('myPkgIncludes').innerHTML = (pk.includes || []).map((x) => `<li>${esc(x)}</li>`).join('');
   // Crossed-out "original" price: about 40% higher, rounded to the nearest $10.
   const wasOf = (t) => Math.round((t * (pk.markup || 1.4)) / 10) * 10;
@@ -94,8 +104,8 @@
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
     bar.see.classList.toggle('is-off', !items);
-    sessionStorage.setItem('iconBuildQty', JSON.stringify(qty));
-    sessionStorage.setItem('iconBuild', JSON.stringify({ lines, total, was }));
+    sessionStorage.setItem(qtyKey, JSON.stringify(qty));
+    sessionStorage.setItem('iconBuild', JSON.stringify({ service, lines, total, was }));
   }
 
   root.addEventListener('click', (e) => {
