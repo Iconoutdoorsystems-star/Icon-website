@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Time — Icon Outdoor Systems</title>
+<meta name="description" content="Pick a date and arrival window for your Icon Outdoor Systems lighting, irrigation or drainage service.">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="assets/img/icon-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/site.js" defer></script>
+<script src="js/schedule.js" defer></script>
+</head>
+<body data-page="schedule" data-service="lighting">
+
+<div id="site-header"></div>
+
+<main class="section waves" style="padding-top:48px;">
+  <div class="wrap">
+    <h1 class="center" id="stepTitle">Find a time that works.</h1>
+    <nav class="steps" aria-label="Booking steps">
+      <span id="st-package">Package</span><span class="sep" aria-hidden="true">/</span>
+      <span id="st-date">Date &amp; time</span><span class="sep" aria-hidden="true">/</span>
+      <span id="st-details">Your details</span>
+    </nav>
+
+    <!-- Step 1: only shown when someone lands here without picking a package -->
+    <div class="book-panel" id="stepPackage" hidden>
+      <div class="form-grid">
+        <div class="field"><label for="pService">Service</label><select id="pService"></select></div>
+        <div class="field"><label for="pType">What you need</label><select id="pType"></select></div>
+        <div class="field full"><label for="pPackage">Package</label><select id="pPackage"></select></div>
+      </div>
+      <div style="margin-top:26px;text-align:right;"><button class="btn btn-solid" id="pkgContinue" type="button">Continue</button></div>
+    </div>
+
+    <!-- Step 2: calendar + arrival window -->
+    <div class="book-panel" id="stepDate" hidden>
+      <div class="book-grid">
+        <div>
+          <div class="cal-head">
+            <button class="cal-nav" id="prevMonth" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3 id="calTitle" aria-live="polite"></h3>
+            <button class="cal-nav" id="nextMonth" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="legend" aria-hidden="true">
+            <span><b class="l-open">14</b>Available</span>
+            <span><b class="l-sel">14</b>Selected</span>
+            <span><b class="l-off">14</b>Unavailable</span>
+          </div>
+        </div>
+        <div class="side">
+          <p class="svc-label" id="sideService"></p>
+          <p class="pkg-label" id="sidePackage"></p>
+          <p class="day-label" id="sideDay">Pick a highlighted date</p>
+          <p class="muted" id="windowsLabel" hidden>Available arrival windows</p>
+          <div class="windows" id="windows"></div>
+          <p class="tz">Arizona time (MST)</p>
+          <button class="btn btn-solid btn-block" id="dateContinue" type="button" disabled>Continue</button>
+          <p class="note" id="sampleNote" hidden style="margin-top:14px;">Showing typical availability. We'll confirm your exact time by phone.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: contact details -->
+    <form class="book-panel" id="stepDetails" hidden novalidate>
+      <p class="muted" id="detailsSummary" style="margin-bottom:24px;"></p>
+      <div class="form-grid">
+        <div class="field"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="fAddress">Service address</label><input id="fAddress" name="address" autocomplete="street-address" required></div>
+        <div class="field full"><label for="fNotes">Anything we should know? (optional)</label><textarea id="fNotes" name="notes" placeholder="Gate code, what's not working, pets in the yard…"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check full"><input type="checkbox" id="fTerms" required> I agree to the pricing terms and the <a href="terms.html" target="_blank" rel="noopener">terms of service</a>.</label>
+        <label class="check full"><input type="checkbox" id="fConsent"> I agree to receive texts and emails from Icon Outdoor Systems about offers and updates. Message and data rates may apply. Reply STOP to opt out. (Optional. You'll get your booking confirmation either way.)</label>
+      </div>
+      <p class="err" id="bookErr" role="alert" hidden></p>
+      <div style="display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap;">
+        <button class="btn btn-quiet" type="button" id="backToDate">Back</button>
+        <button class="btn btn-solid" type="submit" id="bookBtn">Book my visit</button>
+      </div>
+    </form>
+
+    <!-- Done -->
+    <div class="book-panel done-box" id="stepDone" hidden>
+      <div class="tickmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2>Your visit is booked.</h2>
+      <p class="muted" id="doneText"></p>
+      <p class="muted" style="margin-top:10px;">A confirmation is on its way to your inbox. Need to change it? Call <a data-phone href="#" style="color:var(--accent);"></a>.</p>
+    </div>
+
+    <p class="center note" style="margin-top:22px;">Prefer to talk it through? <a href="estimate.html" style="color:var(--accent);text-decoration:underline;">Request an estimate</a> instead.</p>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>
