@@ -33,6 +33,11 @@
     plug: '<rect x="18" y="8" width="28" height="48" rx="4"/><path d="M28 22v6M36 22v6M28 38v6M36 38v6" class="ray"/>',
     box: '<path d="M8 26h48l-6 26H14z"/><path d="M14 26l4-10h28l4 10"/><path d="M26 38h12" class="ray"/>',
     meter: '<circle cx="32" cy="34" r="20"/><path d="M32 34l10-10" class="ray"/><path d="M6 34h6M52 34h6"/>',
+    strip: '<rect x="6" y="24" width="52" height="14" rx="2"/><path d="M14 28v6M22 28v6M30 28v6M38 28v6M46 28v6" class="ray"/><path d="M32 40v14"/>',
+    pipe: '<path d="M6 26h40a8 8 0 0 1 8 8v20"/><path d="M6 38h34a2 2 0 0 1 2 2v14"/><path d="M50 46l4 6 4-6" class="ray"/>',
+    pump: '<rect x="18" y="20" width="28" height="34" rx="4"/><path d="M32 20V8h16"/><path d="M26 34h12M26 42h12" class="ray"/>',
+    popup: '<path d="M6 46h52"/><rect x="24" y="34" width="16" height="12" rx="2"/><path d="M26 28l-6-8M32 26V14M38 28l6-8" class="ray"/>',
+    cap: '<circle cx="32" cy="32" r="20"/><path d="M22 32h20M32 22v20M25 25l14 14M39 25L25 39" class="ray"/>',
     transformer: '<rect x="14" y="10" width="36" height="44" rx="4"/><path d="M34 18l-8 14h10l-8 14" class="ray"/>',
   };
   const icon = (type) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[type] || ''}</svg>`;
@@ -49,7 +54,7 @@
       <p class="bld-name">${esc(it.name)}</p>
       ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      <p class="bld-price">${money(it.price)} <span>each</span></p>
+      <p class="bld-price">${money(it.price)} <span>${esc(it.unit || 'each')}</span></p>
       <div class="stepper" role="group" aria-label="How many ${esc(it.name)}">
         <button type="button" data-step="-1" aria-label="One less">−</button>
         <output data-qty>${n}</output>

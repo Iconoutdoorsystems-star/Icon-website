@@ -169,36 +169,17 @@
           "name": "New installation",
           "packages": [
             {
-              "id": "1",
-              "name": "Package 01",
+              "id": "build",
+              "name": "Custom drainage build",
               "startingAt": null,
               "includes": [
-                "Grading and runoff assessment",
-                "Channel or area drains",
-                "Downspout tie-ins"
-              ]
-            },
-            {
-              "id": "2",
-              "name": "Package 02",
-              "startingAt": null,
-              "includes": [
-                "Everything in Package 01",
-                "French drain",
-                "Pop-up emitters"
-              ]
-            },
-            {
-              "id": "3",
-              "name": "Package 03",
-              "startingAt": null,
-              "includes": [
-                "Everything in Package 02",
-                "Full-property drainage plan",
-                "Dry creek bed or sump"
+                "The drains and parts you picked",
+                "Full install by our team",
+                "Your tech confirms the final design and price on site"
               ]
             }
-          ]
+          ],
+          "builder": "drainage-builder.html"
         },
         "repair": {
           "name": "Repair",

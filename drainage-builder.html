@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Drainage Estimate — Icon Outdoor Systems</title>
+<meta name="description" content="Pick your drains, tubing, drain boxes and extras and see your estimate change as you build it.">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="assets/img/icon-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261209z">
+<script src="js/site.js" defer></script>
+<script src="js/builder.js" defer></script>
+<script src="js/terms-modal.js" defer></script>
+</head>
+<body data-page="builder" data-service="drainage">
+
+<div id="site-header"></div>
+
+<main class="section waves builder-main" style="padding-top:40px;">
+  <div class="wrap">
+    <a class="page-logo" href="index.html" aria-label="Icon Outdoor Systems home"><img src="assets/img/icon-logo.png" alt="Icon Outdoor Systems" width="924" height="208"></a>
+    <div class="section-head">
+      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);">See your real estimate, live</h1>
+    </div>
+    <div id="builder" data-catalog="data/drainage-catalog.json"></div>
+    <section class="my-pkg" id="myPkg" hidden aria-live="polite">
+      <h2 id="myPkgTitle">Your custom drainage package</h2>
+      <div class="my-pkg-cols">
+        <div>
+          <h3>Your drains and parts</h3>
+          <ul class="my-pkg-list" id="myPkgItems"></ul>
+        </div>
+        <div>
+          <h3>Your install includes</h3>
+          <ul class="my-pkg-list checks" id="myPkgIncludes"></ul>
+        </div>
+      </div>
+      <p class="my-pkg-price"><s class="pkg-was" id="myPkgWas"></s> <strong id="myPkgNow"></strong></p>
+      <p class="my-pkg-save" id="myPkgSave"></p>
+      <a class="btn btn-solid my-pkg-btn" id="buildBook" href="schedule.html?service=drainage&amp;type=install&amp;package=build" data-terms="Drainage · New installation · Custom drainage package">Select package</a>
+    </section>
+    <p class="center note" id="builderNote" style="margin-top:28px;"></p>
+    <p class="center" style="margin-top:28px;"><a class="btn btn-quiet" href="drainage.html">&larr; Back</a></p>
+  </div>
+</main>
+
+<div class="build-bar" id="buildBar">
+  <div class="wrap build-bar-in">
+    <div>
+      <p class="build-count" id="buildCount">Nothing picked yet</p>
+      <p class="build-total"><span>Your estimate</span> <s class="build-was" id="buildWas"></s> <strong id="buildTotal">$0</strong></p>
+    </div>
+    <div class="build-actions">
+      <button class="btn btn-quiet" type="button" id="buildClear">Clear</button>
+      <button class="btn btn-solid is-off" type="button" id="buildSee" aria-disabled="true">See my package</button>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+</body>
+</html>
