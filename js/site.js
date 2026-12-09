@@ -11,6 +11,17 @@
   const header = document.getElementById('site-header');
   if (header) header.remove();
 
+  // A single "Home" button, top right, on every page except the home page.
+  const path = location.pathname.replace(/\/+$/, '');
+  const onHome = path === '' || /\/index(\.html)?$/.test(path);
+  if (!onHome) {
+    const home = document.createElement('a');
+    home.href = 'index.html';
+    home.className = 'home-btn';
+    home.textContent = 'Home';
+    document.body.appendChild(home);
+  }
+
   // Footer: just the Privacy and Terms links.
   const footer = document.getElementById('site-footer');
   if (footer) {
