@@ -69,13 +69,20 @@
           "packages": [
             {
               "id": "1",
-              "name": "Maintenance package",
+              "name": "Yearly light care",
               "startingAt": null,
               "includes": [
-                "Seasonal fixture cleaning and aiming",
-                "Timer adjustment",
-                "Bulb and connection check"
-              ]
+                "We deep clean every light",
+                "We oil the parts",
+                "New bulbs if you need them",
+                "We check the wires",
+                "We fix crooked or loose lights",
+                "We aim your spotlights",
+                "We tighten and seal each light",
+                "We come once a year"
+              ],
+              "deposit": 200,
+              "fine": "Pay $200 now to book. Pay the rest when we finish."
             }
           ]
         }

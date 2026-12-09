@@ -28,6 +28,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
   const price = (p) => {
+    if (typeof p.deposit === 'number' && typeof p.price !== 'number') return `${money(p.deposit)} <span class="pkg-dep">deposit</span>`;
     if (typeof p.price === 'number') return `${typeof p.listPrice === 'number' ? `<s class="pkg-was">${money(p.listPrice)}</s> ` : ''}${money(p.price)}`;
     return typeof p.startingAt === 'number' ? `Starting at ${money(p.startingAt)}` : 'Custom quote';
   };

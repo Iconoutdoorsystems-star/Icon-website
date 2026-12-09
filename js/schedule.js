@@ -70,8 +70,10 @@
   const cart = () => {
     const i = pkg(); if (!i) return null;
     const lines = [];
-    const fixed = typeof i.p.price === 'number';
-    lines.push([i.p.name, fixed ? i.p.price : i.p.startingAt]);
+    // Fixed price (repair call-out) or a deposit (maintenance) is paid online.
+    const dep = typeof i.p.price !== 'number' && typeof i.p.deposit === 'number';
+    const fixed = typeof i.p.price === 'number' || dep;
+    lines.push([dep ? `${i.p.name} deposit` : i.p.name, dep ? i.p.deposit : fixed ? i.p.price : i.p.startingAt]);
     const a = addonOf();
     if (a && state.addon === true) lines.push([a.name, a.price]);
     const total = lines.reduce((n, l) => n + (typeof l[1] === 'number' ? l[1] : 0), 0);
@@ -107,7 +109,7 @@
     fillSelect($('pType'), Object.keys(types).map((k) => [k, types[k].name]), state.type);
     const pk = types[state.type].packages;
     if (!pk.find((p) => p.id === state.packageId)) state.packageId = pk[0].id;
-    fillSelect($('pPackage'), pk.map((p) => [p.id, p.name + (typeof p.price === 'number' ? ` — ${money(p.price)}` : typeof p.startingAt === 'number' ? ` — from ${money(p.startingAt)}` : '')]), state.packageId);
+    fillSelect($('pPackage'), pk.map((p) => [p.id, p.name + (typeof p.price === 'number' ? ` — ${money(p.price)}` : typeof p.deposit === 'number' ? ` — ${money(p.deposit)} deposit` : typeof p.startingAt === 'number' ? ` — from ${money(p.startingAt)}` : '')]), state.packageId);
     document.body.setAttribute('data-service', state.service);
   }
   $('pService').addEventListener('change', (e) => { state.service = e.target.value; refreshPicker(); });

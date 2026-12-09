@@ -531,3 +531,4 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .pkg-grid.single .pkg .pkg-meta .btn{font-size:1.05rem;padding:20px 44px;}
 .pkg-grid.single .pkg .pkg-meta .pkg-price{font-size:clamp(1.9rem,2.8vw,2.4rem);}
 .pkg-grid.single .pkg .pkg-meta .pkg-was{font-size:1em;}
+.pkg-price .pkg-dep{font-size:.45em;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:.3em;}

@@ -56,11 +56,14 @@ module.exports = async (req, res) => {
   const { serviceName, typeName, pkg } = found;
   // Repair call-outs have a fixed price and can carry an inspection add-on.
   const addon = body.addon === true && found.addon ? found.addon : null;
-  const fixed = typeof pkg.price === 'number';
-  const total = fixed ? pkg.price + (addon ? addon.price : 0) : pkg.startingAt;
+  // Paid online: a fixed price (repair call-out) or a deposit (maintenance).
+  const isDeposit = typeof pkg.price !== 'number' && typeof pkg.deposit === 'number';
+  const base = typeof pkg.price === 'number' ? pkg.price : isDeposit ? pkg.deposit : null;
+  const fixed = base !== null;
+  const total = fixed ? base + (addon ? addon.price : 0) : pkg.startingAt;
   const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
-  const priceLabel = fixed ? 'Price' : 'Starting price';
-  const priceText = fixed ? money(pkg.price) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
+  const priceLabel = isDeposit ? 'Deposit (rest due when the job is done)' : fixed ? 'Price' : 'Starting price';
+  const priceText = fixed ? money(base) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
   const addonText = addon ? `${addon.name} (${money(addon.price)})` : 'None';
   const totalText = fixed ? money(total) : priceText;
   const date = body.date;
@@ -120,7 +123,7 @@ module.exports = async (req, res) => {
     const followUps = [
       sendLeadWebhook({
         type: 'booking', service: body.service, serviceName, jobType: body.type, jobTypeName: typeName,
-        packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt, price: fixed ? pkg.price : null,
+        packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt, price: fixed ? base : null, deposit: isDeposit,
         addon: addon ? addon.name : null, addonPrice: addon ? addon.price : null, total: fixed ? total : null,
         paid: !!payment, squarePaymentId: payment ? payment.id : null,
         date, arrivalWindow: win.label, start, end, calendarEventId: event.id,
