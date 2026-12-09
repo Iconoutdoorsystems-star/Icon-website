@@ -476,3 +476,5 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 @media (max-width:600px){.home-btn{top:14px;right:14px;padding:8px 16px;font-size:.72rem;}}
 @media (max-width:600px){.page-logo{margin-top:34px;}}
 @media (max-width:600px){.reviews-actions{gap:16px;margin-bottom:56px;}.reviews-actions .btn{font-size:.82rem;letter-spacing:.1em;padding:16px 14px;}}
+/* Credentials video: wider than the page column. */
+#introVideo{width:min(1500px,94vw);max-width:none;margin-left:50%;transform:translateX(-50%);}
