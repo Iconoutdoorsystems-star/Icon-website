@@ -665,3 +665,4 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .my-pkg{border-color:var(--accent);background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%),var(--panel);box-shadow:0 0 70px -24px var(--accent);--tier:var(--accent);}
 .my-pkg .my-pkg-btn{box-shadow:0 0 16px -2px var(--accent), inset 0 0 12px -4px var(--accent);}
 .my-pkg .my-pkg-btn:hover{box-shadow:0 0 24px 0 var(--accent), inset 0 0 14px -4px var(--accent);}
+.build-was,.side .cart .cart-was s,.my-pkg-price s{text-decoration-color:currentColor;}
