@@ -4,9 +4,9 @@
   "tiers": [
     {
       "id": "std",
-      "brand": "Standard drip",
+      "brand": "Standard poly line drip",
       "collection": "For plants and beds",
-      "tagline": "Flexible thin-wall poly tubing. A clean, reliable system at a great price.",
+      "tagline": "Flexible thin-wall poly line. A clean, reliable system at a great price.",
       "fixtures": [
         {
           "id": "ds-1",
@@ -17,7 +17,7 @@
             "Up to 300 ft main line",
             "50 ft of drip (spaghetti) tubing",
             "Up to 50 plants",
-            "Standard thin-wall flexible poly tubing",
+            "Standard thin-wall poly line",
             "Standard protective valve box",
             "UF wire to every valve",
             "Standard 4-zone timer, ready for a Wi-Fi upgrade",
@@ -35,7 +35,7 @@
             "Up to 600 ft main line",
             "100 ft of drip (spaghetti) tubing",
             "Up to 100 plants",
-            "Standard thin-wall flexible poly tubing",
+            "Standard thin-wall poly line",
             "Standard protective valve box",
             "UF wire to every valve",
             "Standard 6-zone timer, ready for a Wi-Fi upgrade",
@@ -48,9 +48,9 @@
     },
     {
       "id": "hd",
-      "brand": "Heavy-duty drip",
+      "brand": "Heavy-duty poly line drip",
       "collection": "For plants and beds",
-      "tagline": "Thick-wall flexible tubing that stands up to sun, roots and foot traffic.",
+      "tagline": "Thick-wall flexible poly line that stands up to sun, roots and foot traffic.",
       "fixtures": [
         {
           "id": "dh-1",
@@ -61,7 +61,7 @@
             "Up to 300 ft main line",
             "50 ft of drip (spaghetti) tubing",
             "Up to 50 plants",
-            "Heavy-duty thick-wall flexible tubing",
+            "Heavy-duty thick-wall poly line",
             "Standard protective valve box",
             "UF wire to every valve",
             "Standard 4-zone timer, ready for a Wi-Fi upgrade",
@@ -79,7 +79,7 @@
             "Up to 600 ft main line",
             "100 ft of drip (spaghetti) tubing",
             "Up to 100 plants",
-            "Heavy-duty thick-wall flexible tubing",
+            "Heavy-duty thick-wall poly line",
             "Standard protective valve box",
             "UF wire to every valve",
             "Standard 6-zone timer, ready for a Wi-Fi upgrade",
