@@ -647,3 +647,9 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .btn-solid,.btn-glow,.btn-white,.btn-solid:hover:not(:disabled),.btn-glow:hover,.btn-white:hover{box-shadow:none;}
 .btn-solid::before,.btn-glow::before{display:none;}
 .btn-solid,.btn-glow{background:#000;}
+/* The two review-section buttons keep their glow. */
+.reviews-actions .btn-white{box-shadow:0 0 16px -2px rgba(255,255,255,.7), inset 0 0 12px -4px rgba(255,255,255,.5);}
+.reviews-actions .btn-white:hover{box-shadow:0 0 28px 0 rgba(255,255,255,.8), inset 0 0 14px -4px rgba(255,255,255,.6);}
+.reviews-actions .btn-glow{background:rgba(7,9,12,.75);box-shadow:0 0 14px -2px var(--accent), inset 0 0 12px -4px var(--accent);}
+.reviews-actions .btn-glow:hover{box-shadow:0 0 22px 0 var(--accent), inset 0 0 14px -4px var(--accent);}
+.reviews-actions .btn-glow::before{display:block;}
