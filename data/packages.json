@@ -240,12 +240,15 @@
           "packages": [
             {
               "id": "1",
-              "name": "Maintenance package",
+              "name": "Drainage care plan",
               "startingAt": null,
               "includes": [
-                "Pre-monsoon drain flush",
-                "Grate and emitter cleaning",
-                "Flow test"
+                "We clean out your drains",
+                "We flush the lines",
+                "We fix leaky seals",
+                "We patch cracks",
+                "We replace small parts if needed",
+                "We come 4 times a year"
               ]
             }
           ]
