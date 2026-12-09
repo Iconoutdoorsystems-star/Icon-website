@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261209h">
+<link rel="stylesheet" href="css/style.css?v=20261209j">
 <script src="js/site.js" defer></script>
 <script src="js/builder.js" defer></script>
 <script src="js/terms-modal.js" defer></script>
@@ -27,6 +27,23 @@
       <p class="muted builder-sub">Pick your lights. Watch your price change as you go.</p>
     </div>
     <div id="builder"></div>
+    <section class="my-pkg" id="myPkg" hidden aria-live="polite">
+      <p class="bld-kicker">Made just for you</p>
+      <h2 id="myPkgTitle">Your custom lighting package</h2>
+      <div class="my-pkg-cols">
+        <div>
+          <h3>Your lights and parts</h3>
+          <ul class="my-pkg-list" id="myPkgItems"></ul>
+        </div>
+        <div>
+          <h3>Your install includes</h3>
+          <ul class="my-pkg-list checks" id="myPkgIncludes"></ul>
+        </div>
+      </div>
+      <p class="my-pkg-price"><s class="pkg-was" id="myPkgWas"></s> <strong id="myPkgNow"></strong></p>
+      <p class="my-pkg-save" id="myPkgSave"></p>
+      <a class="btn btn-solid my-pkg-btn" id="buildBook" href="schedule.html?service=lighting&amp;type=install&amp;package=build" data-terms="Lighting · New installation · Custom lighting package">Select package</a>
+    </section>
     <p class="center note" id="builderNote" style="margin-top:28px;"></p>
     <p class="center" style="margin-top:28px;"><a class="btn btn-quiet" href="lighting.html">&larr; Back</a></p>
   </div>
@@ -36,11 +53,11 @@
   <div class="wrap build-bar-in">
     <div>
       <p class="build-count" id="buildCount">Nothing picked yet</p>
-      <p class="build-total"><span>Your estimate</span> <strong id="buildTotal">$0</strong></p>
+      <p class="build-total"><span>Your estimate</span> <s class="build-was" id="buildWas"></s> <strong id="buildTotal">$0</strong></p>
     </div>
     <div class="build-actions">
       <button class="btn btn-quiet" type="button" id="buildClear">Clear</button>
-      <a class="btn btn-solid" id="buildBook" href="schedule.html?service=lighting&amp;type=install&amp;package=build" data-terms="Lighting · New installation · Custom lighting build" aria-disabled="true">Book my install</a>
+      <button class="btn btn-solid is-off" type="button" id="buildSee" aria-disabled="true">See my package</button>
     </div>
   </div>
 </div>

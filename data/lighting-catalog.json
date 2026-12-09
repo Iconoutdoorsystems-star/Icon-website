@@ -1,5 +1,5 @@
 {
-  "_readme": "Lighting build-your-estimate page (lighting-builder.html). Prices are per item, installed, in dollars. PLACEHOLDER PRICES: replace with Icon's real prices. Tiers show top to bottom in this order (most expensive first). Each brand has 30 slots. To add a product photo, put the image in assets/img/lights/ and set \"photo\" to its path (e.g. \"assets/img/lights/b-spot-1.jpg\"). Change \"name\", \"blurb\" and \"price\" to the real product. Wire, the connection kit, transformers and upgrades are in \"extras\" (shown in that order under the brands).",
+  "_readme": "Lighting build-your-estimate page (lighting-builder.html). Prices are per item, installed, in dollars. PLACEHOLDER PRICES: replace with Icon's real prices. Tiers show top to bottom in this order (most expensive first). Each brand has 30 slots. To add a product photo, put the image in assets/img/lights/ and set \"photo\" to its path (e.g. \"assets/img/lights/b-spot-1.jpg\"). Change \"name\", \"blurb\" and \"price\" to the real product. Wire, the connection kit, transformers and upgrades are in \"extras\" (shown in that order under the brands). \"package\" is the custom package card shown once something is picked: \"includes\" is the install list, and \"markup\" sets the crossed-out original price (1.4 = 40% higher).",
   "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
   "tiers": [
     {
@@ -862,5 +862,17 @@
         }
       ]
     }
-  ]
+  ],
+  "package": {
+    "title": "Your custom lighting package",
+    "markup": 1.4,
+    "includes": [
+      "A lighting design walk-through at your home",
+      "Full install by our own crew",
+      "All wire buried out of sight",
+      "Transformer set up with a timer",
+      "Every light aimed after dark",
+      "Clean-up when we are done"
+    ]
+  }
 }

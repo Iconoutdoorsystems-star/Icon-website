@@ -145,7 +145,8 @@
     const b = buildOf();
     if (b) {
       el.innerHTML = b.lines.map((l) => `<div><span>${l.qty} × ${esc(l.name)}<small>${esc(l.group)}</small></span><span>${money(l.qty * l.price)}</span></div>`).join('') +
-        `<div class="cart-total"><span>Estimate</span><span>${money(b.total)}</span></div>` +
+        (b.was > b.total ? `<div class="cart-was"><span>Original price</span><s>${money(b.was)}</s></div>` : '') +
+        `<div class="cart-total"><span>Your price</span><span>${money(b.total)}</span></div>` +
         `<a class="cart-edit" href="lighting-builder.html">Change my lights</a>`;
       el.hidden = false; return;
     }

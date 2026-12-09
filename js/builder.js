@@ -67,7 +67,13 @@
   });
   root.innerHTML = html;
 
-  const bar = { total: document.getElementById('buildTotal'), count: document.getElementById('buildCount'), book: document.getElementById('buildBook') };
+  const $ = (id) => document.getElementById(id);
+  const bar = { total: $('buildTotal'), was: $('buildWas'), count: $('buildCount'), see: $('buildSee') };
+  const pk = cat.package || { includes: [], markup: 1.4 };
+  $('myPkgTitle').textContent = pk.title || 'Your custom lighting package';
+  $('myPkgIncludes').innerHTML = (pk.includes || []).map((x) => `<li>${esc(x)}</li>`).join('');
+  // Crossed-out "original" price: about 40% higher, rounded to the nearest $10.
+  const wasOf = (t) => Math.round((t * (pk.markup || 1.4)) / 10) * 10;
   function update() {
     let total = 0; let items = 0; const lines = [];
     Object.keys(qty).forEach((id) => {
@@ -76,12 +82,20 @@
       total += n * it.price; items += n;
       lines.push({ id, group: it.group, name: it.name, qty: n, price: it.price });
     });
+    const was = wasOf(total);
     bar.total.textContent = money(total);
+    bar.was.textContent = items ? money(was) : '';
+    $('myPkg').hidden = !items;
+    $('myPkgItems').innerHTML = lines.map((l) => `<li><span>${l.qty} × ${esc(l.name)} <small>${esc(l.group)}</small></span><span>${money(l.qty * l.price)}</span></li>`).join('');
+    $('myPkgWas').textContent = money(was);
+    $('myPkgNow').textContent = money(total);
+    $('myPkgSave').textContent = items ? `You save ${money(was - total)}` : '';
+    $('buildBook').textContent = `Select package · ${money(total)}`;
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
-    bar.book.setAttribute('aria-disabled', items ? 'false' : 'true');
-    bar.book.classList.toggle('is-off', !items);
+    bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
+    bar.see.classList.toggle('is-off', !items);
     sessionStorage.setItem('iconBuildQty', JSON.stringify(qty));
-    sessionStorage.setItem('iconBuild', JSON.stringify({ lines, total }));
+    sessionStorage.setItem('iconBuild', JSON.stringify({ lines, total, was }));
   }
 
   root.addEventListener('click', (e) => {
@@ -100,9 +114,9 @@
     root.querySelectorAll('.bld-item').forEach((c) => { c.classList.remove('on'); c.querySelector('[data-qty]').textContent = 0; });
     update();
   });
-  // Don't open the booking popup until something is picked.
-  bar.book.addEventListener('click', (e) => {
-    if (bar.book.getAttribute('aria-disabled') === 'true') { e.preventDefault(); e.stopImmediatePropagation(); }
-  }, true);
+  bar.see.addEventListener('click', () => {
+    if (bar.see.getAttribute('aria-disabled') === 'true') return;
+    $('myPkg').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   update();
 })();
