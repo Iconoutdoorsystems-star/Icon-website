@@ -411,7 +411,7 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .page-logo{display:block;width:min(300px,62vw);margin:0 auto 36px;}
 
 /* ---------- Talk to our tech ---------- */
-.tech-layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;}
+.tech-layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:center;}
 .tech-card{
   position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(28,32,37,.9),rgba(17,20,24,.9));
   border:2px solid rgba(255,255,255,.9);box-shadow:0 0 16px -2px rgba(255,255,255,.6);
