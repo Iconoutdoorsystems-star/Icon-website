@@ -641,3 +641,4 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .need-card .btn-quiet,.need-card .btn-quiet:hover{box-shadow:none;border:2px solid #fff;}
 #termsGo,#termsGo:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);font-weight:600;border-color:var(--accent);box-shadow:none;text-transform:none;letter-spacing:.08em;}
 #termsGo::before{display:none;}
+.btn-quiet,.btn-quiet:hover{box-shadow:none;border:2px solid #fff;}
