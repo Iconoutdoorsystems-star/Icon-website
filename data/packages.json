@@ -159,13 +159,23 @@
           "packages": [
             {
               "id": "1",
-              "name": "Maintenance package",
-              "startingAt": null,
+              "name": "Sprinkler care plan",
+              "startingAt": 996,
+              "price": 996,
+              "deposit": 249,
+              "priceNote": "4 visits · $249 each",
+              "depositLabel": "first visit",
               "includes": [
-                "Seasonal schedule adjustment",
-                "Head cleaning and alignment",
-                "Leak and pressure check"
-              ]
+                "We set your watering schedule for the season",
+                "We replace worn drip heads",
+                "We line up your sprinkler heads",
+                "We clean out your in-ground valve boxes",
+                "We check and fix your valve wires",
+                "We check for leaks and water pressure",
+                "We come every 4 months"
+              ],
+              "fine": "Pay $249 now for your first visit. Then pay $249 after each of the other 3 visits is done.",
+              "listPrice": 1395
             }
           ]
         }

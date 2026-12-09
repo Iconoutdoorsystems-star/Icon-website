@@ -64,7 +64,9 @@ module.exports = async (req, res) => {
   const fixed = base !== null;
   const total = fixed ? base + addonSum : pkg.startingAt;
   const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
-  const priceLabel = isDeposit
+  const priceLabel = isDeposit && pkg.depositLabel
+    ? `${pkg.depositLabel[0].toUpperCase()}${pkg.depositLabel.slice(1)} (paid now)`
+    : isDeposit
     ? `Deposit${typeof pkg.price === 'number' ? ` (package ${money(pkg.price)}, ${money(pkg.price - pkg.deposit)} due when the job is done)` : ' (rest due when the job is done)'}`
     : fixed ? 'Price' : 'Starting price';
   const priceText = fixed ? money(base) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
