@@ -115,7 +115,7 @@
   $('pService').addEventListener('change', (e) => { state.service = e.target.value; refreshPicker(); });
   $('pType').addEventListener('change', (e) => { state.type = e.target.value; refreshPicker(); });
   $('pPackage').addEventListener('change', (e) => { state.packageId = e.target.value; });
-  $('pkgContinue').addEventListener('click', () => { state.addons = null; nextAfterPackage(); });
+  $('pkgContinue').addEventListener('click', () => { state.addons = null; state.editAddonsFrom = null; nextAfterPackage(); });
 
   // ---------- add-on (repair call-outs offer an inspection) ----------
   function nextAfterPackage() {
@@ -142,7 +142,7 @@
         </div>
       </div>`;
     }).join('');
-    $('addonYes').textContent = state.addons.length ? 'Continue' : 'Skip';
+    $('addonYes').textContent = state.editAddonsFrom ? 'Confirm' : state.addons.length ? 'Continue' : 'Skip';
   }
   $('addonList').addEventListener('click', (e) => {
     const b = e.target.closest('[data-addon]'); if (!b) return;
@@ -150,7 +150,12 @@
     state.addons = state.addons.includes(id) ? state.addons.filter((x) => x !== id) : state.addons.concat(id);
     renderAddons();
   });
-  $('addonYes').addEventListener('click', () => { startDateStep(); });
+  $('addonYes').addEventListener('click', () => {
+    const from = state.editAddonsFrom; state.editAddonsFrom = null;
+    startDateStep();
+    // Came here from "Change add-ons": go back to where they were, with the new total.
+    if (from === 'details' && state.date && state.windowId) $('dateContinue').click();
+  });
   // Lighting build from lighting-builder.html (an estimate, not paid online).
   const buildOf = () => {
     if (state.packageId !== 'build') return null;
@@ -178,6 +183,7 @@
   }
   $('sideCart').addEventListener('click', (e) => {
     if (!e.target.closest('#cartEdit')) return;
+    state.editAddonsFrom = $('stepDetails').hidden ? 'date' : 'details';
     startAddonStep();
   });
 
