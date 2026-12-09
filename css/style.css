@@ -434,7 +434,10 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 @media (max-width:860px){ .tech-layout{grid-template-columns:minmax(0,1fr);} .tech-card{max-width:360px;width:100%;margin:0 auto;} }
 
 /* ---------- Reviews ---------- */
-.reviews{margin-top:80px;}
+.reviews{margin-top:44px;}
+/* Heading sits the same distance below the video as the page title sits above it. */
+.reviews-head{margin-bottom:110px;}
+.reviews-head .kicker{margin:14px 0 0;}
 .reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
 .review-card{background:linear-gradient(180deg,rgba(28,32,37,.9),rgba(17,20,24,.9));border:1px solid var(--line);border-radius:10px;padding:24px 22px;display:flex;flex-direction:column;gap:12px;min-height:170px;}
 .review-card .stars{color:var(--lighting);letter-spacing:.2em;font-size:1.05rem;}
