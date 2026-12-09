@@ -26,16 +26,22 @@
   document.title = `${svc.name} ${t.name} — Icon Outdoor Systems`;
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const price = (p) => (typeof p.startingAt === 'number' ? `Starting at $${p.startingAt.toLocaleString('en-US')}` : 'Custom quote');
+  const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+  const price = (p) => {
+    if (typeof p.price === 'number') return `${typeof p.listPrice === 'number' ? `<s class="pkg-was">${money(p.listPrice)}</s> ` : ''}${money(p.price)}`;
+    return typeof p.startingAt === 'number' ? `Starting at ${money(p.startingAt)}` : 'Custom quote';
+  };
 
   grid.classList.toggle('single', t.packages.length === 1);
   grid.innerHTML = t.packages.map((p) => {
     const href = `schedule.html?service=${service}&type=${type}&package=${encodeURIComponent(p.id)}`;
     const terms = esc(`${svc.name} · ${t.name} · ${p.name}`);
+    const fineAttr = p.fine ? ` data-fine="${esc(p.fine)}"` : '';
+    const fine = p.fine ? `<p class="pkg-fine">${esc(p.fine)}</p>` : '';
     const list = `<ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
     if (t.packages.length === 1) {
-      return `<article class="pkg"><div class="pkg-meta"><p class="pkg-name">${esc(p.name)}</p><p class="pkg-price">${price(p)}</p><a class="btn btn-solid" href="${href}" data-terms="${terms}">Select package</a></div><div><p class="inc-label">Includes</p>${list}</div></article>`;
+      return `<article class="pkg"><div class="pkg-meta"><p class="pkg-name">${esc(p.name)}</p><p class="pkg-price">${price(p)}</p><a class="btn btn-solid" href="${href}" data-terms="${terms}"${fineAttr}>Select package</a></div><div><p class="inc-label">Includes</p>${list}${fine}</div></article>`;
     }
-    return `<article class="pkg"><p class="pkg-name">${esc(p.name)}</p><p class="pkg-price">${price(p)}</p><p class="inc-label">Includes</p>${list}<a class="btn btn-solid" href="${href}" data-terms="${terms}">Select package</a></article>`;
+    return `<article class="pkg"><p class="pkg-name">${esc(p.name)}</p><p class="pkg-price">${price(p)}</p><p class="inc-label">Includes</p>${list}${fine}<a class="btn btn-solid" href="${href}" data-terms="${terms}"${fineAttr}>Select package</a></article>`;
   }).join('');
 })();

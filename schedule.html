@@ -25,6 +25,7 @@
     <h1 class="center" id="stepTitle">Find a time that works.</h1>
     <nav class="steps" aria-label="Booking steps">
       <span id="st-package">Package</span><span class="sep" aria-hidden="true">/</span>
+      <span id="st-addon" hidden>Add-on</span><span class="sep" id="sep-addon" aria-hidden="true" hidden>/</span>
       <span id="st-date">Date &amp; time</span><span class="sep" aria-hidden="true">/</span>
       <span id="st-details">Your details</span>
     </nav>
@@ -37,6 +38,22 @@
         <div class="field full"><label for="pPackage">Package</label><select id="pPackage"></select></div>
       </div>
       <div style="margin-top:26px;text-align:right;"><button class="btn btn-solid" id="pkgContinue" type="button">Continue</button></div>
+    </div>
+
+    <!-- Add-on: only for packages that offer one (repair call-outs) -->
+    <div class="book-panel addon-panel" id="stepAddon" hidden>
+      <p class="muted" id="addonFor"></p>
+      <div class="addon-card">
+        <div>
+          <h3 id="addonName"></h3>
+          <p class="muted" id="addonBlurb"></p>
+        </div>
+        <p class="addon-price" id="addonPrice"></p>
+      </div>
+      <div class="addon-actions">
+        <button class="btn btn-quiet" type="button" id="addonNo">No thanks</button>
+        <button class="btn btn-solid" type="button" id="addonYes">Add to cart</button>
+      </div>
     </div>
 
     <!-- Step 2: calendar + arrival window -->
@@ -58,6 +75,7 @@
         <div class="side">
           <p class="svc-label" id="sideService"></p>
           <p class="pkg-label" id="sidePackage"></p>
+          <div class="cart" id="sideCart" hidden></div>
           <p class="day-label" id="sideDay">Pick a highlighted date</p>
           <p class="muted" id="windowsLabel" hidden>Available arrival windows</p>
           <div class="windows" id="windows"></div>
@@ -70,7 +88,8 @@
 
     <!-- Step 3: contact details -->
     <form class="book-panel" id="stepDetails" hidden novalidate>
-      <p class="muted" id="detailsSummary" style="margin-bottom:24px;"></p>
+      <p class="muted" id="detailsSummary" style="margin-bottom:12px;"></p>
+      <p class="total-line" id="detailsTotal" hidden></p>
       <div class="form-grid">
         <div class="field"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>

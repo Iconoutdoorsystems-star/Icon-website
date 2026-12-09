@@ -1,6 +1,6 @@
 // POST /api/create-booking
 // Body: { service, type, packageId, date, windowId, name, phone, email,
-//         address, notes, marketingConsent, company (spam trap) }
+//         address, notes, marketingConsent, addon (true/false), company (spam trap) }
 //
 // Icon's version of the Kiwi Pools booking backend. Kiwi charged a card
 // first; Icon books the visit without payment (the package price is a
@@ -47,6 +47,15 @@ module.exports = async (req, res) => {
   }
 
   const { serviceName, typeName, pkg } = found;
+  // Repair call-outs have a fixed price and can carry an inspection add-on.
+  const addon = body.addon === true && found.addon ? found.addon : null;
+  const fixed = typeof pkg.price === 'number';
+  const total = fixed ? pkg.price + (addon ? addon.price : 0) : pkg.startingAt;
+  const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+  const priceLabel = fixed ? 'Price' : 'Starting price';
+  const priceText = fixed ? money(pkg.price) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
+  const addonText = addon ? `${addon.name} (${money(addon.price)})` : 'None';
+  const totalText = fixed ? money(total) : priceText;
   const date = body.date;
   const dateLabel = new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const jobLine = `${serviceName} · ${typeName} · ${pkg.name}`;
@@ -63,7 +72,9 @@ module.exports = async (req, res) => {
       description:
         `Name: ${contact.name}\nPhone: ${contact.phone}\nEmail: ${contact.email}\nAddress: ${contact.address}\n` +
         `Job: ${jobLine}\nArrival window: ${win.label}\n` +
-        `Starting price: ${typeof pkg.startingAt === 'number' ? '$' + pkg.startingAt : 'custom quote'}\n` +
+        `${priceLabel}: ${priceText}\n` +
+        (found.addon ? `Add-on: ${addonText}\n` : '') +
+        (fixed ? `Total due: ${totalText}\n` : '') +
         `Notes: ${contact.notes || 'none'}\nMarketing texts/emails OK: ${contact.marketingConsent ? 'Yes' : 'No'}\n` +
         `Agreed to pricing terms + terms of service: Yes (${new Date().toISOString()})`,
       startDateTime: start,
@@ -73,19 +84,20 @@ module.exports = async (req, res) => {
     const followUps = [
       sendLeadWebhook({
         type: 'booking', service: body.service, serviceName, jobType: body.type, jobTypeName: typeName,
-        packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt,
+        packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt, price: fixed ? pkg.price : null,
+        addon: addon ? addon.name : null, addonPrice: addon ? addon.price : null, total: fixed ? total : null,
         date, arrivalWindow: win.label, start, end, calendarEventId: event.id,
         termsAccepted: true, ...contact,
       }),
       saveLead({
         Type: 'Booking', Status: 'Scheduled', Name: contact.name, Phone: contact.phone, Email: contact.email,
-        Address: contact.address, Service: serviceName, 'Job type': typeName, Package: pkg.name,
+        Address: contact.address, Service: serviceName, 'Job type': typeName, Package: pkg.name + (addon ? ` + ${addon.name}` : '') + (fixed ? ` (total ${totalText})` : ''),
         Date: date, 'Arrival window': win.label, 'Customer notes': contact.notes,
         'Marketing OK': contact.marketingConsent ? 'Yes' : 'No', 'Calendar event ID': event.id,
       }),
       (async () => {
         const c = await upsertContact({ ...contact, lifecycleStage: 'opportunity' });
-        await createDeal({ contactId: c && c.id, name: `${jobLine} — ${contact.name}`, amountDollars: pkg.startingAt });
+        await createDeal({ contactId: c && c.id, name: `${jobLine} — ${contact.name}`, amountDollars: total });
       })(),
       sendEmail({
         to: contact.email,
@@ -97,8 +109,11 @@ module.exports = async (req, res) => {
             ['Date', dateLabel],
             ['Arrival window', `${win.label} (Arizona time)`],
             ['Address', contact.address],
-            ['Starting price', typeof pkg.startingAt === 'number' ? `$${pkg.startingAt}` : 'Quoted on site'],
+            ...(fixed
+              ? [[priceLabel, priceText], ...(addon ? [['Add-on', addonText]] : []), ['Total', totalText]]
+              : [['Starting price', typeof pkg.startingAt === 'number' ? priceText : 'Quoted on site']]),
           ])}
+          ${pkg.fine ? `<p style="color:#a29d94;font-size:14px;">${escapeHtml(pkg.fine)}</p>` : ''}
           <p style="color:#a29d94;font-size:14px;">We'll call to confirm before we head out. Final pricing depends on what we find on site, and we'll always check with you before doing extra work.</p>
         `, ACCENTS[body.service]),
       }),
@@ -110,7 +125,8 @@ module.exports = async (req, res) => {
           <p style="margin:0 0 8px;font-size:18px;">New online booking</p>
           ${detailsTable([
             ['Name', contact.name], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address],
-            ['Job', jobLine], ['Date', dateLabel], ['Window', win.label], ['Notes', contact.notes],
+            ['Job', jobLine], ...(found.addon ? [['Add-on', addonText]] : []), ...(fixed ? [['Total', totalText]] : []),
+            ['Date', dateLabel], ['Window', win.label], ['Notes', contact.notes],
             ['Marketing OK', contact.marketingConsent ? 'Yes' : 'No'],
           ])}
         `, ACCENTS[body.service]),

@@ -7,23 +7,77 @@
         "install": {
           "name": "New installation",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Walkthrough and lighting design", "Path and entry lights", "Low-voltage transformer and timer"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Tree and wall uplighting", "Smart app control"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property design", "Architectural and patio accents"] }
+            {
+              "id": "1",
+              "name": "Package 01",
+              "startingAt": null,
+              "includes": [
+                "Walkthrough and lighting design",
+                "Path and entry lights",
+                "Low-voltage transformer and timer"
+              ]
+            },
+            {
+              "id": "2",
+              "name": "Package 02",
+              "startingAt": null,
+              "includes": [
+                "Everything in Package 01",
+                "Tree and wall uplighting",
+                "Smart app control"
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Package 03",
+              "startingAt": null,
+              "includes": [
+                "Everything in Package 02",
+                "Full-property design",
+                "Architectural and patio accents"
+              ]
+            }
           ]
         },
         "repair": {
           "name": "Repair",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Bulb and lens replacement", "Connection check"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Wire fault tracing and splice repair", "Fixture replacement"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Transformer replacement", "System upgrade to LED"] }
-          ]
+            {
+              "id": "callout",
+              "name": "Repair call-out",
+              "price": 99,
+              "listPrice": 159,
+              "startingAt": 99,
+              "includes": [
+                "A tech drives out to your property",
+                "Meets with you on site",
+                "Diagnoses the issue",
+                "Schedules the repair if it can't be done the same day",
+                "The $99 is credited toward your repair total"
+              ],
+              "fine": "If you decide not to go ahead with the repair, the $99 call-out is non-refundable. It covers the tech's labor, drive time and overhead."
+            }
+          ],
+          "addon": {
+            "id": "inspection",
+            "name": "Drainage & irrigation inspection",
+            "price": 49.5,
+            "blurb": "While your tech is on site, add a full drainage and irrigation check for half the call-out price."
+          }
         },
         "maintenance": {
           "name": "Maintenance",
           "packages": [
-            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Seasonal fixture cleaning and aiming", "Timer adjustment", "Bulb and connection check"] }
+            {
+              "id": "1",
+              "name": "Maintenance package",
+              "startingAt": null,
+              "includes": [
+                "Seasonal fixture cleaning and aiming",
+                "Timer adjustment",
+                "Bulb and connection check"
+              ]
+            }
           ]
         }
       }
@@ -34,23 +88,77 @@
         "install": {
           "name": "New installation",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Site walkthrough and zone plan", "Drip or spray zones", "Controller install"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Smart Wi-Fi controller", "Additional zones"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property system", "Turf and bed coverage design"] }
+            {
+              "id": "1",
+              "name": "Package 01",
+              "startingAt": null,
+              "includes": [
+                "Site walkthrough and zone plan",
+                "Drip or spray zones",
+                "Controller install"
+              ]
+            },
+            {
+              "id": "2",
+              "name": "Package 02",
+              "startingAt": null,
+              "includes": [
+                "Everything in Package 01",
+                "Smart Wi-Fi controller",
+                "Additional zones"
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Package 03",
+              "startingAt": null,
+              "includes": [
+                "Everything in Package 02",
+                "Full-property system",
+                "Turf and bed coverage design"
+              ]
+            }
           ]
         },
         "repair": {
           "name": "Repair",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Head and nozzle replacement", "Leak check"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Valve repair or replacement", "Line break repair"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Controller replacement", "Zone rework"] }
-          ]
+            {
+              "id": "callout",
+              "name": "Repair call-out",
+              "price": 99,
+              "listPrice": 159,
+              "startingAt": 99,
+              "includes": [
+                "A tech drives out to your property",
+                "Meets with you on site",
+                "Diagnoses the issue",
+                "Schedules the repair if it can't be done the same day",
+                "The $99 is credited toward your repair total"
+              ],
+              "fine": "If you decide not to go ahead with the repair, the $99 call-out is non-refundable. It covers the tech's labor, drive time and overhead."
+            }
+          ],
+          "addon": {
+            "id": "inspection",
+            "name": "Drainage & irrigation inspection",
+            "price": 49.5,
+            "blurb": "While your tech is on site, add a full drainage and irrigation check for half the call-out price."
+          }
         },
         "maintenance": {
           "name": "Maintenance",
           "packages": [
-            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Seasonal schedule adjustment", "Head cleaning and alignment", "Leak and pressure check"] }
+            {
+              "id": "1",
+              "name": "Maintenance package",
+              "startingAt": null,
+              "includes": [
+                "Seasonal schedule adjustment",
+                "Head cleaning and alignment",
+                "Leak and pressure check"
+              ]
+            }
           ]
         }
       }
@@ -61,23 +169,77 @@
         "install": {
           "name": "New installation",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Grading and runoff assessment", "Channel or area drains", "Downspout tie-ins"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "French drain", "Pop-up emitters"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property drainage plan", "Dry creek bed or sump"] }
+            {
+              "id": "1",
+              "name": "Package 01",
+              "startingAt": null,
+              "includes": [
+                "Grading and runoff assessment",
+                "Channel or area drains",
+                "Downspout tie-ins"
+              ]
+            },
+            {
+              "id": "2",
+              "name": "Package 02",
+              "startingAt": null,
+              "includes": [
+                "Everything in Package 01",
+                "French drain",
+                "Pop-up emitters"
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Package 03",
+              "startingAt": null,
+              "includes": [
+                "Everything in Package 02",
+                "Full-property drainage plan",
+                "Dry creek bed or sump"
+              ]
+            }
           ]
         },
         "repair": {
           "name": "Repair",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Drain clearing", "Grate replacement"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Pipe repair", "Emitter replacement"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Section replacement", "Regrading problem areas"] }
-          ]
+            {
+              "id": "callout",
+              "name": "Repair call-out",
+              "price": 99,
+              "listPrice": 159,
+              "startingAt": 99,
+              "includes": [
+                "A tech drives out to your property",
+                "Meets with you on site",
+                "Diagnoses the issue",
+                "Schedules the repair if it can't be done the same day",
+                "The $99 is credited toward your repair total"
+              ],
+              "fine": "If you decide not to go ahead with the repair, the $99 call-out is non-refundable. It covers the tech's labor, drive time and overhead."
+            }
+          ],
+          "addon": {
+            "id": "inspection",
+            "name": "Drainage & irrigation inspection",
+            "price": 49.5,
+            "blurb": "While your tech is on site, add a full drainage and irrigation check for half the call-out price."
+          }
         },
         "maintenance": {
           "name": "Maintenance",
           "packages": [
-            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Pre-monsoon drain flush", "Grate and emitter cleaning", "Flow test"] }
+            {
+              "id": "1",
+              "name": "Maintenance package",
+              "startingAt": null,
+              "includes": [
+                "Pre-monsoon drain flush",
+                "Grate and emitter cleaning",
+                "Flow test"
+              ]
+            }
           ]
         }
       }
@@ -86,14 +248,36 @@
   "schedule": {
     "_readme": "Arrival windows customers can pick (Arizona time). workDays: 1 = Monday ... 5 = Friday, 6 = Saturday. jobsPerWindow: how many bookings one window can hold. leadDays: earliest bookable day counted from today. To block a whole day, add an all-day event to the Icon Google Calendar.",
     "timezoneOffset": "-07:00",
-    "workDays": [1, 2, 3, 4, 5],
+    "workDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "jobsPerWindow": 1,
     "leadDays": 2,
     "maxDaysAhead": 90,
     "windows": [
-      { "id": "am1", "label": "8:00–10:00 AM", "start": "08:00", "end": "10:00" },
-      { "id": "am2", "label": "10:00 AM–12:00 PM", "start": "10:00", "end": "12:00" },
-      { "id": "pm1", "label": "1:00–3:00 PM", "start": "13:00", "end": "15:00" }
+      {
+        "id": "am1",
+        "label": "8:00–10:00 AM",
+        "start": "08:00",
+        "end": "10:00"
+      },
+      {
+        "id": "am2",
+        "label": "10:00 AM–12:00 PM",
+        "start": "10:00",
+        "end": "12:00"
+      },
+      {
+        "id": "pm1",
+        "label": "1:00–3:00 PM",
+        "start": "13:00",
+        "end": "15:00"
+      }
     ]
-  }
+  },
+  "_readme_repair": "Repair is one fixed-price call-out per service. price = what the customer pays now, listPrice = the crossed-out regular price. addon = the optional add-on offered right after they pick the repair (its price is half the call-out)."
 }

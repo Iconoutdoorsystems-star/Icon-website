@@ -21,6 +21,7 @@
     month: null, // { y, m } (m 0-based)
     days: {}, // iso -> [windowIds]
     sample: false,
+    addon: null, // null = not asked yet, true = added, false = declined
   };
 
   // ---------- helpers ----------
@@ -35,16 +36,33 @@
     const p = t.packages.find((x) => x.id === state.packageId); if (!p) return null;
     return { s, t, p };
   };
+  const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+  const addonOf = () => { const i = pkg(); return i && i.t.addon ? i.t.addon : null; };
+  // Cart: the package plus the add-on (if they took it). Fixed-price
+  // packages (repair call-outs) have a real total; others are a starting price.
+  const cart = () => {
+    const i = pkg(); if (!i) return null;
+    const lines = [];
+    const fixed = typeof i.p.price === 'number';
+    lines.push([i.p.name, fixed ? i.p.price : i.p.startingAt]);
+    const a = addonOf();
+    if (a && state.addon === true) lines.push([a.name, a.price]);
+    const total = lines.reduce((n, l) => n + (typeof l[1] === 'number' ? l[1] : 0), 0);
+    return { lines, total, fixed };
+  };
   const winLabel = (id) => (cfg.windows.find((w) => w.id === id) || {}).label || '';
 
   function setStep(step) {
-    ['Package', 'Date', 'Details', 'Done'].forEach((s) => { const el = $('step' + s); if (el) el.hidden = s.toLowerCase() !== step; });
-    const order = ['package', 'date', 'details'];
+    ['Package', 'Addon', 'Date', 'Details', 'Done'].forEach((s) => { const el = $('step' + s); if (el) el.hidden = s.toLowerCase() !== step; });
+    const hasAddon = !!addonOf();
+    $('st-addon').hidden = !hasAddon;
+    $('sep-addon').hidden = !hasAddon;
+    const order = ['package', 'addon', 'date', 'details'];
     order.forEach((s, i) => {
       const el = $('st-' + s);
       el.className = s === step ? 'on' : order.indexOf(step) > i || step === 'done' ? 'done' : '';
     });
-    $('stepTitle').textContent = step === 'package' ? 'Choose your package.' : step === 'details' ? 'Almost done.' : step === 'done' ? 'See you soon.' : 'Find a time that works.';
+    $('stepTitle').textContent = step === 'package' ? 'Choose your package.' : step === 'addon' ? 'Add an inspection?' : step === 'details' ? 'Almost done.' : step === 'done' ? 'See you soon.' : 'Find a time that works.';
     if (state.service) document.body.setAttribute('data-service', state.service);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -62,13 +80,40 @@
     fillSelect($('pType'), Object.keys(types).map((k) => [k, types[k].name]), state.type);
     const pk = types[state.type].packages;
     if (!pk.find((p) => p.id === state.packageId)) state.packageId = pk[0].id;
-    fillSelect($('pPackage'), pk.map((p) => [p.id, p.name + (typeof p.startingAt === 'number' ? ` — from $${p.startingAt}` : '')]), state.packageId);
+    fillSelect($('pPackage'), pk.map((p) => [p.id, p.name + (typeof p.price === 'number' ? ` — ${money(p.price)}` : typeof p.startingAt === 'number' ? ` — from ${money(p.startingAt)}` : '')]), state.packageId);
     document.body.setAttribute('data-service', state.service);
   }
   $('pService').addEventListener('change', (e) => { state.service = e.target.value; refreshPicker(); });
   $('pType').addEventListener('change', (e) => { state.type = e.target.value; refreshPicker(); });
   $('pPackage').addEventListener('change', (e) => { state.packageId = e.target.value; });
-  $('pkgContinue').addEventListener('click', () => { startDateStep(); });
+  $('pkgContinue').addEventListener('click', () => { state.addon = null; nextAfterPackage(); });
+
+  // ---------- add-on (repair call-outs offer an inspection) ----------
+  function nextAfterPackage() {
+    if (addonOf() && state.addon === null) startAddonStep(); else startDateStep();
+  }
+  function startAddonStep() {
+    const i = pkg(); const a = addonOf();
+    $('addonFor').textContent = `You picked: ${i.s.name} ${i.p.name.toLowerCase()} (${money(i.p.price)}).`;
+    $('addonName').textContent = a.name;
+    $('addonBlurb').textContent = a.blurb || '';
+    $('addonPrice').textContent = '+' + money(a.price);
+    setStep('addon');
+  }
+  $('addonYes').addEventListener('click', () => { state.addon = true; startDateStep(); });
+  $('addonNo').addEventListener('click', () => { state.addon = false; startDateStep(); });
+  function renderCart() {
+    const c = cart(); const el = $('sideCart');
+    if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }
+    el.innerHTML = c.lines.map(([n, v]) => `<div><span>${esc(n)}</span><span>${money(v)}</span></div>`).join('') +
+      `<div class="cart-total"><span>Total</span><span>${money(c.total)}</span></div>` +
+      (addonOf() ? `<button type="button" class="cart-edit" id="cartEdit">${state.addon ? 'Remove inspection' : 'Add inspection'}</button>` : '');
+    el.hidden = false;
+  }
+  $('sideCart').addEventListener('click', (e) => {
+    if (!e.target.closest('#cartEdit')) return;
+    state.addon = !state.addon; renderCart();
+  });
 
   // ---------- step 2: calendar ----------
   function localAvailability(y, m) {
@@ -161,6 +206,7 @@
     if (!info) { refreshPicker(); setStep('package'); return; }
     $('sideService').textContent = info.s.name;
     $('sidePackage').textContent = `${info.t.name} · ${info.p.name}`;
+    renderCart();
     if (!state.month) {
       const first = addDays(azToday(), cfg.leadDays).split('-').map(Number);
       state.month = { y: first[0], m: first[1] - 1 };
@@ -172,6 +218,9 @@
   $('dateContinue').addEventListener('click', () => {
     const info = pkg();
     $('detailsSummary').textContent = `${info.s.name} ${info.t.name.toLowerCase()}, ${info.p.name} — ${dateLabel(state.date)}, ${winLabel(state.windowId)} (Arizona time)`;
+    const c = cart();
+    $('detailsTotal').hidden = !(c && c.fixed);
+    if (c && c.fixed) $('detailsTotal').textContent = `${c.lines.map(([n, v]) => `${n} ${money(v)}`).join(' + ')} · Total due: ${money(c.total)}`;
     setStep('details');
     $('fName').focus({ preventScroll: true });
   });
@@ -195,7 +244,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          service: state.service, type: state.type, packageId: state.packageId,
+          service: state.service, type: state.type, packageId: state.packageId, addon: state.addon === true,
           date: state.date, windowId: state.windowId,
           name: $('fName').value.trim(), phone: $('fPhone').value.trim(), email: $('fEmail').value.trim(),
           address: $('fAddress').value.trim(), notes: $('fNotes').value.trim(),
@@ -224,5 +273,5 @@
   // Visitors who already agreed in the "Before you continue" popup arrive
   // with ?agreed=1, so the box starts ticked (they can still untick it).
   if (params.get('agreed') === '1') $('fTerms').checked = true;
-  if (pkg()) startDateStep(); else { refreshPicker(); setStep('package'); }
+  if (pkg()) nextAfterPackage(); else { refreshPicker(); setStep('package'); }
 })();
