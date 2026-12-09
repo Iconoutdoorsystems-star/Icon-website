@@ -61,6 +61,9 @@ p{margin:0;}
   content:'';position:absolute;z-index:-1;pointer-events:none;
   width:min(520px,60vw);aspect-ratio:600/240;
   background:url('../assets/img/waves.svg') no-repeat center/contain;opacity:.55;
+  /* fade both ends so the lines taper off instead of stopping in a hard edge */
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 35%, #000 80%, transparent 100%);
+          mask-image:linear-gradient(to right, transparent 0%, #000 35%, #000 80%, transparent 100%);
 }
 .waves::before{top:40px;right:-40px;}
 .waves::after{bottom:0;left:-60px;transform:scaleX(-1) rotate(180deg);opacity:.4;}
@@ -452,5 +455,4 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 
 /* Topographic background for inner pages (same as the home page) */
 .topo-bg{position:relative;isolation:isolate;}
-.topo-bg::selection{background:transparent;}
-.topo-bg > .topo{position:absolute;inset:0;z-index:-2;background:url('../assets/img/topo.svg') center top/cover repeat-y;opacity:.6;pointer-events:none;}
+.topo-bg > .topo{position:absolute;inset:0;z-index:-2;background:url('../assets/img/topo.svg') center top/cover repeat-y;opacity:.6;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent);mask-image:linear-gradient(to bottom,#000 75%,transparent);}
