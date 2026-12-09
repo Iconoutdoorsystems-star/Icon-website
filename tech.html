@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/site.js" defer></script>
+<script src="js/address.js" defer></script>
 </head>
 <body data-page="tech" data-service="lighting">
 
@@ -22,7 +23,7 @@
     <a class="page-logo" href="index.html" aria-label="Icon Outdoor Systems home"><img src="assets/img/icon-logo.png" alt="Icon Outdoor Systems" width="924" height="208"></a>
     <div class="section-head">
       <h1>Talk to our tech on call.</h1>
-      <p>Tell us what's going on and you'll get Alex's direct number and email right away.</p>
+      <p>Send Alex a few details so Alex knows who you are and what you need, then reach Alex directly by phone or email.</p>
     </div>
 
     <div class="tech-layout">
@@ -34,7 +35,7 @@
           <a class="tech-line" id="techPhone" href="#" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg><span>000-000-0000</span></a>
           <a class="tech-line" id="techEmail" href="#" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>hidden@example.com</span></a>
         </div>
-        <div class="tech-lock" id="techLock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Fill out the form to unlock Alex's direct line</span></div>
+        <div class="tech-lock" id="techLock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Send your details to see Alex's direct number and email</span></div>
       </aside>
 
       <div>
@@ -43,7 +44,7 @@
         <div class="field"><label for="eName">Name</label><input id="eName" name="name" autocomplete="name" required></div>
         <div class="field"><label for="ePhone">Phone</label><input id="ePhone" name="phone" type="tel" autocomplete="tel" required></div>
         <div class="field"><label for="eEmail">Email</label><input id="eEmail" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="eAddress">Project address</label><input id="eAddress" name="address" autocomplete="street-address" required></div>
+        <div class="field"><label for="eAddress">Project address</label><input id="eAddress" name="address" autocomplete="street-address" placeholder="Start typing your address" data-address-suggest required></div>
         <div class="field"><label for="eService">Service</label>
           <select id="eService" name="service">
             <option value="lighting">Lighting</option>
@@ -65,7 +66,7 @@
         <label class="check full"><input type="checkbox" id="eConsent"> I agree to receive texts and emails from Icon Outdoor Systems about offers and updates. Message and data rates may apply. Reply STOP to opt out. (Optional.)</label>
       </div>
       <p class="err" id="estErr" role="alert" hidden></p>
-          <div style="margin-top:26px;text-align:right;"><button class="btn btn-white" type="submit" id="estBtn">Get Alex's info</button></div>
+          <div style="margin-top:26px;text-align:right;"><button class="btn btn-white" type="submit" id="estBtn">Send Alex your info</button></div>
         </form>
 
         <div class="book-panel done-box" id="techDone" hidden>
@@ -122,7 +123,7 @@
       } catch (ex) {
         err.textContent = ex.message; err.hidden = false;
       } finally {
-        btn.disabled = false; btn.textContent = 'Get Alex\'s info';
+        btn.disabled = false; btn.textContent = 'Send Alex your info';
       }
     });
   })();

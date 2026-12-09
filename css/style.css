@@ -443,3 +443,9 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 
 /* ---------- Get started (pick a service) ---------- */
 .pick-cards{padding:0;}
+
+/* ---------- Address suggestions ---------- */
+.addr-wrap{position:relative;}
+.addr-list{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:6px 0;list-style:none;z-index:20;background:#0f1215;border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);}
+.addr-list li{padding:10px 14px;font-size:.92rem;cursor:pointer;color:var(--text);}
+.addr-list li:hover,.addr-list li.on{background:var(--panel-2);}
