@@ -38,12 +38,22 @@
               "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
             }
           ],
-          "addon": {
-            "id": "inspection",
-            "name": "Drainage & irrigation inspection",
-            "price": 49.5,
-            "blurb": "While we're there, we check your sprinklers and drains. Half price."
-          }
+          "addons": [
+            {
+              "id": "irrigation",
+              "name": "Sprinkler check",
+              "blurb": "While we are there, we check your sprinklers and drip lines.",
+              "listPrice": 99,
+              "price": 49.5
+            },
+            {
+              "id": "drainage",
+              "name": "Drainage check",
+              "blurb": "While we are there, we check your drains and runoff.",
+              "listPrice": 99,
+              "price": 49.5
+            }
+          ]
         },
         "maintenance": {
           "name": "Maintenance",
@@ -127,12 +137,22 @@
               "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
             }
           ],
-          "addon": {
-            "id": "inspection",
-            "name": "Drainage & irrigation inspection",
-            "price": 49.5,
-            "blurb": "While we're there, we check your sprinklers and drains. Half price."
-          }
+          "addons": [
+            {
+              "id": "lighting",
+              "name": "Lighting check",
+              "blurb": "While we are there, we check all your outdoor lights.",
+              "listPrice": 99,
+              "price": 49.5
+            },
+            {
+              "id": "drainage",
+              "name": "Drainage check",
+              "blurb": "While we are there, we check your drains and runoff.",
+              "listPrice": 99,
+              "price": 49.5
+            }
+          ]
         },
         "maintenance": {
           "name": "Maintenance",
@@ -207,12 +227,22 @@
               "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
             }
           ],
-          "addon": {
-            "id": "inspection",
-            "name": "Drainage & irrigation inspection",
-            "price": 49.5,
-            "blurb": "While we're there, we check your sprinklers and drains. Half price."
-          }
+          "addons": [
+            {
+              "id": "lighting",
+              "name": "Lighting check",
+              "blurb": "While we are there, we check all your outdoor lights.",
+              "listPrice": 99,
+              "price": 49.5
+            },
+            {
+              "id": "irrigation",
+              "name": "Sprinkler check",
+              "blurb": "While we are there, we check your sprinklers and drip lines.",
+              "listPrice": 99,
+              "price": 49.5
+            }
+          ]
         },
         "maintenance": {
           "name": "Maintenance",

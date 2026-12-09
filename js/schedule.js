@@ -21,7 +21,7 @@
     month: null, // { y, m } (m 0-based)
     days: {}, // iso -> [windowIds]
     sample: false,
-    addon: null, // null = not asked yet, true = added, false = declined
+    addons: null, // null = not asked yet, otherwise the list of add-on ids picked
   };
 
   // ---------- Square card form (fixed-price packages only) ----------
@@ -64,7 +64,8 @@
     return { s, t, p };
   };
   const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
-  const addonOf = () => { const i = pkg(); return i && i.t.addon ? i.t.addon : null; };
+  const addonsOf = () => { const i = pkg(); return i && Array.isArray(i.t.addons) && i.t.addons.length ? i.t.addons : null; };
+  const pickedAddons = () => (addonsOf() || []).filter((a) => (state.addons || []).includes(a.id));
   // Cart: the package plus the add-on (if they took it). Fixed-price
   // packages (repair call-outs) have a real total; others are a starting price.
   const cart = () => {
@@ -74,8 +75,7 @@
     const dep = typeof i.p.deposit === 'number';
     const fixed = typeof i.p.price === 'number' || dep;
     lines.push([dep ? `${i.p.name} deposit` : i.p.name, dep ? i.p.deposit : fixed ? i.p.price : i.p.startingAt]);
-    const a = addonOf();
-    if (a && state.addon === true) lines.push([a.name, a.price]);
+    pickedAddons().forEach((a) => lines.push([a.name, a.price]));
     const total = lines.reduce((n, l) => n + (typeof l[1] === 'number' ? l[1] : 0), 0);
     return { lines, total, fixed };
   };
@@ -83,7 +83,7 @@
 
   function setStep(step) {
     ['Package', 'Addon', 'Date', 'Details', 'Done'].forEach((s) => { const el = $('step' + s); if (el) el.hidden = s.toLowerCase() !== step; });
-    const hasAddon = !!addonOf();
+    const hasAddon = !!addonsOf();
     $('st-addon').hidden = !hasAddon;
     $('sep-addon').hidden = !hasAddon;
     const order = ['package', 'addon', 'date', 'details'];
@@ -91,7 +91,7 @@
       const el = $('st-' + s);
       el.className = s === step ? 'on' : order.indexOf(step) > i || step === 'done' ? 'done' : '';
     });
-    $('stepTitle').textContent = step === 'package' ? 'Choose your package.' : step === 'addon' ? 'Add an inspection?' : step === 'details' ? 'Almost done.' : step === 'done' ? 'See you soon.' : 'Find a time that works.';
+    $('stepTitle').textContent = step === 'package' ? 'Choose your package.' : step === 'addon' ? 'Want to add a check?' : step === 'details' ? 'Almost done.' : step === 'done' ? 'See you soon.' : 'Find a time that works.';
     if (state.service) document.body.setAttribute('data-service', state.service);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -115,22 +115,43 @@
   $('pService').addEventListener('change', (e) => { state.service = e.target.value; refreshPicker(); });
   $('pType').addEventListener('change', (e) => { state.type = e.target.value; refreshPicker(); });
   $('pPackage').addEventListener('change', (e) => { state.packageId = e.target.value; });
-  $('pkgContinue').addEventListener('click', () => { state.addon = null; nextAfterPackage(); });
+  $('pkgContinue').addEventListener('click', () => { state.addons = null; nextAfterPackage(); });
 
   // ---------- add-on (repair call-outs offer an inspection) ----------
   function nextAfterPackage() {
-    if (addonOf() && state.addon === null) startAddonStep(); else startDateStep();
+    if (addonsOf() && state.addons === null) startAddonStep(); else startDateStep();
   }
   function startAddonStep() {
-    const i = pkg(); const a = addonOf();
+    const i = pkg();
+    if (state.addons === null) state.addons = [];
     $('addonFor').textContent = `You picked: ${i.s.name} ${i.p.name.toLowerCase()} (${money(i.p.price)}).`;
-    $('addonName').textContent = a.name;
-    $('addonBlurb').textContent = a.blurb || '';
-    $('addonPrice').textContent = '+' + money(a.price);
+    renderAddons();
     setStep('addon');
   }
-  $('addonYes').addEventListener('click', () => { state.addon = true; startDateStep(); });
-  $('addonNo').addEventListener('click', () => { state.addon = false; startDateStep(); });
+  function renderAddons() {
+    $('addonList').innerHTML = addonsOf().map((a) => {
+      const on = state.addons.includes(a.id);
+      return `<div class="addon-card${on ? ' on' : ''}">
+        <div>
+          <h3>${esc(a.name)}</h3>
+          <p class="muted">${esc(a.blurb || '')}</p>
+        </div>
+        <div class="addon-side">
+          <p class="addon-price">${typeof a.listPrice === 'number' ? `<s class="pkg-was">${money(a.listPrice)}</s> ` : ''}${money(a.price)}</p>
+          <button type="button" class="btn ${on ? 'btn-solid' : 'btn-quiet'} addon-toggle" data-addon="${esc(a.id)}" aria-pressed="${on}">${on ? 'Added ✓' : 'Add'}</button>
+        </div>
+      </div>`;
+    }).join('');
+    $('addonYes').textContent = state.addons.length ? 'Continue' : 'Skip';
+  }
+  $('addonList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-addon]'); if (!b) return;
+    const id = b.dataset.addon;
+    state.addons = state.addons.includes(id) ? state.addons.filter((x) => x !== id) : state.addons.concat(id);
+    renderAddons();
+  });
+  $('addonYes').addEventListener('click', () => { startDateStep(); });
+  $('addonNo').addEventListener('click', () => { state.addons = []; startDateStep(); });
   // Lighting build from lighting-builder.html (an estimate, not paid online).
   const buildOf = () => {
     if (state.packageId !== 'build') return null;
@@ -153,12 +174,12 @@
     if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }
     el.innerHTML = c.lines.map(([n, v]) => `<div><span>${esc(n)}</span><span>${money(v)}</span></div>`).join('') +
       `<div class="cart-total"><span>Total</span><span>${money(c.total)}</span></div>` +
-      (addonOf() ? `<button type="button" class="cart-edit" id="cartEdit">${state.addon ? 'Remove inspection' : 'Add inspection'}</button>` : '');
+      (addonsOf() ? `<button type="button" class="cart-edit" id="cartEdit">Change add-ons</button>` : '');
     el.hidden = false;
   }
   $('sideCart').addEventListener('click', (e) => {
     if (!e.target.closest('#cartEdit')) return;
-    state.addon = !state.addon; renderCart();
+    startAddonStep();
   });
 
   // ---------- step 2: calendar ----------
@@ -303,7 +324,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          service: state.service, type: state.type, packageId: state.packageId, addon: state.addon === true, build: buildText(),
+          service: state.service, type: state.type, packageId: state.packageId, addons: (state.addons || []).slice(), build: buildText(),
           sourceId: token ? token.token : undefined, verificationToken: token && token.verificationToken ? token.verificationToken : undefined,
           date: state.date, windowId: state.windowId,
           name: $('fName').value.trim(), phone: $('fPhone').value.trim(), email: $('fEmail').value.trim(),

@@ -1,6 +1,6 @@
 // POST /api/create-booking
 // Body: { service, type, packageId, date, windowId, name, phone, email,
-//         address, notes, marketingConsent, addon (true/false),
+//         address, notes, marketingConsent, addons (list of add-on ids),
 //         sourceId + verificationToken (Square card token), company (spam trap) }
 //
 // Fixed-price packages (the $99 repair call-out + optional inspection) are
@@ -55,12 +55,14 @@ module.exports = async (req, res) => {
 
   const { serviceName, typeName, pkg } = found;
   // Repair call-outs have a fixed price and can carry an inspection add-on.
-  const addon = body.addon === true && found.addon ? found.addon : null;
+  const wanted = Array.isArray(body.addons) ? body.addons.map(String) : [];
+  const picked = found.addons.filter((a) => wanted.includes(a.id));
+  const addonSum = picked.reduce((n, a) => n + a.price, 0);
   // Paid online: a fixed price (repair call-out) or a deposit (maintenance).
   const isDeposit = typeof pkg.deposit === 'number';
   const base = isDeposit ? pkg.deposit : typeof pkg.price === 'number' ? pkg.price : null;
   const fixed = base !== null;
-  const total = fixed ? base + (addon ? addon.price : 0) : pkg.startingAt;
+  const total = fixed ? base + addonSum : pkg.startingAt;
   const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
   const priceLabel = isDeposit
     ? `Deposit${typeof pkg.price === 'number' ? ` (package ${money(pkg.price)}, ${money(pkg.price - pkg.deposit)} due when the job is done)` : ' (rest due when the job is done)'}`
@@ -68,7 +70,8 @@ module.exports = async (req, res) => {
   const priceText = fixed ? money(base) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
   const build = found.pkg && body.packageId === 'build' && typeof body.build === 'string'
     ? body.build.replace(/[^\S\n]+/g, ' ').replace(/[<>]/g, '').slice(0, 2000).trim() : '';
-  const addonText = addon ? `${addon.name} (${money(addon.price)})` : 'None';
+  const addonText = picked.length ? picked.map((a) => `${a.name} (${money(a.price)})`).join(', ') : 'None';
+  const addonNames = picked.map((a) => a.name).join(' + ');
   const totalText = fixed ? money(total) : priceText;
   const date = body.date;
   const dateLabel = new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -91,7 +94,7 @@ module.exports = async (req, res) => {
         payment = await chargeCard({
           sourceId: String(body.sourceId), verificationToken: body.verificationToken ? String(body.verificationToken) : null,
           amountDollars: total, email: contact.email, referenceId: `${body.service}-${date}`,
-          note: `${jobLine}${addon ? ' + ' + addon.name : ''} — ${contact.name}, ${date} ${win.label}`,
+          note: `${jobLine}${addonNames ? ' + ' + addonNames : ''} — ${contact.name}, ${date} ${win.label}`,
         });
       } catch (err) {
         console.error('[create-booking payment]', err.code, err.message);
@@ -110,7 +113,7 @@ module.exports = async (req, res) => {
         `Name: ${contact.name}\nPhone: ${contact.phone}\nEmail: ${contact.email}\nAddress: ${contact.address}\n` +
         `Job: ${jobLine}\nArrival window: ${win.label}\n` +
         `${priceLabel}: ${priceText}\n` +
-        (found.addon ? `Add-on: ${addonText}\n` : '') +
+        (found.addons.length ? `Add-ons: ${addonText}\n` : '') +
         (fixed ? `Total: ${totalText}\nPayment: ${paidText}\n` : '') +
         (build ? `Lighting build (estimate):\n${build}\n` : '') +
         `Notes: ${contact.notes || 'none'}\nMarketing texts/emails OK: ${contact.marketingConsent ? 'Yes' : 'No'}\n` +
@@ -129,14 +132,14 @@ module.exports = async (req, res) => {
       sendLeadWebhook({
         type: 'booking', build: build || null, service: body.service, serviceName, jobType: body.type, jobTypeName: typeName,
         packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt, price: fixed ? base : null, deposit: isDeposit,
-        addon: addon ? addon.name : null, addonPrice: addon ? addon.price : null, total: fixed ? total : null,
+        addons: picked.map((a) => ({ name: a.name, price: a.price })), total: fixed ? total : null,
         paid: !!payment, squarePaymentId: payment ? payment.id : null,
         date, arrivalWindow: win.label, start, end, calendarEventId: event.id,
         termsAccepted: true, ...contact,
       }),
       saveLead({
         Type: 'Booking', Status: 'Scheduled', Name: contact.name, Phone: contact.phone, Email: contact.email,
-        Address: contact.address, Service: serviceName, 'Job type': typeName, Package: pkg.name + (addon ? ` + ${addon.name}` : '') + (fixed ? ` (total ${totalText}${payment ? ', paid online' : ', not paid'})` : ''),
+        Address: contact.address, Service: serviceName, 'Job type': typeName, Package: pkg.name + (addonNames ? ` + ${addonNames}` : '') + (fixed ? ` (total ${totalText}${payment ? ', paid online' : ', not paid'})` : ''),
         Date: date, 'Arrival window': win.label, 'Customer notes': (build ? `Lighting build:\n${build}\n\n` : '') + (contact.notes || ''),
         'Marketing OK': contact.marketingConsent ? 'Yes' : 'No', 'Calendar event ID': event.id,
       }),
@@ -155,7 +158,7 @@ module.exports = async (req, res) => {
             ['Arrival window', `${win.label} (Arizona time)`],
             ['Address', contact.address],
             ...(fixed
-              ? [[priceLabel, priceText], ...(addon ? [['Add-on', addonText]] : []), [payment ? 'Paid' : 'Total due', totalText]]
+              ? [[priceLabel, priceText], ...(picked.length ? [['Add-ons', addonText]] : []), [payment ? 'Paid' : 'Total due', totalText]]
               : [['Starting price', typeof pkg.startingAt === 'number' ? priceText : 'Quoted on site']]),
           ])}
           ${build ? `<p style="margin:16px 0 4px;font-weight:600;">Lighting build (estimate)</p><p style="margin:0 0 12px;font-size:14px;line-height:1.6;">${escapeHtml(build).replace(/\n/g, '<br>')}</p>` : ''}
@@ -172,7 +175,7 @@ module.exports = async (req, res) => {
           <p style="margin:0 0 8px;font-size:18px;">New online booking</p>
           ${detailsTable([
             ['Name', contact.name], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address],
-            ['Job', jobLine], ...(found.addon ? [['Add-on', addonText]] : []), ...(fixed ? [['Total', totalText], ['Payment', paidText]] : []),
+            ['Job', jobLine], ...(found.addons.length ? [['Add-ons', addonText]] : []), ...(fixed ? [['Total', totalText], ['Payment', paidText]] : []),
             ['Date', dateLabel], ['Window', win.label], ['Notes', contact.notes],
             ['Marketing OK', contact.marketingConsent ? 'Yes' : 'No'],
           ])}
