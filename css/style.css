@@ -436,7 +436,10 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 /* ---------- Reviews ---------- */
 .reviews{margin-top:44px;}
 /* Heading sits the same distance below the video as the page title sits above it. */
-.reviews-head{margin-bottom:150px;}
+.reviews-head{margin-bottom:48px;}
+/* Google review + estimate buttons: same size, side by side, between the heading and the reviews. */
+.reviews-actions{display:flex;justify-content:center;gap:24px;margin-bottom:72px;flex-wrap:wrap;}
+.reviews-actions .btn{width:400px;max-width:100%;padding:18px 24px;font-size:.95rem;letter-spacing:.16em;}
 .reviews-head .kicker{margin:14px 0 0;}
 .reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
 .review-card{background:linear-gradient(180deg,rgba(28,32,37,.9),rgba(17,20,24,.9));border:1px solid var(--line);border-radius:10px;padding:24px 22px;display:flex;flex-direction:column;gap:12px;min-height:170px;}
@@ -472,3 +475,4 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .home-btn:hover,.home-btn:focus-visible{transform:translateY(-2px);box-shadow:0 0 22px 0 rgba(255,255,255,.8), inset 0 0 12px -4px rgba(255,255,255,.6);}
 @media (max-width:600px){.home-btn{top:14px;right:14px;padding:8px 16px;font-size:.72rem;}}
 @media (max-width:600px){.page-logo{margin-top:34px;}}
+@media (max-width:600px){.reviews-actions{gap:16px;margin-bottom:56px;}.reviews-actions .btn{font-size:.82rem;letter-spacing:.1em;padding:16px 14px;}}
