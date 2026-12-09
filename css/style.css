@@ -55,7 +55,8 @@ p{margin:0;}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
 
 /* decorative wave lines (top-right / bottom-left, as in the mockups) */
-.waves{position:relative;isolation:isolate;}
+/* overflow-x:clip keeps the wave lines from sticking out past the screen edge, which made iPhones zoom the whole page out */
+.waves{position:relative;isolation:isolate;overflow-x:clip;}
 .waves::before,.waves::after{
   content:'';position:absolute;z-index:-1;pointer-events:none;
   width:min(520px,60vw);aspect-ratio:600/240;
