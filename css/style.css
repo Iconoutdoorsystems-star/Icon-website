@@ -93,6 +93,7 @@ p{margin:0;}
   box-shadow:0 0 14px -2px var(--accent), inset 0 0 12px -4px var(--accent);
 }
 .btn-glow:hover{transform:translateY(-2px);box-shadow:0 0 22px 0 var(--accent), inset 0 0 14px -4px var(--accent);}
+.btn-glow.btn-rect{border-radius:6px;}
 .btn-glow::before,.btn-solid::before{
   content:'';position:absolute;inset:-10px;z-index:-1;border-radius:inherit;pointer-events:none;
   background:
