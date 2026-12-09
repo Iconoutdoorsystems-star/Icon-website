@@ -521,3 +521,5 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .svc-hero{padding-top:clamp(36px,calc((100vh - 700px) / 2),110px);}
 .svc-hero .hero-logo{width:min(560px,78vw);margin-bottom:0;}
 @media (max-width:600px){.svc-hero{padding-top:64px;}}
+/* Keep the cards above the lights in the bottom photo (photo is ~22vw tall). */
+@media (min-width:821px){.svc-main .need{padding:56px 0 calc(max(260px,22.07vw) * .8);align-items:flex-start;}.svc-main .need .section-head{margin-bottom:32px;}}
