@@ -28,18 +28,21 @@ module.exports = async (req, res) => {
   const serviceName = SERVICE_NAMES[body.service] || 'Not specified';
   const typeName = TYPE_NAMES[body.type] || 'Not specified';
   const jobLine = `${serviceName} · ${typeName}`;
+  // The "Talk to our tech on call" page sends the same form with via: 'tech'.
+  const viaTech = body.via === 'tech';
+  const kind = viaTech ? 'Tech on call request' : 'Estimate request';
   const hasCalendar = process.env.GOOGLE_SERVICE_ACCOUNT_JSON && process.env.GOOGLE_CALENDAR_ID;
 
   const tasks = {
     calendar: hasCalendar ? createCalendarEvent({
-      summary: `[ICON Estimate request] ${contact.name} — ${jobLine}`,
+      summary: `[ICON ${kind}] ${contact.name} — ${jobLine}`,
       description:
         `Call back: ${contact.phone}\nEmail: ${contact.email}\nAddress: ${contact.address}\n` +
         `Job: ${jobLine}\nDetails: ${contact.notes || 'none'}\nMarketing texts/emails OK: ${contact.marketingConsent ? 'Yes' : 'No'}`,
       notifyNow: true,
     }) : Promise.resolve(null),
     sheet: saveLead({
-      Type: 'Estimate request', Status: 'New', Name: contact.name, Phone: contact.phone, Email: contact.email,
+      Type: kind, Status: 'New', Name: contact.name, Phone: contact.phone, Email: contact.email,
       Address: contact.address, Service: serviceName, 'Job type': typeName, 'Customer notes': contact.notes,
       'Marketing OK': contact.marketingConsent ? 'Yes' : 'No',
     }),
@@ -50,13 +53,14 @@ module.exports = async (req, res) => {
     })(),
     webhook: sendLeadWebhook({
       type: 'estimate_request', service: body.service, serviceName, jobType: body.type, jobTypeName: typeName, ...contact,
+      notes: viaTech ? `Came in through "Talk to our tech on call" (they now have Alex's number).${contact.notes ? '\n' + contact.notes : ''}` : contact.notes,
     }),
     notify: sendEmail({
       to: process.env.BUSINESS_EMAIL,
       replyTo: contact.email,
-      subject: `New estimate request: ${contact.name} — ${jobLine}`,
+      subject: `New ${kind.toLowerCase()}: ${contact.name} — ${jobLine}`,
       html: wrapEmail(`
-        <p style="margin:0 0 8px;font-size:18px;">New estimate request</p>
+        <p style="margin:0 0 8px;font-size:18px;">New ${kind.toLowerCase()}</p>
         ${detailsTable([
           ['Name', contact.name], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address],
           ['Service', serviceName], ['Need', typeName], ['Details', contact.notes],

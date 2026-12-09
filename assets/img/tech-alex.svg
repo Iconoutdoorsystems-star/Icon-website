@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Alex, Icon's tech on call">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#2a3138"/><stop offset="1" stop-color="#0d1013"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b48f"/><stop offset="1" stop-color="#c98f68"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <!-- shirt -->
+  <path d="M60 400c8-78 60-118 140-118s132 40 140 118z" fill="#15191d"/>
+  <path d="M168 286l32 34 32-34" fill="none" stroke="#f28c28" stroke-width="6" stroke-linejoin="round"/>
+  <!-- neck -->
+  <path d="M172 250h56v40c-10 12-46 12-56 0z" fill="#c98f68"/>
+  <!-- head -->
+  <ellipse cx="200" cy="178" rx="74" ry="86" fill="url(#skin)"/>
+  <ellipse cx="127" cy="186" rx="12" ry="20" fill="#c98f68"/>
+  <ellipse cx="273" cy="186" rx="12" ry="20" fill="#c98f68"/>
+  <!-- hair -->
+  <path d="M126 168c-6-62 30-100 78-100 50 0 80 34 72 98-8-30-26-48-50-54-30 10-66 10-100 56z" fill="#2b1d14"/>
+  <!-- brows / eyes -->
+  <path d="M158 160q16-10 30 0M212 160q16-10 30 0" fill="none" stroke="#2b1d14" stroke-width="6" stroke-linecap="round"/>
+  <path d="M162 182q11-10 22 0M216 182q11-10 22 0" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/>
+  <!-- nose -->
+  <path d="M200 188v26q-6 4-12 0" fill="none" stroke="#a8714f" stroke-width="4" stroke-linecap="round"/>
+  <!-- smile -->
+  <path d="M164 226q36 38 72 0q-36 14-72 0z" fill="#fff" stroke="#8a4b3a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="154" cy="214" rx="12" ry="7" fill="#e79b86" opacity=".45"/>
+  <ellipse cx="246" cy="214" rx="12" ry="7" fill="#e79b86" opacity=".45"/>
+</svg>
