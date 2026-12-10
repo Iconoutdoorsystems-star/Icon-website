@@ -168,6 +168,15 @@
        "blurb": "20 inch modern, clean-lined brass path light.",
        "price": 397,
        "photo": "assets/lights/bri-bd-mpl.webp"
+      },
+      {
+       "id": "bri-tiki",
+       "type": "path",
+       "name": "Black Diamond Tiki Light",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light.",
+       "price": 897,
+       "photo": "assets/lights/bri-tiki.webp"
       }
      ]
     },
