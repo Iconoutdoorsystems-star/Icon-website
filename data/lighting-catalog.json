@@ -368,9 +368,8 @@
        "name": "Bullet Spotlight · Antique Brass",
        "watts": "4.5 W LED",
        "blurb": "Solid brass spotlight with an aged look.",
-       "price": 331,
-       "photo": "assets/lights/sol-bsb-ab.webp",
-       "est": true
+       "price": 210,
+       "photo": "assets/lights/sol-bsb-ab.webp"
       },
       {
        "id": "sol-bsb-cu",
