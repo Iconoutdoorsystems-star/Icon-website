@@ -710,6 +710,16 @@
      "title": "Down and ledge lights",
      "items": [
       {
+       "id": "lp-dl1-bk",
+       "type": "down",
+       "name": "Tree Down Light · Black",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree or wall and shines down.",
+       "price": 234,
+       "photo": "assets/lights/lp-dl1-bk.webp",
+       "est": true
+      },
+      {
        "id": "lp-dl1-bz",
        "type": "down",
        "name": "Tree Down Light · Bronze",
