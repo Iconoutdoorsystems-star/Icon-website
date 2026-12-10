@@ -52,6 +52,7 @@
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}<span class="bld-soon">Photo coming soon</span>`}</div>
       <p class="bld-name">${esc(it.name)}</p>
+      ${it.watts ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <p class="bld-price">${money(it.price)} <span>${esc(it.unit || 'each')}</span></p>
@@ -65,13 +66,19 @@
 
   let html = '';
   cat.tiers.forEach((t, i) => {
-    html += `<section class="bld-tier tier-${i + 1} bld-n${Math.min(t.fixtures.length, 5)}">
+    // A brand can list its items in named lines (Spotlights, Path lights...)
+    // or as one flat list of fixtures.
+    const lines = Array.isArray(t.lines) ? t.lines : [{ title: '', items: t.fixtures || [] }];
+    html += `<section class="bld-tier tier-${i + 1}">
       <header class="bld-head">
         <p class="bld-kicker">${esc(t.collection)}</p>
         <h2>${esc(t.brand)}</h2>
         <p class="bld-tag">${esc(t.tagline)}</p>
       </header>
-      <div class="bld-grid">${t.fixtures.map((f) => card(f, t.brand)).join('')}</div>
+      ${lines.map((l) => `<div class="bld-line bld-n${Math.min(l.items.length, 5)}">
+        ${l.title ? `<h3 class="bld-line-title">${esc(l.title)}</h3>` : ''}
+        <div class="bld-grid">${l.items.map((f) => card(f, t.brand)).join('')}</div>
+      </div>`).join('')}
     </section>`;
   });
   (cat.extras || []).forEach((g) => {

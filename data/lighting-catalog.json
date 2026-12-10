@@ -1,877 +1,818 @@
 {
-  "_readme": "Lighting build-your-estimate page (lighting-builder.html). Prices are per item, installed, in dollars. PLACEHOLDER PRICES: replace with Icon's real prices. Tiers show top to bottom in this order (most expensive first). Each brand has 30 slots. To add a product photo, put the image in assets/img/lights/ and set \"photo\" to its path (e.g. \"assets/img/lights/b-spot-1.jpg\"). Change \"name\", \"blurb\" and \"price\" to the real product. Wire, the connection kit, transformers and upgrades are in \"extras\" (shown in that order under the brands). \"package\" is the custom package card shown once something is picked: \"includes\" is the install list, and \"markup\" sets the crossed-out original price (1.4 = 40% higher).",
-  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
-  "tiers": [
+ "_readme": "Lighting builder catalog. Price shown = supplier price x 3 (installed). Items with est:true use a sister product price until the real price is known.",
+ "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
+ "tiers": [
+  {
+   "id": "brilliance",
+   "brand": "Brilliance",
+   "collection": "Luxury collection",
+   "tagline": "Solid brass and copper, built to last a lifetime.",
+   "lines": [
     {
-      "id": "brilliance",
-      "brand": "Brilliance",
-      "collection": "Signature Collection",
-      "tagline": "The finest landscape light made. Solid brass, hand-finished, and built to outlast your home.",
-      "fixtures": [
-        {
-          "id": "b-spot-1",
-          "type": "spot",
-          "name": "Spotlight · Style 1",
-          "blurb": "Lights up trees and walls",
-          "price": 325,
-          "photo": ""
-        },
-        {
-          "id": "b-spot-2",
-          "type": "spot",
-          "name": "Spotlight · Style 2",
-          "blurb": "Lights up trees and walls",
-          "price": 345,
-          "photo": ""
-        },
-        {
-          "id": "b-spot-3",
-          "type": "spot",
-          "name": "Spotlight · Style 3",
-          "blurb": "Lights up trees and walls",
-          "price": 365,
-          "photo": ""
-        },
-        {
-          "id": "b-spot-4",
-          "type": "spot",
-          "name": "Spotlight · Style 4",
-          "blurb": "Lights up trees and walls",
-          "price": 385,
-          "photo": ""
-        },
-        {
-          "id": "b-spot-5",
-          "type": "spot",
-          "name": "Spotlight · Style 5",
-          "blurb": "Lights up trees and walls",
-          "price": 405,
-          "photo": ""
-        },
-        {
-          "id": "b-path-1",
-          "type": "path",
-          "name": "Path light · Style 1",
-          "blurb": "Lights your walkways",
-          "price": 365,
-          "photo": ""
-        },
-        {
-          "id": "b-path-2",
-          "type": "path",
-          "name": "Path light · Style 2",
-          "blurb": "Lights your walkways",
-          "price": 385,
-          "photo": ""
-        },
-        {
-          "id": "b-path-3",
-          "type": "path",
-          "name": "Path light · Style 3",
-          "blurb": "Lights your walkways",
-          "price": 405,
-          "photo": ""
-        },
-        {
-          "id": "b-path-4",
-          "type": "path",
-          "name": "Path light · Style 4",
-          "blurb": "Lights your walkways",
-          "price": 425,
-          "photo": ""
-        },
-        {
-          "id": "b-path-5",
-          "type": "path",
-          "name": "Path light · Style 5",
-          "blurb": "Lights your walkways",
-          "price": 445,
-          "photo": ""
-        },
-        {
-          "id": "b-flood-1",
-          "type": "flood",
-          "name": "Flood light · Style 1",
-          "blurb": "Washes a wide area in light",
-          "price": 345,
-          "photo": ""
-        },
-        {
-          "id": "b-flood-2",
-          "type": "flood",
-          "name": "Flood light · Style 2",
-          "blurb": "Washes a wide area in light",
-          "price": 365,
-          "photo": ""
-        },
-        {
-          "id": "b-flood-3",
-          "type": "flood",
-          "name": "Flood light · Style 3",
-          "blurb": "Washes a wide area in light",
-          "price": 385,
-          "photo": ""
-        },
-        {
-          "id": "b-flood-4",
-          "type": "flood",
-          "name": "Flood light · Style 4",
-          "blurb": "Washes a wide area in light",
-          "price": 405,
-          "photo": ""
-        },
-        {
-          "id": "b-flood-5",
-          "type": "flood",
-          "name": "Flood light · Style 5",
-          "blurb": "Washes a wide area in light",
-          "price": 425,
-          "photo": ""
-        },
-        {
-          "id": "b-well-1",
-          "type": "well",
-          "name": "Well light · Style 1",
-          "blurb": "Sits in the ground, shines up",
-          "price": 395,
-          "photo": ""
-        },
-        {
-          "id": "b-well-2",
-          "type": "well",
-          "name": "Well light · Style 2",
-          "blurb": "Sits in the ground, shines up",
-          "price": 415,
-          "photo": ""
-        },
-        {
-          "id": "b-well-3",
-          "type": "well",
-          "name": "Well light · Style 3",
-          "blurb": "Sits in the ground, shines up",
-          "price": 435,
-          "photo": ""
-        },
-        {
-          "id": "b-well-4",
-          "type": "well",
-          "name": "Well light · Style 4",
-          "blurb": "Sits in the ground, shines up",
-          "price": 455,
-          "photo": ""
-        },
-        {
-          "id": "b-well-5",
-          "type": "well",
-          "name": "Well light · Style 5",
-          "blurb": "Sits in the ground, shines up",
-          "price": 475,
-          "photo": ""
-        },
-        {
-          "id": "b-wall-1",
-          "type": "wall",
-          "name": "Wall light · Style 1",
-          "blurb": "Lights steps and low walls",
-          "price": 295,
-          "photo": ""
-        },
-        {
-          "id": "b-wall-2",
-          "type": "wall",
-          "name": "Wall light · Style 2",
-          "blurb": "Lights steps and low walls",
-          "price": 315,
-          "photo": ""
-        },
-        {
-          "id": "b-wall-3",
-          "type": "wall",
-          "name": "Wall light · Style 3",
-          "blurb": "Lights steps and low walls",
-          "price": 335,
-          "photo": ""
-        },
-        {
-          "id": "b-wall-4",
-          "type": "wall",
-          "name": "Wall light · Style 4",
-          "blurb": "Lights steps and low walls",
-          "price": 355,
-          "photo": ""
-        },
-        {
-          "id": "b-wall-5",
-          "type": "wall",
-          "name": "Wall light · Style 5",
-          "blurb": "Lights steps and low walls",
-          "price": 375,
-          "photo": ""
-        },
-        {
-          "id": "b-down-1",
-          "type": "down",
-          "name": "Down light · Style 1",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 345,
-          "photo": ""
-        },
-        {
-          "id": "b-down-2",
-          "type": "down",
-          "name": "Down light · Style 2",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 365,
-          "photo": ""
-        },
-        {
-          "id": "b-down-3",
-          "type": "down",
-          "name": "Down light · Style 3",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 385,
-          "photo": ""
-        },
-        {
-          "id": "b-down-4",
-          "type": "down",
-          "name": "Down light · Style 4",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 405,
-          "photo": ""
-        },
-        {
-          "id": "b-down-5",
-          "type": "down",
-          "name": "Down light · Style 5",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 425,
-          "photo": ""
-        }
-      ]
+     "title": "Spotlights",
+     "items": [
+      {
+       "id": "bri-denali-br",
+       "type": "spot",
+       "name": "Denali Spotlight · Brass",
+       "watts": "MR16 LED bulb, 4–7 W",
+       "blurb": "Solid brass spotlight for trees and walls.",
+       "price": 1169,
+       "photo": "assets/lights/bri-denali-br.webp"
+      },
+      {
+       "id": "bri-denali-cu",
+       "type": "spot",
+       "name": "Denali Spotlight · Copper",
+       "watts": "MR16 LED bulb, 4–7 W",
+       "blurb": "Solid copper spotlight that ages to a rich patina.",
+       "price": 1169,
+       "photo": "assets/lights/bri-denali-cu.webp"
+      },
+      {
+       "id": "bri-denali-bk",
+       "type": "spot",
+       "name": "Denali Spotlight · Black",
+       "watts": "MR16 LED bulb, 4–7 W",
+       "blurb": "Solid brass spotlight with a black finish.",
+       "price": 1169,
+       "photo": "assets/lights/bri-denali-bk.webp"
+      },
+      {
+       "id": "bri-gc-br",
+       "type": "spot",
+       "name": "Grand Canyon Spotlight · Brass",
+       "watts": "PAR36 LED bulb, 7–15 W",
+       "blurb": "Big, bright brass spotlight for tall trees and the house front.",
+       "price": 1286,
+       "photo": "assets/lights/bri-gc-br.webp"
+      },
+      {
+       "id": "bri-gc-cu",
+       "type": "spot",
+       "name": "Grand Canyon Spotlight · Copper",
+       "watts": "PAR36 LED bulb, 7–15 W",
+       "blurb": "Big, bright copper spotlight for tall trees and the house front.",
+       "price": 1286,
+       "photo": "assets/lights/bri-gc-cu.webp"
+      },
+      {
+       "id": "bri-gc-bk",
+       "type": "spot",
+       "name": "Grand Canyon Spotlight · Black",
+       "watts": "PAR36 LED bulb, 7–15 W",
+       "blurb": "Big, bright black brass spotlight for tall trees and the house front.",
+       "price": 1286,
+       "photo": "assets/lights/bri-gc-bk.webp"
+      },
+      {
+       "id": "bri-bd-dl-bk",
+       "type": "spot",
+       "name": "Black Diamond Spotlight · Black",
+       "watts": "4 W LED",
+       "blurb": "Solid brass spotlight. Our most popular pick.",
+       "price": 290,
+       "photo": "assets/lights/bri-bd-dl-bk.webp"
+      },
+      {
+       "id": "bri-bd-dl-bz",
+       "type": "spot",
+       "name": "Black Diamond Spotlight · Bronze",
+       "watts": "4 W LED",
+       "blurb": "Solid brass spotlight with a bronze finish.",
+       "price": 290,
+       "photo": "assets/lights/bri-bd-dl-bz.webp"
+      },
+      {
+       "id": "bri-vb11-bk",
+       "type": "spot",
+       "name": "Versa Beam Spotlight · Black",
+       "watts": "Built-in warm LED",
+       "blurb": "Small, sleek brass spotlight for plants and accents.",
+       "price": 331,
+       "photo": "assets/lights/bri-vb11-bk.webp"
+      },
+      {
+       "id": "bri-vb11-br",
+       "type": "spot",
+       "name": "Versa Beam Spotlight · Brass",
+       "watts": "Built-in warm LED",
+       "blurb": "Small, sleek brass spotlight for plants and accents.",
+       "price": 331,
+       "photo": "assets/lights/bri-vb11-br.webp"
+      },
+      {
+       "id": "bri-vb11-ni",
+       "type": "spot",
+       "name": "Versa Beam Spotlight · Nickel",
+       "watts": "Built-in warm LED",
+       "blurb": "Small, sleek spotlight with a nickel finish.",
+       "price": 331,
+       "photo": "assets/lights/bri-vb11-ni.webp"
+      }
+     ]
     },
     {
-      "id": "fx",
-      "brand": "FX Luminaire",
-      "collection": "Designer Collection",
-      "tagline": "Designer-grade light with pro-level precision. The pick of top landscape designers.",
-      "fixtures": [
-        {
-          "id": "f-spot-1",
-          "type": "spot",
-          "name": "Spotlight · Style 1",
-          "blurb": "Lights up trees and walls",
-          "price": 265,
-          "photo": ""
-        },
-        {
-          "id": "f-spot-2",
-          "type": "spot",
-          "name": "Spotlight · Style 2",
-          "blurb": "Lights up trees and walls",
-          "price": 285,
-          "photo": ""
-        },
-        {
-          "id": "f-spot-3",
-          "type": "spot",
-          "name": "Spotlight · Style 3",
-          "blurb": "Lights up trees and walls",
-          "price": 305,
-          "photo": ""
-        },
-        {
-          "id": "f-spot-4",
-          "type": "spot",
-          "name": "Spotlight · Style 4",
-          "blurb": "Lights up trees and walls",
-          "price": 325,
-          "photo": ""
-        },
-        {
-          "id": "f-spot-5",
-          "type": "spot",
-          "name": "Spotlight · Style 5",
-          "blurb": "Lights up trees and walls",
-          "price": 345,
-          "photo": ""
-        },
-        {
-          "id": "f-path-1",
-          "type": "path",
-          "name": "Path light · Style 1",
-          "blurb": "Lights your walkways",
-          "price": 295,
-          "photo": ""
-        },
-        {
-          "id": "f-path-2",
-          "type": "path",
-          "name": "Path light · Style 2",
-          "blurb": "Lights your walkways",
-          "price": 315,
-          "photo": ""
-        },
-        {
-          "id": "f-path-3",
-          "type": "path",
-          "name": "Path light · Style 3",
-          "blurb": "Lights your walkways",
-          "price": 335,
-          "photo": ""
-        },
-        {
-          "id": "f-path-4",
-          "type": "path",
-          "name": "Path light · Style 4",
-          "blurb": "Lights your walkways",
-          "price": 355,
-          "photo": ""
-        },
-        {
-          "id": "f-path-5",
-          "type": "path",
-          "name": "Path light · Style 5",
-          "blurb": "Lights your walkways",
-          "price": 375,
-          "photo": ""
-        },
-        {
-          "id": "f-flood-1",
-          "type": "flood",
-          "name": "Flood light · Style 1",
-          "blurb": "Washes a wide area in light",
-          "price": 285,
-          "photo": ""
-        },
-        {
-          "id": "f-flood-2",
-          "type": "flood",
-          "name": "Flood light · Style 2",
-          "blurb": "Washes a wide area in light",
-          "price": 305,
-          "photo": ""
-        },
-        {
-          "id": "f-flood-3",
-          "type": "flood",
-          "name": "Flood light · Style 3",
-          "blurb": "Washes a wide area in light",
-          "price": 325,
-          "photo": ""
-        },
-        {
-          "id": "f-flood-4",
-          "type": "flood",
-          "name": "Flood light · Style 4",
-          "blurb": "Washes a wide area in light",
-          "price": 345,
-          "photo": ""
-        },
-        {
-          "id": "f-flood-5",
-          "type": "flood",
-          "name": "Flood light · Style 5",
-          "blurb": "Washes a wide area in light",
-          "price": 365,
-          "photo": ""
-        },
-        {
-          "id": "f-well-1",
-          "type": "well",
-          "name": "Well light · Style 1",
-          "blurb": "Sits in the ground, shines up",
-          "price": 325,
-          "photo": ""
-        },
-        {
-          "id": "f-well-2",
-          "type": "well",
-          "name": "Well light · Style 2",
-          "blurb": "Sits in the ground, shines up",
-          "price": 345,
-          "photo": ""
-        },
-        {
-          "id": "f-well-3",
-          "type": "well",
-          "name": "Well light · Style 3",
-          "blurb": "Sits in the ground, shines up",
-          "price": 365,
-          "photo": ""
-        },
-        {
-          "id": "f-well-4",
-          "type": "well",
-          "name": "Well light · Style 4",
-          "blurb": "Sits in the ground, shines up",
-          "price": 385,
-          "photo": ""
-        },
-        {
-          "id": "f-well-5",
-          "type": "well",
-          "name": "Well light · Style 5",
-          "blurb": "Sits in the ground, shines up",
-          "price": 405,
-          "photo": ""
-        },
-        {
-          "id": "f-wall-1",
-          "type": "wall",
-          "name": "Wall light · Style 1",
-          "blurb": "Lights steps and low walls",
-          "price": 245,
-          "photo": ""
-        },
-        {
-          "id": "f-wall-2",
-          "type": "wall",
-          "name": "Wall light · Style 2",
-          "blurb": "Lights steps and low walls",
-          "price": 265,
-          "photo": ""
-        },
-        {
-          "id": "f-wall-3",
-          "type": "wall",
-          "name": "Wall light · Style 3",
-          "blurb": "Lights steps and low walls",
-          "price": 285,
-          "photo": ""
-        },
-        {
-          "id": "f-wall-4",
-          "type": "wall",
-          "name": "Wall light · Style 4",
-          "blurb": "Lights steps and low walls",
-          "price": 305,
-          "photo": ""
-        },
-        {
-          "id": "f-wall-5",
-          "type": "wall",
-          "name": "Wall light · Style 5",
-          "blurb": "Lights steps and low walls",
-          "price": 325,
-          "photo": ""
-        },
-        {
-          "id": "f-down-1",
-          "type": "down",
-          "name": "Down light · Style 1",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 285,
-          "photo": ""
-        },
-        {
-          "id": "f-down-2",
-          "type": "down",
-          "name": "Down light · Style 2",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 305,
-          "photo": ""
-        },
-        {
-          "id": "f-down-3",
-          "type": "down",
-          "name": "Down light · Style 3",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 325,
-          "photo": ""
-        },
-        {
-          "id": "f-down-4",
-          "type": "down",
-          "name": "Down light · Style 4",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 345,
-          "photo": ""
-        },
-        {
-          "id": "f-down-5",
-          "type": "down",
-          "name": "Down light · Style 5",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 365,
-          "photo": ""
-        }
-      ]
+     "title": "Path lights",
+     "items": [
+      {
+       "id": "bri-yos-br",
+       "type": "path",
+       "name": "Yosemite Path Light · Brass",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "Tall 18 inch solid brass path light.",
+       "price": 1332,
+       "photo": "assets/lights/bri-yos-br.webp"
+      },
+      {
+       "id": "bri-yos-cu",
+       "type": "path",
+       "name": "Yosemite Path Light · Copper",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "Tall 18 inch solid copper path light.",
+       "price": 1332,
+       "photo": "assets/lights/bri-yos-cu.webp"
+      },
+      {
+       "id": "bri-yos-bk",
+       "type": "path",
+       "name": "Yosemite Path Light · Black",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "Tall 18 inch brass path light with a black finish.",
+       "price": 1332,
+       "photo": "assets/lights/bri-yos-bk.webp"
+      },
+      {
+       "id": "bri-bd-pl-bk",
+       "type": "path",
+       "name": "Black Diamond Path Light · Black",
+       "watts": "3 W LED",
+       "blurb": "18 inch brass path light for walkways.",
+       "price": 314,
+       "photo": "assets/lights/bri-bd-pl-bk.webp"
+      },
+      {
+       "id": "bri-bd-pl-bz",
+       "type": "path",
+       "name": "Black Diamond Path Light · Bronze",
+       "watts": "3 W LED",
+       "blurb": "18 inch brass path light with a bronze finish.",
+       "price": 314,
+       "photo": "assets/lights/bri-bd-pl-bz.webp"
+      },
+      {
+       "id": "bri-bd-mpl",
+       "type": "path",
+       "name": "Black Diamond Modern Path Light",
+       "watts": "3 W LED",
+       "blurb": "20 inch modern, clean-lined brass path light.",
+       "price": 397,
+       "photo": "assets/lights/bri-bd-mpl.webp"
+      }
+     ]
     },
     {
-      "id": "lp",
-      "brand": "Landscape Products",
-      "collection": "Classic Collection",
-      "tagline": "Warm, beautiful light built to last, at a price that feels too good to be true.",
-      "fixtures": [
-        {
-          "id": "l-spot-1",
-          "type": "spot",
-          "name": "Spotlight · Style 1",
-          "blurb": "Lights up trees and walls",
-          "price": 195,
-          "photo": ""
-        },
-        {
-          "id": "l-spot-2",
-          "type": "spot",
-          "name": "Spotlight · Style 2",
-          "blurb": "Lights up trees and walls",
-          "price": 215,
-          "photo": ""
-        },
-        {
-          "id": "l-spot-3",
-          "type": "spot",
-          "name": "Spotlight · Style 3",
-          "blurb": "Lights up trees and walls",
-          "price": 235,
-          "photo": ""
-        },
-        {
-          "id": "l-spot-4",
-          "type": "spot",
-          "name": "Spotlight · Style 4",
-          "blurb": "Lights up trees and walls",
-          "price": 255,
-          "photo": ""
-        },
-        {
-          "id": "l-spot-5",
-          "type": "spot",
-          "name": "Spotlight · Style 5",
-          "blurb": "Lights up trees and walls",
-          "price": 275,
-          "photo": ""
-        },
-        {
-          "id": "l-path-1",
-          "type": "path",
-          "name": "Path light · Style 1",
-          "blurb": "Lights your walkways",
-          "price": 215,
-          "photo": ""
-        },
-        {
-          "id": "l-path-2",
-          "type": "path",
-          "name": "Path light · Style 2",
-          "blurb": "Lights your walkways",
-          "price": 235,
-          "photo": ""
-        },
-        {
-          "id": "l-path-3",
-          "type": "path",
-          "name": "Path light · Style 3",
-          "blurb": "Lights your walkways",
-          "price": 255,
-          "photo": ""
-        },
-        {
-          "id": "l-path-4",
-          "type": "path",
-          "name": "Path light · Style 4",
-          "blurb": "Lights your walkways",
-          "price": 275,
-          "photo": ""
-        },
-        {
-          "id": "l-path-5",
-          "type": "path",
-          "name": "Path light · Style 5",
-          "blurb": "Lights your walkways",
-          "price": 295,
-          "photo": ""
-        },
-        {
-          "id": "l-flood-1",
-          "type": "flood",
-          "name": "Flood light · Style 1",
-          "blurb": "Washes a wide area in light",
-          "price": 205,
-          "photo": ""
-        },
-        {
-          "id": "l-flood-2",
-          "type": "flood",
-          "name": "Flood light · Style 2",
-          "blurb": "Washes a wide area in light",
-          "price": 225,
-          "photo": ""
-        },
-        {
-          "id": "l-flood-3",
-          "type": "flood",
-          "name": "Flood light · Style 3",
-          "blurb": "Washes a wide area in light",
-          "price": 245,
-          "photo": ""
-        },
-        {
-          "id": "l-flood-4",
-          "type": "flood",
-          "name": "Flood light · Style 4",
-          "blurb": "Washes a wide area in light",
-          "price": 265,
-          "photo": ""
-        },
-        {
-          "id": "l-flood-5",
-          "type": "flood",
-          "name": "Flood light · Style 5",
-          "blurb": "Washes a wide area in light",
-          "price": 285,
-          "photo": ""
-        },
-        {
-          "id": "l-well-1",
-          "type": "well",
-          "name": "Well light · Style 1",
-          "blurb": "Sits in the ground, shines up",
-          "price": 245,
-          "photo": ""
-        },
-        {
-          "id": "l-well-2",
-          "type": "well",
-          "name": "Well light · Style 2",
-          "blurb": "Sits in the ground, shines up",
-          "price": 265,
-          "photo": ""
-        },
-        {
-          "id": "l-well-3",
-          "type": "well",
-          "name": "Well light · Style 3",
-          "blurb": "Sits in the ground, shines up",
-          "price": 285,
-          "photo": ""
-        },
-        {
-          "id": "l-well-4",
-          "type": "well",
-          "name": "Well light · Style 4",
-          "blurb": "Sits in the ground, shines up",
-          "price": 305,
-          "photo": ""
-        },
-        {
-          "id": "l-well-5",
-          "type": "well",
-          "name": "Well light · Style 5",
-          "blurb": "Sits in the ground, shines up",
-          "price": 325,
-          "photo": ""
-        },
-        {
-          "id": "l-wall-1",
-          "type": "wall",
-          "name": "Wall light · Style 1",
-          "blurb": "Lights steps and low walls",
-          "price": 175,
-          "photo": ""
-        },
-        {
-          "id": "l-wall-2",
-          "type": "wall",
-          "name": "Wall light · Style 2",
-          "blurb": "Lights steps and low walls",
-          "price": 195,
-          "photo": ""
-        },
-        {
-          "id": "l-wall-3",
-          "type": "wall",
-          "name": "Wall light · Style 3",
-          "blurb": "Lights steps and low walls",
-          "price": 215,
-          "photo": ""
-        },
-        {
-          "id": "l-wall-4",
-          "type": "wall",
-          "name": "Wall light · Style 4",
-          "blurb": "Lights steps and low walls",
-          "price": 235,
-          "photo": ""
-        },
-        {
-          "id": "l-wall-5",
-          "type": "wall",
-          "name": "Wall light · Style 5",
-          "blurb": "Lights steps and low walls",
-          "price": 255,
-          "photo": ""
-        },
-        {
-          "id": "l-down-1",
-          "type": "down",
-          "name": "Down light · Style 1",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 205,
-          "photo": ""
-        },
-        {
-          "id": "l-down-2",
-          "type": "down",
-          "name": "Down light · Style 2",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 225,
-          "photo": ""
-        },
-        {
-          "id": "l-down-3",
-          "type": "down",
-          "name": "Down light · Style 3",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 245,
-          "photo": ""
-        },
-        {
-          "id": "l-down-4",
-          "type": "down",
-          "name": "Down light · Style 4",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 265,
-          "photo": ""
-        },
-        {
-          "id": "l-down-5",
-          "type": "down",
-          "name": "Down light · Style 5",
-          "blurb": "Hangs in trees like moonlight",
-          "price": 285,
-          "photo": ""
-        }
-      ]
+     "title": "Well and down lights",
+     "items": [
+      {
+       "id": "bri-yos-well",
+       "type": "well",
+       "name": "Yosemite Well Light",
+       "watts": "7 W LED",
+       "blurb": "Sits in the ground and lights up trees from below.",
+       "price": 598,
+       "photo": "assets/lights/bri-yos-well.webp"
+      },
+      {
+       "id": "bri-bisc-well",
+       "type": "well",
+       "name": "Biscayne Well Light",
+       "watts": "4 W LED",
+       "blurb": "Smaller in-ground light for plants and columns.",
+       "price": 451,
+       "photo": "assets/lights/bri-bisc-well.webp"
+      },
+      {
+       "id": "bri-bd-down",
+       "type": "down",
+       "name": "Black Diamond Down Light",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree and shines down like moonlight.",
+       "price": 447,
+       "photo": "assets/lights/bri-bd-down.webp"
+      }
+     ]
+    },
+    {
+     "title": "Transformers",
+     "items": [
+      {
+       "id": "bri-tr-150",
+       "type": "transformer",
+       "name": "150 Watt Transformer",
+       "watts": "Powers up to about 30 lights",
+       "blurb": "Stainless steel power box with a timer.",
+       "price": 835,
+       "photo": "assets/lights/bri-tr-150.webp"
+      },
+      {
+       "id": "bri-tr-300",
+       "type": "transformer",
+       "name": "300 Watt Transformer",
+       "watts": "Powers up to about 60 lights",
+       "blurb": "Stainless steel power box for bigger yards.",
+       "price": 1102,
+       "photo": "assets/lights/bri-tr-300.webp"
+      },
+      {
+       "id": "bri-tr-600",
+       "type": "transformer",
+       "name": "600 Watt Transformer",
+       "watts": "Powers up to about 120 lights",
+       "blurb": "Stainless steel power box for large estates.",
+       "price": 1903,
+       "photo": "assets/lights/bri-tr-600.webp"
+      }
+     ]
+    },
+    {
+     "title": "Upgrades",
+     "items": [
+      {
+       "id": "bri-socket",
+       "type": "upgrade",
+       "name": "Wi-Fi Smart Socket",
+       "watts": "Phone app control",
+       "blurb": "Turn your lights on and off from your phone.",
+       "price": 174,
+       "photo": "assets/lights/bri-socket.webp"
+      },
+      {
+       "id": "bri-dimmer",
+       "type": "upgrade",
+       "name": "Light Dimmer Switch",
+       "watts": "Dims the whole system",
+       "blurb": "Set your lights as bright or soft as you like.",
+       "price": 464,
+       "photo": "assets/lights/bri-dimmer.webp"
+      },
+      {
+       "id": "bri-sector",
+       "type": "upgrade",
+       "name": "Sector Selector Smart Controller",
+       "watts": "4 zones, 800 W",
+       "blurb": "Control 4 areas of your yard on their own from your phone.",
+       "price": 1486,
+       "photo": "assets/lights/bri-sector.webp"
+      },
+      {
+       "id": "bri-chm-g4",
+       "type": "upgrade",
+       "name": "Chameleon Color Bulb · Path",
+       "watts": "2.5 W color LED",
+       "blurb": "Path light bulb that changes colors from your phone.",
+       "price": 167,
+       "photo": "assets/lights/bri-chm-g4.webp"
+      },
+      {
+       "id": "bri-par36",
+       "type": "upgrade",
+       "name": "PAR36 LED Bulb",
+       "watts": "7 W LED",
+       "blurb": "Bright bulb for Grand Canyon spotlights and well lights.",
+       "price": 234,
+       "photo": "assets/lights/bri-par36.webp"
+      },
+      {
+       "id": "bri-deck",
+       "type": "upgrade",
+       "name": "Deck Mount",
+       "watts": "Fits Black Diamond lights",
+       "blurb": "Mounts a light on a deck or flat surface.",
+       "price": 117,
+       "photo": "assets/lights/bri-deck.webp"
+      }
+     ]
     }
-  ],
-  "extras": [
+   ]
+  },
+  {
+   "id": "sollos",
+   "brand": "Sollos",
+   "collection": "Premium collection",
+   "tagline": "Pro-grade lights with clean, modern style.",
+   "lines": [
     {
-      "title": "Wire and connections",
-      "tagline": "Heavy-duty low-voltage cable, buried out of sight, plus the kit to connect it all.",
-      "items": [
-        {
-          "id": "w-250",
-          "type": "wire",
-          "name": "250 ft spool",
-          "blurb": "Small yards",
-          "price": 189,
-          "photo": ""
-        },
-        {
-          "id": "w-500",
-          "type": "wire",
-          "name": "500 ft spool",
-          "blurb": "Most homes",
-          "price": 349,
-          "photo": ""
-        },
-        {
-          "id": "w-1000",
-          "type": "wire",
-          "name": "1000 ft spool",
-          "blurb": "Big properties",
-          "price": 649,
-          "photo": ""
-        },
-        {
-          "id": "k-bundle",
-          "type": "kit",
-          "name": "Wire nuts + tape bundle",
-          "blurb": "Waterproof wire nuts and electrical tape, one pack",
-          "price": 49,
-          "photo": ""
-        }
-      ]
+     "title": "Spotlights",
+     "items": [
+      {
+       "id": "sol-bsb060-tb",
+       "type": "spot",
+       "name": "Bullet Spotlight · Black",
+       "watts": "4.5 W LED",
+       "blurb": "Aluminum spotlight for trees and walls.",
+       "price": 197,
+       "photo": "assets/lights/sol-bsb060-tb.webp"
+      },
+      {
+       "id": "sol-bsb060-tz",
+       "type": "spot",
+       "name": "Bullet Spotlight · Bronze",
+       "watts": "4.5 W LED",
+       "blurb": "Aluminum spotlight with a bronze finish.",
+       "price": 197,
+       "photo": "assets/lights/sol-bsb060-tz.webp"
+      },
+      {
+       "id": "sol-bsb-ab",
+       "type": "spot",
+       "name": "Bullet Spotlight · Antique Brass",
+       "watts": "4.5 W LED",
+       "blurb": "Solid brass spotlight with an aged look.",
+       "price": 331,
+       "photo": "assets/lights/sol-bsb-ab.webp",
+       "est": true
+      },
+      {
+       "id": "sol-bsb-cu",
+       "type": "spot",
+       "name": "Bullet Spotlight · Copper",
+       "watts": "4.5 W LED",
+       "blurb": "Solid copper spotlight that ages to a patina.",
+       "price": 331,
+       "photo": "assets/lights/sol-bsb-cu.webp",
+       "est": true
+      },
+      {
+       "id": "sol-bmb062-tb",
+       "type": "spot",
+       "name": "Modern Bullet Spotlight · Black",
+       "watts": "4.5 W LED",
+       "blurb": "Rounded modern spotlight in black.",
+       "price": 197,
+       "photo": "assets/lights/sol-bmb062-tb.webp"
+      },
+      {
+       "id": "sol-bmb062-tz",
+       "type": "spot",
+       "name": "Modern Bullet Spotlight · Bronze",
+       "watts": "4.5 W LED",
+       "blurb": "Rounded modern spotlight in bronze.",
+       "price": 197,
+       "photo": "assets/lights/sol-bmb062-tz.webp"
+      },
+      {
+       "id": "sol-bcb065-tz",
+       "type": "spot",
+       "name": "Contemporary Spotlight · Bronze",
+       "watts": "4.5 W LED",
+       "blurb": "Ribbed spotlight with a bronze finish.",
+       "price": 197,
+       "photo": "assets/lights/sol-bcb065-tz.webp"
+      },
+      {
+       "id": "sol-bcb067-ss",
+       "type": "spot",
+       "name": "Straight Spotlight · Stainless",
+       "watts": "4.5 W LED",
+       "blurb": "Stainless steel spotlight that will not rust.",
+       "price": 331,
+       "photo": "assets/lights/sol-bcb067-ss.webp",
+       "est": true
+      }
+     ]
     },
     {
-      "title": "Transformers",
-      "tagline": "Powers your lights and turns them on and off by themselves.",
-      "items": [
-        {
-          "id": "t-150",
-          "type": "transformer",
-          "name": "150 watt",
-          "blurb": "Up to about 15 lights",
-          "price": 495,
-          "photo": ""
-        },
-        {
-          "id": "t-300",
-          "type": "transformer",
-          "name": "300 watt",
-          "blurb": "Up to about 30 lights",
-          "price": 695,
-          "photo": ""
-        },
-        {
-          "id": "t-600",
-          "type": "transformer",
-          "name": "600 watt",
-          "blurb": "Up to about 60 lights",
-          "price": 995,
-          "photo": ""
-        },
-        {
-          "id": "t-900",
-          "type": "transformer",
-          "name": "900 watt",
-          "blurb": "Up to about 90 lights",
-          "price": 1295,
-          "photo": ""
-        }
-      ]
+     "title": "Path lights",
+     "items": [
+      {
+       "id": "sol-psh040",
+       "type": "path",
+       "name": "Shade Path Light · 4 inch",
+       "watts": "2.5 W LED",
+       "blurb": "Small bronze path light for tight spots.",
+       "price": 197,
+       "photo": "assets/lights/sol-psh040.webp"
+      },
+      {
+       "id": "sol-psh055",
+       "type": "path",
+       "name": "Shade Path Light · 5.5 inch",
+       "watts": "2.5 W LED",
+       "blurb": "Medium bronze path light for walkways.",
+       "price": 282,
+       "photo": "assets/lights/sol-psh055.webp"
+      },
+      {
+       "id": "sol-psh075",
+       "type": "path",
+       "name": "Shade Path Light · 7.5 inch",
+       "watts": "2.5 W LED",
+       "blurb": "Wide bronze path light that spreads more light.",
+       "price": 234,
+       "photo": "assets/lights/sol-psh075.webp"
+      },
+      {
+       "id": "sol-pdo083-tz",
+       "type": "path",
+       "name": "Dome Path Light · Bronze",
+       "watts": "2.5 W LED",
+       "blurb": "Round dome path light in bronze.",
+       "price": 230,
+       "photo": "assets/lights/sol-pdo083-tz.webp"
+      },
+      {
+       "id": "sol-pdo083-tb",
+       "type": "path",
+       "name": "Dome Path Light · Black",
+       "watts": "2.5 W LED",
+       "blurb": "Round dome path light in black.",
+       "price": 230,
+       "photo": "assets/lights/sol-pdo083-tb.webp"
+      },
+      {
+       "id": "sol-pth040-ab",
+       "type": "path",
+       "name": "Traditional Path Light · Brass",
+       "watts": "2.5 W LED",
+       "blurb": "Classic brass path light.",
+       "price": 300,
+       "photo": "assets/lights/sol-pth040-ab.webp"
+      },
+      {
+       "id": "sol-modern-ab",
+       "type": "path",
+       "name": "Modern Path Light · Brass",
+       "watts": "3 W LED",
+       "blurb": "Wide hat brass path light.",
+       "price": 300,
+       "photo": "assets/lights/sol-modern-ab.webp",
+       "est": true
+      },
+      {
+       "id": "sol-trad-cu",
+       "type": "path",
+       "name": "Traditional Path Light · Copper",
+       "watts": "3 W LED",
+       "blurb": "Classic copper path light.",
+       "price": 300,
+       "photo": "assets/lights/sol-trad-cu.webp",
+       "est": true
+      },
+      {
+       "id": "sol-trad-ss",
+       "type": "path",
+       "name": "Traditional Path Light · Stainless",
+       "watts": "3 W LED",
+       "blurb": "Classic stainless steel path light.",
+       "price": 300,
+       "photo": "assets/lights/sol-trad-ss.webp",
+       "est": true
+      },
+      {
+       "id": "sol-p90",
+       "type": "path",
+       "name": "Right Angle Path Light",
+       "watts": "3 W LED",
+       "blurb": "Modern 20 inch path light that shines down.",
+       "price": 267,
+       "photo": "assets/lights/sol-p90.webp"
+      }
+     ]
     },
     {
-      "title": "Upgrades",
-      "tagline": "Little extras that make your lights even better.",
-      "items": [
-        {
-          "id": "u-app",
-          "type": "upgrade",
-          "name": "Phone app control",
-          "blurb": "Turn lights on and off from your phone",
-          "price": 295,
-          "photo": ""
-        },
-        {
-          "id": "u-sensor",
-          "type": "upgrade",
-          "name": "Dusk-to-dawn sensor",
-          "blurb": "Lights turn on at sunset by themselves",
-          "price": 95,
-          "photo": ""
-        },
-        {
-          "id": "u-zones",
-          "type": "upgrade",
-          "name": "Extra lighting zone",
-          "blurb": "Run part of your yard on its own schedule",
-          "price": 245,
-          "photo": ""
-        },
-        {
-          "id": "u-warranty",
-          "type": "upgrade",
-          "name": "5-year care plan",
-          "blurb": "We fix any problem for 5 years",
-          "price": 399,
-          "photo": ""
-        }
-      ]
+     "title": "Bollards",
+     "items": [
+      {
+       "id": "sol-pbl-ab",
+       "type": "path",
+       "name": "Bollard Light · Brass",
+       "watts": "Built-in LED",
+       "blurb": "16 inch post light that glows all the way around.",
+       "price": 267,
+       "photo": "assets/lights/sol-pbl-ab.webp",
+       "est": true
+      },
+      {
+       "id": "sol-pbl-tb",
+       "type": "path",
+       "name": "Bollard Light · Black",
+       "watts": "Built-in LED",
+       "blurb": "16 inch post light in black.",
+       "price": 267,
+       "photo": "assets/lights/sol-pbl-tb.webp",
+       "est": true
+      },
+      {
+       "id": "sol-pbl-tz",
+       "type": "path",
+       "name": "Bollard Light · Bronze",
+       "watts": "Built-in LED",
+       "blurb": "16 inch post light in bronze.",
+       "price": 267,
+       "photo": "assets/lights/sol-pbl-tz.webp",
+       "est": true
+      }
+     ]
+    },
+    {
+     "title": "Well, down and hanging lights",
+     "items": [
+      {
+       "id": "sol-wpo055",
+       "type": "well",
+       "name": "In-Ground Well Light",
+       "watts": "PAR36 LED bulb",
+       "blurb": "Sits in the ground and lights trees from below.",
+       "price": 327,
+       "photo": "assets/lights/sol-wpo055.webp"
+      },
+      {
+       "id": "sol-down-ab",
+       "type": "down",
+       "name": "Tree Down Light · Brass",
+       "watts": "4.5 W LED",
+       "blurb": "Mounts in a tree and shines down like moonlight.",
+       "price": 267,
+       "photo": "assets/lights/sol-down-ab.webp",
+       "est": true
+      },
+      {
+       "id": "sol-hang-ab",
+       "type": "down",
+       "name": "Hanging Light · Brass",
+       "watts": "Built-in LED",
+       "blurb": "Hangs from a tree or patio cover.",
+       "price": 274,
+       "photo": "assets/lights/sol-hang-ab.webp"
+      }
+     ]
+    },
+    {
+     "title": "Transformers",
+     "items": [
+      {
+       "id": "sol-tr-150i",
+       "type": "transformer",
+       "name": "150 Watt Transformer with Timer",
+       "watts": "Powers up to about 30 lights",
+       "blurb": "Power box with a built-in light sensor and timer.",
+       "price": 601,
+       "photo": "assets/lights/sol-tr-150i.webp"
+      },
+      {
+       "id": "sol-tr-150",
+       "type": "transformer",
+       "name": "150 Watt Stainless Transformer",
+       "watts": "Powers up to about 30 lights",
+       "blurb": "Heavy-duty stainless steel power box.",
+       "price": 657,
+       "photo": "assets/lights/sol-tr-150.webp"
+      },
+      {
+       "id": "sol-tr-300",
+       "type": "transformer",
+       "name": "300 Watt Stainless Transformer",
+       "watts": "Powers up to about 60 lights",
+       "blurb": "Heavy-duty power box for bigger yards.",
+       "price": 837,
+       "photo": "assets/lights/sol-tr-300.webp"
+      },
+      {
+       "id": "sol-tr-600",
+       "type": "transformer",
+       "name": "600 Watt Stainless Transformer",
+       "watts": "Powers up to about 120 lights",
+       "blurb": "Heavy-duty power box for large estates.",
+       "price": 1566,
+       "photo": "assets/lights/sol-tr-600.webp"
+      }
+     ]
     }
-  ],
-  "package": {
-    "title": "Your custom lighting package",
-    "markup": 1.4,
-    "includes": [
-      "Your custom lighting design",
-      "The lights and parts you picked",
-      "Pro install by our own crew",
-      "Full clean-up when we're done",
-      "Backed by a 2-year limited warranty"
-    ]
+   ]
+  },
+  {
+   "id": "landscape-products",
+   "brand": "Landscape Products",
+   "collection": "Value collection",
+   "tagline": "Great lights at a friendly price.",
+   "lines": [
+    {
+     "title": "Path lights",
+     "items": [
+      {
+       "id": "lp-pl1-bk",
+       "type": "path",
+       "name": "12 inch Mini Path Light · Black",
+       "watts": "2.1 W LED",
+       "blurb": "Short path light for flower beds and edges.",
+       "price": 187,
+       "photo": "assets/lights/lp-pl1-bk.webp"
+      },
+      {
+       "id": "lp-pl1-bz",
+       "type": "path",
+       "name": "12 inch Mini Path Light · Bronze",
+       "watts": "2.1 W LED",
+       "blurb": "Short path light for flower beds and edges.",
+       "price": 187,
+       "photo": "assets/lights/lp-pl1-bz.webp"
+      },
+      {
+       "id": "lp-pl1-ab",
+       "type": "path",
+       "name": "12 inch Mini Path Light · Brass",
+       "watts": "2.1 W LED",
+       "blurb": "Short brass path light for flower beds.",
+       "price": 247,
+       "photo": "assets/lights/lp-pl1-ab.webp"
+      },
+      {
+       "id": "lp-pl2-bk",
+       "type": "path",
+       "name": "18 inch Path Light · Black",
+       "watts": "2.1 W LED",
+       "blurb": "Taller path light for walkways.",
+       "price": 217,
+       "photo": "assets/lights/lp-pl2-bk.webp"
+      },
+      {
+       "id": "lp-pl2-bz",
+       "type": "path",
+       "name": "18 inch Path Light · Bronze",
+       "watts": "2.1 W LED",
+       "blurb": "Taller path light for walkways.",
+       "price": 217,
+       "photo": "assets/lights/lp-pl2-bz.webp"
+      },
+      {
+       "id": "lp-pl2-ab",
+       "type": "path",
+       "name": "18 inch Path Light · Brass",
+       "watts": "2.1 W LED",
+       "blurb": "Taller brass path light for walkways.",
+       "price": 327,
+       "photo": "assets/lights/lp-pl2-ab.webp"
+      },
+      {
+       "id": "lp-mp1-bk",
+       "type": "path",
+       "name": "Modern Path Light · Black",
+       "watts": "3 W LED",
+       "blurb": "Clean, modern path light.",
+       "price": 237,
+       "photo": "assets/lights/lp-mp1-bk.webp"
+      }
+     ]
+    },
+    {
+     "title": "Spotlights",
+     "items": [
+      {
+       "id": "lp-bul1-bk",
+       "type": "spot",
+       "name": "Bullet Spotlight · Black",
+       "watts": "4 W LED",
+       "blurb": "Aluminum spotlight for trees and walls.",
+       "price": 187,
+       "photo": "assets/lights/lp-bul1-bk.webp"
+      },
+      {
+       "id": "lp-bul1-bz",
+       "type": "spot",
+       "name": "Bullet Spotlight · Bronze",
+       "watts": "4 W LED",
+       "blurb": "Aluminum spotlight for trees and walls.",
+       "price": 187,
+       "photo": "assets/lights/lp-bul1-bz.webp"
+      },
+      {
+       "id": "lp-bul1-ab",
+       "type": "spot",
+       "name": "Bullet Spotlight · Brass",
+       "watts": "4 W LED",
+       "blurb": "Spotlight with an antique brass finish.",
+       "price": 240,
+       "photo": "assets/lights/lp-bul1-ab.webp"
+      }
+     ]
+    },
+    {
+     "title": "Down and ledge lights",
+     "items": [
+      {
+       "id": "lp-dl1-bz",
+       "type": "down",
+       "name": "Tree Down Light · Bronze",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree or wall and shines down.",
+       "price": 234,
+       "photo": "assets/lights/lp-dl1-bz.webp"
+      },
+      {
+       "id": "lp-dl1-ab",
+       "type": "down",
+       "name": "Tree Down Light · Brass",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree or wall and shines down.",
+       "price": 290,
+       "photo": "assets/lights/lp-dl1-ab.webp"
+      },
+      {
+       "id": "lp-ll1-bk",
+       "type": "wall",
+       "name": "Ledge Light · Black",
+       "watts": "3 W LED",
+       "blurb": "Tucks under steps, ledges and seat walls.",
+       "price": 184,
+       "photo": "assets/lights/lp-ll1-bk.webp"
+      },
+      {
+       "id": "lp-ll1-bz",
+       "type": "wall",
+       "name": "Ledge Light · Bronze",
+       "watts": "3 W LED",
+       "blurb": "Tucks under steps, ledges and seat walls.",
+       "price": 184,
+       "photo": "assets/lights/lp-ll1-bz.webp"
+      }
+     ]
+    },
+    {
+     "title": "Transformers",
+     "items": [
+      {
+       "id": "lp-tr-150",
+       "type": "transformer",
+       "name": "150 Watt Transformer",
+       "watts": "Powers up to about 30 lights",
+       "blurb": "Stainless steel power box with timer and light sensor.",
+       "price": 531,
+       "photo": "assets/lights/lp-tr-150.webp"
+      },
+      {
+       "id": "lp-tr-300",
+       "type": "transformer",
+       "name": "300 Watt Transformer",
+       "watts": "Powers up to about 60 lights",
+       "blurb": "Stainless steel power box for bigger yards.",
+       "price": 731,
+       "photo": "assets/lights/lp-tr-300.webp"
+      }
+     ]
+    }
+   ]
   }
+ ],
+ "extras": [
+  {
+   "title": "Wire and connections",
+   "tagline": "Heavy-duty low-voltage cable, buried out of sight, plus the kit to connect it all.",
+   "items": [
+    {
+     "id": "w-250",
+     "type": "wire",
+     "name": "250 ft spool",
+     "blurb": "Small yards",
+     "price": 189,
+     "photo": "assets/lights/wire.webp"
+    },
+    {
+     "id": "w-500",
+     "type": "wire",
+     "name": "500 ft spool",
+     "blurb": "Most homes",
+     "price": 349,
+     "photo": "assets/lights/wire.webp"
+    },
+    {
+     "id": "w-1000",
+     "type": "wire",
+     "name": "1000 ft spool",
+     "blurb": "Big properties",
+     "price": 649,
+     "photo": "assets/lights/wire.webp"
+    },
+    {
+     "id": "k-bundle",
+     "type": "kit",
+     "name": "Wire nuts + tape bundle",
+     "blurb": "Waterproof wire nuts and electrical tape, one pack",
+     "price": 49,
+     "photo": "assets/lights/connectors.webp"
+    }
+   ]
+  }
+ ],
+ "package": {
+  "title": "Your custom lighting package",
+  "markup": 1.4,
+  "includes": [
+   "Your custom lighting design",
+   "The lights and parts you picked",
+   "Pro install by our own crew",
+   "Full clean-up when we're done",
+   "Backed by a 2-year limited warranty"
+  ]
+ }
 }
