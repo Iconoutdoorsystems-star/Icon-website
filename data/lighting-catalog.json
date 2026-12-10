@@ -746,8 +746,7 @@
        "watts": "4 W LED",
        "blurb": "Mounts in a tree or wall and shines down.",
        "price": 234,
-       "photo": "assets/lights/lp-dl1-bk.webp",
-       "est": true
+       "photo": "assets/lights/lp-dl1-bk.webp"
       },
       {
        "id": "lp-dl1-bz",
