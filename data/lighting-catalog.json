@@ -716,7 +716,7 @@
      ]
     },
     {
-     "title": "Down and ledge lights",
+     "title": "Down lights",
      "items": [
       {
        "id": "lp-dl1-bk",
@@ -744,7 +744,12 @@
        "blurb": "Mounts in a tree or wall and shines down.",
        "price": 290,
        "photo": "assets/lights/lp-dl1-ab.webp"
-      },
+      }
+     ]
+    },
+    {
+     "title": "Ledge lights",
+     "items": [
       {
        "id": "lp-ll1-bk",
        "type": "wall",
