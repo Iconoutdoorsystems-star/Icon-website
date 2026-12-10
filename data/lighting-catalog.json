@@ -809,7 +809,7 @@
        "type": "wire",
        "name": "100 ft spool",
        "blurb": "Add-on for a few extra lights",
-       "price": 99,
+       "price": 345,
        "photo": "assets/lights/wire.webp"
       },
       {
