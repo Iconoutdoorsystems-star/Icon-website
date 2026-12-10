@@ -56,6 +56,7 @@
       ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <p class="bld-price">${money(it.price)} <span>${esc(it.unit || 'each')}</span></p>
+      ${cat.included ? `<p class="bld-incl">${esc(cat.included)}</p>` : ''}
       <div class="stepper" role="group" aria-label="How many ${esc(it.name)}">
         <button type="button" data-step="-1" aria-label="One less">−</button>
         <output data-qty>${n}</output>

@@ -679,3 +679,5 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
   .bld-line .bld-grid,.bld-line.bld-n1 .bld-grid,.bld-line.bld-n2 .bld-grid,.bld-line.bld-n3 .bld-grid,.bld-line.bld-n4 .bld-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .bld-watts{font-size:.66rem;letter-spacing:.06em;}
 }
+.bld-price{margin-bottom:2px;}
+.bld-incl{margin:0 0 12px;font-size:.72rem;font-weight:600;color:#5fd38d;}
