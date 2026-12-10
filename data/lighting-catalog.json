@@ -923,7 +923,7 @@
      "name": "Remove an old light",
      "watts": "Per light",
      "blurb": "We pull out your old light and haul it away. Pick how many.",
-     "price": 50,
+     "price": 25,
      "included": "✓ Haul-away included",
      "iconOnly": true
     }
