@@ -378,9 +378,8 @@
        "name": "Bullet Spotlight · Copper",
        "watts": "4.5 W LED",
        "blurb": "Solid copper spotlight that ages to a patina.",
-       "price": 331,
-       "photo": "assets/lights/sol-bsb-cu.webp",
-       "est": true
+       "price": 330,
+       "photo": "assets/lights/sol-bsb-cu.webp"
       },
       {
        "id": "sol-bmb062-tb",
