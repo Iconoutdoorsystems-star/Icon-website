@@ -487,14 +487,22 @@
        "est": true
       },
       {
+       "id": "sol-trad-cu-sm",
+       "type": "path",
+       "name": "Traditional Path Light · Copper, Small",
+       "watts": "3 W LED",
+       "blurb": "Classic copper path light with a smaller hat.",
+       "price": 345,
+       "photo": "assets/lights/sol-trad-cu-sm.webp"
+      },
+      {
        "id": "sol-trad-cu",
        "type": "path",
-       "name": "Traditional Path Light · Copper",
+       "name": "Traditional Path Light · Copper, Large",
        "watts": "3 W LED",
-       "blurb": "Classic copper path light.",
-       "price": 300,
-       "photo": "assets/lights/sol-trad-cu.webp",
-       "est": true
+       "blurb": "Classic copper path light with a wide hat.",
+       "price": 345,
+       "photo": "assets/lights/sol-trad-cu.webp"
       },
       {
        "id": "sol-trad-ss",
