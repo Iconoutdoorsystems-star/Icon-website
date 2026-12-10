@@ -1016,8 +1016,12 @@
     "wn-50": 50,
     "wn-150": 150
    },
-   "message": "Each light needs at least 2 wire nuts. Your {lights} light{s} need {need}, so we added the packs you need.",
-   "kind": "units"
+   "message": "Your lights need at least {need} wire nuts, so we added the packs you need.",
+   "kind": "units",
+   "flat": {
+    "prefix": "lp-",
+    "units": 25
+   }
   }
  ]
 }

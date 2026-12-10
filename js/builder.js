@@ -130,7 +130,18 @@
     if (n > 0) { const t = r.tiers.find((x) => n <= x.max); Object.keys(t.mix).forEach((id) => { mix[id] = (mix[id] || 0) + t.mix[id]; }); }
     return mix;
   }
-  const minMix = (r) => (r.kind === 'tiers' ? tierMix(r, lightCount(r)) : cheapest(r, lightCount(r) * r.perItem));
+  // r.flat: lights whose id starts with r.flat.prefix already come with their own
+  // units, so they don't count per light; any of them adds one flat r.flat.units.
+  const isFlat = (r, id) => r.flat && id.startsWith(r.flat.prefix);
+  const unitsNeed = (r) => {
+    let perLights = 0; let flat = false;
+    Object.keys(qty).forEach((id) => {
+      if (!all[id] || !r.countTypes.includes(all[id].type)) return;
+      if (isFlat(r, id)) flat = true; else perLights += qty[id];
+    });
+    return perLights * r.perItem + (flat ? r.flat.units : 0);
+  };
+  const minMix = (r) => (r.kind === 'tiers' ? tierMix(r, lightCount(r)) : cheapest(r, unitsNeed(r)));
   const applyRules = () => rules.forEach((r) => { const m = minMix(r); Object.keys(r.packs).forEach((id) => setQty(id, m[id] || 0)); });
   const haveOf = (r) => Object.keys(r.packs).reduce((s, id) => s + (qty[id] || 0) * r.packs[id], 0);
   const fill = (msg, vars) => msg.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
