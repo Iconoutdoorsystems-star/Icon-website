@@ -38,6 +38,7 @@
     pump: '<rect x="18" y="20" width="28" height="34" rx="4"/><path d="M32 20V8h16"/><path d="M26 34h12M26 42h12" class="ray"/>',
     popup: '<path d="M6 46h52"/><rect x="24" y="34" width="16" height="12" rx="2"/><path d="M26 28l-6-8M32 26V14M38 28l6-8" class="ray"/>',
     cap: '<circle cx="32" cy="32" r="20"/><path d="M22 32h20M32 22v20M25 25l14 14M39 25L25 39" class="ray"/>',
+    remove: '<path d="M14 18h36M26 18v-6h12v6"/><path d="M18 18l3 36h22l3-36"/><path d="M27 28l10 16M37 28L27 44" class="ray"/>',
     transformer: '<rect x="14" y="10" width="36" height="44" rx="4"/><path d="M34 18l-8 14h10l-8 14" class="ray"/>',
   };
   const icon = (type) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[type] || ''}</svg>`;
@@ -50,13 +51,13 @@
     all[it.id] = { name: it.name, price: it.price, group };
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
-      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}<span class="bld-soon">Photo coming soon</span>`}</div>
+      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}</div>
       <p class="bld-name">${esc(it.name)}</p>
       ${it.watts ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <p class="bld-price">${money(it.price)}${it.unit ? ` <span>${esc(it.unit)}</span>` : ''}</p>
-      ${cat.included ? `<p class="bld-incl">${esc(cat.included)}</p>` : ''}
+      ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
       <div class="stepper" role="group" aria-label="How many ${esc(it.name)}">
         <button type="button" data-step="-1" aria-label="One less">−</button>
         <output data-qty>${n}</output>
@@ -84,8 +85,8 @@
   });
   (cat.extras || []).forEach((g) => {
     html += `<section class="bld-tier bld-extra bld-n${g.items.length}">
-      <header class="bld-head"><h2>${esc(g.title)}</h2><p class="bld-tag">${esc(g.tagline)}</p></header>
-      <div class="bld-grid">${g.items.map((it) => card(it, g.title)).join('')}</div>
+      <header class="bld-head"><h2>${esc(g.title)}</h2>${g.tagline ? `<p class="bld-tag">${esc(g.tagline)}</p>` : ''}</header>
+      <div class="bld-line bld-n${g.items.length}"><div class="bld-grid">${g.items.map((it) => card(it, g.title)).join('')}</div></div>
     </section>`;
   });
   root.innerHTML = html;
