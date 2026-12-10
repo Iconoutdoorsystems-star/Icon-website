@@ -528,7 +528,7 @@
        "name": "Bollard Light · Brass",
        "watts": "Built-in LED",
        "blurb": "16 inch post light that glows all the way around.",
-       "price": 330,
+       "price": 390,
        "photo": "assets/lights/sol-pbl-ab.webp"
       },
       {
@@ -537,7 +537,7 @@
        "name": "Bollard Light · Black",
        "watts": "Built-in LED",
        "blurb": "16 inch post light in black.",
-       "price": 330,
+       "price": 390,
        "photo": "assets/lights/sol-pbl-tb.webp"
       },
       {
@@ -546,7 +546,7 @@
        "name": "Bollard Light · Bronze",
        "watts": "Built-in LED",
        "blurb": "16 inch post light in bronze.",
-       "price": 330,
+       "price": 390,
        "photo": "assets/lights/sol-pbl-tz.webp"
       }
      ]
