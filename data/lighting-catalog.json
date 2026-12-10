@@ -1,5 +1,5 @@
 {
- "_readme": "Lighting builder catalog. Price shown = supplier price x 3 (installed). Items with est:true use a sister product price until the real price is known.",
+ "_readme": "Lighting builder catalog. Price shown = supplier price x 3 (installed).",
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "tiers": [
   {
@@ -464,16 +464,6 @@
        "photo": "assets/lights/sol-pth040-ab.webp"
       },
       {
-       "id": "sol-modern-ab",
-       "type": "path",
-       "name": "Modern Path Light · Brass",
-       "watts": "3 W LED",
-       "blurb": "Wide hat brass path light.",
-       "price": 300,
-       "photo": "assets/lights/sol-modern-ab.webp",
-       "est": true
-      },
-      {
        "id": "sol-trad-cu-sm",
        "type": "path",
        "name": "Traditional Path Light · Copper, Small",
@@ -554,16 +544,6 @@
        "blurb": "Sits in the ground and lights trees from below.",
        "price": 327,
        "photo": "assets/lights/sol-wpo055.webp"
-      },
-      {
-       "id": "sol-down-ab",
-       "type": "down",
-       "name": "Tree Down Light · Brass",
-       "watts": "4.5 W LED",
-       "blurb": "Mounts in a tree and shines down like moonlight.",
-       "price": 267,
-       "photo": "assets/lights/sol-down-ab.webp",
-       "est": true
       },
       {
        "id": "sol-hang-ab",
