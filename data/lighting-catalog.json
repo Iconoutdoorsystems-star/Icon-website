@@ -851,6 +851,21 @@
      "photo": "assets/lights/connectors.webp"
     }
    ]
+  },
+  {
+   "title": "Patio string lights",
+   "tagline": "Warm café-style lights over your patio.",
+   "items": [
+    {
+     "id": "pp-propack-48",
+     "type": "upgrade",
+     "name": "PrimePatio 48 ft String Lights",
+     "watts": "24 glass S14 LED bulbs",
+     "blurb": "48 feet of patio string lights with 24 warm glass bulbs, hung by our crew.",
+     "price": 930,
+     "photo": "assets/lights/primepatio.webp"
+    }
+   ]
   }
  ],
  "package": {
