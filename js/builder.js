@@ -98,25 +98,24 @@
   $('myPkgIncludes').innerHTML = (pk.includes || []).map((x) => `<li>${esc(x)}</li>`).join('');
   // Crossed-out "original" price: about 40% higher, rounded to the nearest $10.
   const wasOf = (t) => Math.round((t * (pk.markup || 1.4)) / 10) * 10;
-  // Minimum pack rule (e.g. wire nuts): every counted item needs `perItem` units,
-  // and the site keeps the cheapest mix of packs that covers it.
-  const mp = cat.minPacks;
+  // Minimum rules (wire nuts, wire): counted lights set a minimum mix of items.
+  // kind "units": every light needs perItem units; cheapest mix of packs that covers it.
+  // kind "tiers": light count picks a fixed mix; past the last tier it repeats.
+  const rules = (cat.minRules || (cat.minPacks ? [{ kind: 'units', ...cat.minPacks }] : []));
   const setQty = (id, n) => {
     if (n) qty[id] = n; else delete qty[id];
     const el = root.querySelector(`.bld-item[data-id="${id}"]`);
     if (el) { el.querySelector('[data-qty]').textContent = n; el.classList.toggle('on', n > 0); }
   };
-  const mpCount = () => Object.keys(qty).reduce((s, id) => s + ((all[id] && mp.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
-  const mpNeed = () => mpCount() * mp.perItem;
-  const mpHave = () => Object.keys(mp.packs).reduce((s, id) => s + (qty[id] || 0) * mp.packs[id], 0);
-  function mpCheapest(need) {
-    // best[u] = cheapest way to get at least u units
-    const ids = Object.keys(mp.packs).filter((id) => all[id]);
+  const lightCount = (r) => Object.keys(qty).reduce((s, id) => s + ((all[id] && r.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
+  const sizeOf = (r, mix) => Object.keys(mix).reduce((s, id) => s + mix[id] * r.packs[id], 0);
+  function cheapest(r, need) {
+    const ids = Object.keys(r.packs).filter((id) => all[id]);
     const best = [{ cost: 0, mix: {} }];
     for (let u = 1; u <= need; u++) {
       let b = null;
       ids.forEach((id) => {
-        const prev = best[Math.max(0, u - mp.packs[id])];
+        const prev = best[Math.max(0, u - r.packs[id])];
         const cost = prev.cost + all[id].price;
         if (!b || cost < b.cost) b = { cost, mix: { ...prev.mix, [id]: (prev.mix[id] || 0) + 1 } };
       });
@@ -124,10 +123,18 @@
     }
     return best[need].mix;
   }
-  function mpApply() {
-    const m = mpCheapest(mpNeed());
-    Object.keys(mp.packs).forEach((id) => setQty(id, m[id] || 0));
+  function tierMix(r, n) {
+    const mix = {};
+    const last = r.tiers[r.tiers.length - 1];
+    while (n > last.max) { Object.keys(last.mix).forEach((id) => { mix[id] = (mix[id] || 0) + last.mix[id]; }); n -= last.max; }
+    if (n > 0) { const t = r.tiers.find((x) => n <= x.max); Object.keys(t.mix).forEach((id) => { mix[id] = (mix[id] || 0) + t.mix[id]; }); }
+    return mix;
   }
+  const minMix = (r) => (r.kind === 'tiers' ? tierMix(r, lightCount(r)) : cheapest(r, lightCount(r) * r.perItem));
+  const applyRules = () => rules.forEach((r) => { const m = minMix(r); Object.keys(r.packs).forEach((id) => setQty(id, m[id] || 0)); });
+  const haveOf = (r) => Object.keys(r.packs).reduce((s, id) => s + (qty[id] || 0) * r.packs[id], 0);
+  const fill = (msg, vars) => msg.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+
   function toast(msg) {
     let t = document.getElementById('bldToast');
     if (!t) {
@@ -170,16 +177,17 @@
     const cardEl = b.closest('.bld-item');
     const id = cardEl.dataset.id;
     const n = Math.max(0, Math.min(99, (qty[id] || 0) + Number(b.dataset.step)));
-    if (mp && mp.packs[id] && n < (qty[id] || 0)) {
-      const after = mpHave() - mp.packs[id];
-      if (after < mpNeed()) {
-        const lights = mpCount();
-        toast(mp.message.replace('{lights}', lights).replace('{s}', lights === 1 ? '' : 's').replace('{need}', mpNeed()));
+    const rule = rules.find((r) => r.packs[id]);
+    if (rule && n < (qty[id] || 0)) {
+      const need = sizeOf(rule, minMix(rule));
+      if (haveOf(rule) - rule.packs[id] < need) {
+        const lights = lightCount(rule);
+        toast(fill(rule.message, { lights, s: lights === 1 ? '' : 's', need }));
         return;
       }
     }
     setQty(id, n);
-    if (mp && all[id] && mp.countTypes.includes(all[id].type)) mpApply();
+    if (all[id] && rules.some((r) => r.countTypes.includes(all[id].type))) applyRules();
     update();
   });
   document.getElementById('buildClear').addEventListener('click', () => {

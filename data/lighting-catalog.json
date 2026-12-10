@@ -805,6 +805,14 @@
      "title": "Wire",
      "items": [
       {
+       "id": "w-100",
+       "type": "wire",
+       "name": "100 ft spool",
+       "blurb": "Add-on for a few extra lights",
+       "price": 99,
+       "photo": "assets/lights/wire.webp"
+      },
+      {
        "id": "w-250",
        "type": "wire",
        "name": "250 ft spool",
@@ -934,21 +942,82 @@
    "Backed by a 2-year limited warranty"
   ]
  },
- "minPacks": {
-  "perItem": 2,
-  "countTypes": [
-   "spot",
-   "path",
-   "well",
-   "down",
-   "wall"
-  ],
-  "packs": {
-   "wn-10": 10,
-   "wn-25": 25,
-   "wn-50": 50,
-   "wn-150": 150
+ "minRules": [
+  {
+   "kind": "tiers",
+   "countTypes": [
+    "spot",
+    "path",
+    "well",
+    "down",
+    "wall"
+   ],
+   "packs": {
+    "w-100": 100,
+    "w-250": 250,
+    "w-500": 500,
+    "w-1000": 1000
+   },
+   "tiers": [
+    {
+     "max": 10,
+     "mix": {
+      "w-250": 1
+     }
+    },
+    {
+     "max": 15,
+     "mix": {
+      "w-250": 1,
+      "w-100": 1
+     }
+    },
+    {
+     "max": 35,
+     "mix": {
+      "w-500": 1
+     }
+    },
+    {
+     "max": 50,
+     "mix": {
+      "w-500": 1,
+      "w-250": 1
+     }
+    },
+    {
+     "max": 70,
+     "mix": {
+      "w-1000": 1
+     }
+    },
+    {
+     "max": 100,
+     "mix": {
+      "w-1000": 1,
+      "w-500": 1
+     }
+    }
+   ],
+   "message": "Your {lights} light{s} need at least {need} ft of wire, so we added the wire you need. You can add more if you like."
   },
-  "message": "Each light needs at least 2 wire nuts. Your {lights} light{s} need {need}, so we added the packs you need."
- }
+  {
+   "perItem": 2,
+   "countTypes": [
+    "spot",
+    "path",
+    "well",
+    "down",
+    "wall"
+   ],
+   "packs": {
+    "wn-10": 10,
+    "wn-25": 25,
+    "wn-50": 50,
+    "wn-150": 150
+   },
+   "message": "Each light needs at least 2 wire nuts. Your {lights} light{s} need {need}, so we added the packs you need.",
+   "kind": "units"
+  }
+ ]
 }
