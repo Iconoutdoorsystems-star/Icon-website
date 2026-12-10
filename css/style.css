@@ -693,3 +693,8 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
   .bld-line .bld-item{flex:0 0 calc(50% - 5px);width:calc(50% - 5px);}
   .bld-line .bld-name{min-height:4.1em;}
 }
+.bld-toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);max-width:min(92vw,420px);padding:14px 18px;border-radius:14px;background:#1d2229;border:1px solid var(--accent);color:var(--text);font-size:.9rem;line-height:1.4;text-align:center;box-shadow:0 14px 40px -12px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;}
+.bld-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.bld-toast p{margin:0 18px 12px;}
+.bld-toast-ok{padding:8px 22px;border-radius:100px;border:1px solid var(--accent);background:var(--accent);color:#111;font-weight:600;cursor:pointer;}
+.bld-toast-x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer;padding:4px;}

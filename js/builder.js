@@ -48,7 +48,7 @@
   const qty = JSON.parse(sessionStorage.getItem(qtyKey) || '{}');
 
   const card = (it, group) => {
-    all[it.id] = { name: it.name, price: it.price, group };
+    all[it.id] = { name: it.name, price: it.price, group, type: it.type };
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}</div>
@@ -98,6 +98,48 @@
   $('myPkgIncludes').innerHTML = (pk.includes || []).map((x) => `<li>${esc(x)}</li>`).join('');
   // Crossed-out "original" price: about 40% higher, rounded to the nearest $10.
   const wasOf = (t) => Math.round((t * (pk.markup || 1.4)) / 10) * 10;
+  // Minimum pack rule (e.g. wire nuts): every counted item needs `perItem` units,
+  // and the site keeps the cheapest mix of packs that covers it.
+  const mp = cat.minPacks;
+  const setQty = (id, n) => {
+    if (n) qty[id] = n; else delete qty[id];
+    const el = root.querySelector(`.bld-item[data-id="${id}"]`);
+    if (el) { el.querySelector('[data-qty]').textContent = n; el.classList.toggle('on', n > 0); }
+  };
+  const mpCount = () => Object.keys(qty).reduce((s, id) => s + ((all[id] && mp.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
+  const mpNeed = () => mpCount() * mp.perItem;
+  const mpHave = () => Object.keys(mp.packs).reduce((s, id) => s + (qty[id] || 0) * mp.packs[id], 0);
+  function mpCheapest(need) {
+    // best[u] = cheapest way to get at least u units
+    const ids = Object.keys(mp.packs).filter((id) => all[id]);
+    const best = [{ cost: 0, mix: {} }];
+    for (let u = 1; u <= need; u++) {
+      let b = null;
+      ids.forEach((id) => {
+        const prev = best[Math.max(0, u - mp.packs[id])];
+        const cost = prev.cost + all[id].price;
+        if (!b || cost < b.cost) b = { cost, mix: { ...prev.mix, [id]: (prev.mix[id] || 0) + 1 } };
+      });
+      best[u] = b;
+    }
+    return best[need].mix;
+  }
+  function mpApply() {
+    const m = mpCheapest(mpNeed());
+    Object.keys(mp.packs).forEach((id) => setQty(id, m[id] || 0));
+  }
+  function toast(msg) {
+    let t = document.getElementById('bldToast');
+    if (!t) {
+      t = document.createElement('div'); t.id = 'bldToast'; t.className = 'bld-toast'; t.setAttribute('role', 'alertdialog');
+      t.innerHTML = '<p></p><button type="button" class="bld-toast-ok">Got it</button><button type="button" class="bld-toast-x" aria-label="Close">×</button>';
+      t.addEventListener('click', (e) => { if (e.target.closest('button')) t.classList.remove('show'); });
+      document.body.appendChild(t);
+    }
+    t.querySelector('p').textContent = msg; t.classList.add('show');
+    t.querySelector('.bld-toast-ok').focus({ preventScroll: true });
+  }
+
   function update() {
     let total = 0; let items = 0; const lines = [];
     Object.keys(qty).forEach((id) => {
@@ -128,9 +170,16 @@
     const cardEl = b.closest('.bld-item');
     const id = cardEl.dataset.id;
     const n = Math.max(0, Math.min(99, (qty[id] || 0) + Number(b.dataset.step)));
-    if (n) qty[id] = n; else delete qty[id];
-    cardEl.querySelector('[data-qty]').textContent = n;
-    cardEl.classList.toggle('on', n > 0);
+    if (mp && mp.packs[id] && n < (qty[id] || 0)) {
+      const after = mpHave() - mp.packs[id];
+      if (after < mpNeed()) {
+        const lights = mpCount();
+        toast(mp.message.replace('{lights}', lights).replace('{s}', lights === 1 ? '' : 's').replace('{need}', mpNeed()));
+        return;
+      }
+    }
+    setQty(id, n);
+    if (mp && all[id] && mp.countTypes.includes(all[id].type)) mpApply();
     update();
   });
   document.getElementById('buildClear').addEventListener('click', () => {

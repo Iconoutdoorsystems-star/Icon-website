@@ -933,5 +933,22 @@
    "Full clean-up when we're done",
    "Backed by a 2-year limited warranty"
   ]
+ },
+ "minPacks": {
+  "perItem": 2,
+  "countTypes": [
+   "spot",
+   "path",
+   "well",
+   "down",
+   "wall"
+  ],
+  "packs": {
+   "wn-10": 10,
+   "wn-25": 25,
+   "wn-50": 50,
+   "wn-150": 150
+  },
+  "message": "Each light needs at least 2 wire nuts. Your {lights} light{s} need {need}, so we added the packs you need."
  }
 }
