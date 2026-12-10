@@ -546,6 +546,15 @@
        "photo": "assets/lights/sol-wpo055.webp"
       },
       {
+       "id": "sol-down-ab",
+       "type": "down",
+       "name": "Down Light Bullet · Brass",
+       "watts": "Takes an MR16 LED bulb",
+       "blurb": "Brass light that mounts up in a tree and shines down like moonlight.",
+       "price": 329,
+       "photo": "assets/lights/sol-down-ab.webp"
+      },
+      {
        "id": "sol-hang-ab",
        "type": "down",
        "name": "Hanging Light · Brass",
