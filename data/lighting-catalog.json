@@ -415,9 +415,8 @@
        "name": "Straight Spotlight · Stainless",
        "watts": "4.5 W LED",
        "blurb": "Stainless steel spotlight that will not rust.",
-       "price": 331,
-       "photo": "assets/lights/sol-bcb067-ss.webp",
-       "est": true
+       "price": 336,
+       "photo": "assets/lights/sol-bcb067-ss.webp"
       }
      ]
     },
@@ -505,8 +504,7 @@
        "watts": "3 W LED",
        "blurb": "Classic stainless steel path light.",
        "price": 300,
-       "photo": "assets/lights/sol-trad-ss.webp",
-       "est": true
+       "photo": "assets/lights/sol-trad-ss.webp"
       },
       {
        "id": "sol-p90",
