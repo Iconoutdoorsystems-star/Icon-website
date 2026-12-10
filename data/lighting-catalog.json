@@ -809,7 +809,7 @@
        "type": "wire",
        "name": "100 ft spool",
        "blurb": "Add-on for a few extra lights",
-       "price": 345,
+       "price": 173,
        "photo": "assets/lights/wire.webp"
       },
       {
@@ -817,7 +817,7 @@
        "type": "wire",
        "name": "250 ft spool",
        "blurb": "Small yards",
-       "price": 189,
+       "price": 95,
        "photo": "assets/lights/wire.webp"
       },
       {
@@ -825,7 +825,7 @@
        "type": "wire",
        "name": "500 ft spool",
        "blurb": "Most homes",
-       "price": 349,
+       "price": 175,
        "photo": "assets/lights/wire.webp"
       },
       {
@@ -833,7 +833,7 @@
        "type": "wire",
        "name": "1000 ft spool",
        "blurb": "Big properties",
-       "price": 649,
+       "price": 325,
        "photo": "assets/lights/wire.webp"
       }
      ]
@@ -847,7 +847,7 @@
        "name": "Wire nuts · 10 count",
        "watts": "Waterproof, gel-filled",
        "blurb": "A small pack for a few lights.",
-       "price": 83,
+       "price": 42,
        "photo": "assets/lights/connectors.webp"
       },
       {
@@ -856,7 +856,7 @@
        "name": "Wire nuts · 25 count",
        "watts": "Waterproof, gel-filled",
        "blurb": "Good for a small yard.",
-       "price": 123,
+       "price": 62,
        "photo": "assets/lights/connectors.webp"
       },
       {
@@ -865,7 +865,7 @@
        "name": "Wire nuts · 50 count",
        "watts": "Waterproof, gel-filled",
        "blurb": "Good for most homes.",
-       "price": 244,
+       "price": 122,
        "photo": "assets/lights/connectors.webp"
       },
       {
@@ -874,7 +874,7 @@
        "name": "Wire nuts · 150 count",
        "watts": "Waterproof, gel-filled",
        "blurb": "For big jobs with lots of lights.",
-       "price": 464,
+       "price": 232,
        "photo": "assets/lights/connectors.webp"
       }
      ]
