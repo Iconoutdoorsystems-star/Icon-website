@@ -109,6 +109,36 @@
        "blurb": "Small, sleek spotlight with a nickel finish.",
        "price": 331,
        "photo": "assets/lights/bri-vb11-ni.webp"
+      },
+      {
+       "id": "bri-color-ab",
+       "type": "spot",
+       "name": "Color-Changing Spotlight · Antique Brass",
+       "watts": "Built-in color LED",
+       "blurb": "Change colors from your phone for holidays and parties.",
+       "price": 564,
+       "photo": "assets/lights/bri-color-ab.webp",
+       "est": true
+      },
+      {
+       "id": "bri-color-bz",
+       "type": "spot",
+       "name": "Color-Changing Spotlight · Bronze",
+       "watts": "Built-in color LED",
+       "blurb": "Change colors from your phone for holidays and parties.",
+       "price": 564,
+       "photo": "assets/lights/bri-color-bz.webp",
+       "est": true
+      },
+      {
+       "id": "bri-color-bk",
+       "type": "spot",
+       "name": "Color-Changing Spotlight · Black",
+       "watts": "Built-in color LED",
+       "blurb": "Change colors from your phone for holidays and parties.",
+       "price": 564,
+       "photo": "assets/lights/bri-color-bk.webp",
+       "est": true
       }
      ]
     },
