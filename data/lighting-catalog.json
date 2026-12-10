@@ -800,38 +800,76 @@
   {
    "title": "Wiring and wire nuts",
    "tagline": "Heavy-duty low-voltage cable, buried out of sight, plus the kit to connect it all.",
-   "items": [
+   "lines": [
     {
-     "id": "w-250",
-     "type": "wire",
-     "name": "250 ft spool",
-     "blurb": "Small yards",
-     "price": 189,
-     "photo": "assets/lights/wire.webp"
+     "title": "Wire",
+     "items": [
+      {
+       "id": "w-250",
+       "type": "wire",
+       "name": "250 ft spool",
+       "blurb": "Small yards",
+       "price": 189,
+       "photo": "assets/lights/wire.webp"
+      },
+      {
+       "id": "w-500",
+       "type": "wire",
+       "name": "500 ft spool",
+       "blurb": "Most homes",
+       "price": 349,
+       "photo": "assets/lights/wire.webp"
+      },
+      {
+       "id": "w-1000",
+       "type": "wire",
+       "name": "1000 ft spool",
+       "blurb": "Big properties",
+       "price": 649,
+       "photo": "assets/lights/wire.webp"
+      }
+     ]
     },
     {
-     "id": "w-500",
-     "type": "wire",
-     "name": "500 ft spool",
-     "blurb": "Most homes",
-     "price": 349,
-     "photo": "assets/lights/wire.webp"
-    },
-    {
-     "id": "w-1000",
-     "type": "wire",
-     "name": "1000 ft spool",
-     "blurb": "Big properties",
-     "price": 649,
-     "photo": "assets/lights/wire.webp"
-    },
-    {
-     "id": "k-bundle",
-     "type": "kit",
-     "name": "Wire nuts + tape bundle",
-     "blurb": "Waterproof wire nuts and electrical tape, one pack",
-     "price": 49,
-     "photo": "assets/lights/connectors.webp"
+     "title": "Wire nuts",
+     "items": [
+      {
+       "id": "wn-10",
+       "type": "wire",
+       "name": "Wire nuts · 10 count",
+       "watts": "Waterproof, gel-filled",
+       "blurb": "A small pack for a few lights.",
+       "price": 83,
+       "photo": "assets/lights/connectors.webp"
+      },
+      {
+       "id": "wn-25",
+       "type": "wire",
+       "name": "Wire nuts · 25 count",
+       "watts": "Waterproof, gel-filled",
+       "blurb": "Good for a small yard.",
+       "price": 123,
+       "photo": "assets/lights/connectors.webp"
+      },
+      {
+       "id": "wn-50",
+       "type": "wire",
+       "name": "Wire nuts · 50 count",
+       "watts": "Waterproof, gel-filled",
+       "blurb": "Good for most homes.",
+       "price": 244,
+       "photo": "assets/lights/connectors.webp"
+      },
+      {
+       "id": "wn-150",
+       "type": "wire",
+       "name": "Wire nuts · 150 count",
+       "watts": "Waterproof, gel-filled",
+       "blurb": "For big jobs with lots of lights.",
+       "price": 464,
+       "photo": "assets/lights/connectors.webp"
+      }
+     ]
     }
    ]
   },

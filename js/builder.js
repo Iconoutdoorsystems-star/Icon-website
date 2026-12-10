@@ -84,9 +84,9 @@
     </section>`;
   });
   (cat.extras || []).forEach((g) => {
-    html += `<section class="bld-tier bld-extra bld-n${g.items.length}">
+    html += `<section class="bld-tier bld-extra bld-n${(g.items || []).length}">
       <header class="bld-head"><h2>${esc(g.title)}</h2>${g.tagline ? `<p class="bld-tag">${esc(g.tagline)}</p>` : ''}</header>
-      <div class="bld-line bld-n${g.items.length}"><div class="bld-grid">${g.items.map((it) => card(it, g.title)).join('')}</div></div>
+      ${(g.lines || [{ title: '', items: g.items }]).map((l) => `<div class="bld-line bld-n${l.items.length}">${l.title ? `<h3 class="bld-line-title">${esc(l.title)}</h3>` : ''}<div class="bld-grid">${l.items.map((it) => card(it, g.title)).join('')}</div></div>`).join('')}
     </section>`;
   });
   root.innerHTML = html;
