@@ -864,6 +864,24 @@
      "blurb": "48 feet of patio string lights with 24 warm glass bulbs, hung by our crew.",
      "price": 930,
      "photo": "assets/lights/primepatio.webp"
+    },
+    {
+     "id": "dauer-50",
+     "type": "upgrade",
+     "name": "Dauer Bistro Boss 50 ft String Lights",
+     "watts": "Standard E26 bulbs",
+     "blurb": "50 feet of heavy-duty hanging string lights for a patio.",
+     "price": 966,
+     "photo": "assets/lights/dauer-50.webp"
+    },
+    {
+     "id": "dauer-300",
+     "type": "upgrade",
+     "name": "Dauer 300 ft Bistro String Lights",
+     "watts": "150 sockets, E26 bulbs",
+     "blurb": "Commercial-grade 300 foot string lights for big yards and events.",
+     "price": 2697,
+     "photo": "assets/lights/dauer-300.webp"
     }
    ]
   }
