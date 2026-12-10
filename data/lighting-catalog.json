@@ -111,34 +111,22 @@
        "photo": "assets/lights/bri-vb11-ni.webp"
       },
       {
-       "id": "bri-color-ab",
+       "id": "bri-bl110-br",
        "type": "spot",
-       "name": "Color-Changing Spotlight · Antique Brass",
-       "watts": "Built-in color LED",
-       "blurb": "Change colors from your phone for holidays and parties.",
-       "price": 564,
-       "photo": "assets/lights/bri-color-ab.webp",
-       "est": true
+       "name": "Alliance Bullet Spotlight · Brass",
+       "watts": "5 W LED (bulb included)",
+       "blurb": "Solid brass spotlight that tilts any way you want. Lights up walls, trees and paths.",
+       "price": 317,
+       "photo": "assets/lights/bri-bl110-br.webp"
       },
       {
-       "id": "bri-color-bz",
+       "id": "bri-bl115-bk",
        "type": "spot",
-       "name": "Color-Changing Spotlight · Bronze",
-       "watts": "Built-in color LED",
-       "blurb": "Change colors from your phone for holidays and parties.",
-       "price": 564,
-       "photo": "assets/lights/bri-color-bz.webp",
-       "est": true
-      },
-      {
-       "id": "bri-color-bk",
-       "type": "spot",
-       "name": "Color-Changing Spotlight · Black",
-       "watts": "Built-in color LED",
-       "blurb": "Change colors from your phone for holidays and parties.",
-       "price": 564,
-       "photo": "assets/lights/bri-color-bk.webp",
-       "est": true
+       "name": "Alliance Bullet Spotlight · Black",
+       "watts": "Takes an MR16 LED bulb",
+       "blurb": "Brass spotlight with a black finish. Tilts any way you want.",
+       "price": 247,
+       "photo": "assets/lights/bri-bl115-bk.webp"
       }
      ]
     },
