@@ -1,7 +1,7 @@
 {
  "_readme": "Lighting builder catalog. Price shown = supplier price x 3 (installed).",
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
- "included": "✓ Delivery & installation included",
+ "included": "Delivery & installation included",
  "tiers": [
   {
    "id": "brilliance",
@@ -889,7 +889,7 @@
      "watts": "Per light",
      "blurb": "We pull out your old light and haul it away. Pick how many.",
      "price": 25,
-     "included": "✓ Haul-away included",
+     "included": "Haul-away included",
      "iconOnly": true
     }
    ],

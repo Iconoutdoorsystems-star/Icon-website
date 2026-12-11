@@ -847,3 +847,6 @@ body[data-service="lighting"] .builder-main > .wrap{max-width:none;padding-left:
 @media (max-width:1799px){.sort-side{flex-direction:column;}.sort-left{align-items:flex-end;}.sort-right{align-items:flex-start;}}
 @media (max-width:760px){.sort-head{grid-template-columns:1fr 1fr;}.sort-left,.sort-right{align-items:stretch;}}
 .sort-mid{gap:30px;}
+/* "Delivery & installation included": same light gray as the prices, shown under the price. */
+.bld-incl{color:#d4d7dc;font-weight:300;font-size:.8rem;}
+.bld-pick .bld-incl{flex:1 0 100%;text-align:center;margin:0;}
