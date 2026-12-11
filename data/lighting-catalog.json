@@ -41,31 +41,32 @@
        ]
       },
       {
-       "id": "bri-gc-br",
+       "id": "bri-gc",
        "type": "spot",
-       "name": "Grand Canyon Spotlight · Brass",
+       "name": "Grand Canyon Spotlight",
        "watts": "PAR36 LED bulb, 7–15 W",
-       "blurb": "Big, bright brass spotlight for tall trees and the house front.",
-       "price": 1286,
-       "photo": "assets/lights/bri-gc-br.webp"
-      },
-      {
-       "id": "bri-gc-cu",
-       "type": "spot",
-       "name": "Grand Canyon Spotlight · Copper",
-       "watts": "PAR36 LED bulb, 7–15 W",
-       "blurb": "Big, bright copper spotlight for tall trees and the house front.",
-       "price": 1286,
-       "photo": "assets/lights/bri-gc-cu.webp"
-      },
-      {
-       "id": "bri-gc-bk",
-       "type": "spot",
-       "name": "Grand Canyon Spotlight · Black",
-       "watts": "PAR36 LED bulb, 7–15 W",
-       "blurb": "Big, bright black brass spotlight for tall trees and the house front.",
-       "price": 1286,
-       "photo": "assets/lights/bri-gc-bk.webp"
+       "blurb": "Big, bright spotlight for tall trees and the house front. Tap a color to see it.",
+       "photo": "assets/lights/bri-gc-br.webp",
+       "options": [
+        {
+         "id": "bri-gc-br",
+         "label": "Brass",
+         "price": 1286,
+         "photo": "assets/lights/bri-gc-br.webp"
+        },
+        {
+         "id": "bri-gc-cu",
+         "label": "Copper",
+         "price": 1286,
+         "photo": "assets/lights/bri-gc-cu.webp"
+        },
+        {
+         "id": "bri-gc-bk",
+         "label": "Black",
+         "price": 1286,
+         "photo": "assets/lights/bri-gc-bk.webp"
+        }
+       ]
       },
       {
        "id": "bri-bd-dl",
