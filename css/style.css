@@ -784,3 +784,5 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .sw.sw-txt.is-on,.bld-size.is-on{border-color:rgba(255,255,255,.75);color:#fff;}
 .sw-q{background:#f2f2f2;color:#111;}
 .bld-size.has-qty:not(.is-on)::after{color:#fff;}
+/* No row labels (Design package 1, Transformers...) */
+.bld-line-title{display:none;}
