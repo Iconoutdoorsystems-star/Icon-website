@@ -709,3 +709,5 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 @media (max-width:600px){.bld-line .bld-item-opts{flex-basis:100%;width:100%;max-width:360px;}}
 .bld-item-opts.on .stepper{border-color:var(--line);}
 .bld-item-opts .bld-opt.on .stepper{border-color:var(--tier);}
+.bld-line .bld-item-opts .bld-blurb{flex:0 0 auto;}
+.bld-line .bld-item-opts .bld-opts{margin-top:auto;margin-bottom:auto;padding:6px 0 10px;}
