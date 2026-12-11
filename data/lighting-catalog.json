@@ -10,7 +10,7 @@
    "tagline": "Solid brass and copper, built to last a lifetime.",
    "lines": [
     {
-     "title": "Black Diamond",
+     "title": "Black Diamond path lights",
      "items": [
       {
        "id": "bri-bd-pl",
@@ -77,7 +77,12 @@
          "photo": "assets/lights/bri-tiki-ab.webp"
         }
        ]
-      },
+      }
+     ]
+    },
+    {
+     "title": "Black Diamond spotlights",
+     "items": [
       {
        "id": "bri-bd-dl",
        "type": "spot",
@@ -121,7 +126,83 @@
          "photo": "assets/lights/bri-bd-ww-br.webp"
         }
        ]
+      }
+     ]
+    },
+    {
+     "title": "Black Diamond well lights",
+     "items": [
+      {
+       "id": "bri-yos-wellg",
+       "type": "well",
+       "name": "Black Diamond Well Light · Grate Top",
+       "watts": "7 W LED",
+       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-wellg-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wellg-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bk.webp"
+        },
+        {
+         "id": "bri-yos-wellg-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bz.webp"
+        }
+       ]
       },
+      {
+       "id": "bri-yos-well",
+       "type": "well",
+       "name": "Black Diamond Well Light · Flat Top",
+       "watts": "7 W LED",
+       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-well-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-well-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bk.webp"
+        },
+        {
+         "id": "bri-yos-well-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bz.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-wella",
+       "type": "well",
+       "name": "Black Diamond Well Light · Angled Top",
+       "watts": "7 W LED",
+       "blurb": "Tilted top aims light at walls and tall trees. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-wella-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wella-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wella-bk.webp"
+        },
+        {
+         "id": "bri-yos-wella-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wella-bz.webp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Black Diamond down light",
+     "items": [
       {
        "id": "bri-bd-down",
        "type": "down",
@@ -250,77 +331,6 @@
          "label": "Nickel",
          "price": 331,
          "photo": "assets/lights/bri-vb11-ni.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Well lights",
-     "items": [
-      {
-       "id": "bri-yos-wellg",
-       "type": "well",
-       "name": "Yosemite Well Light · Grate Top",
-       "watts": "7 W LED",
-       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-wellg-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-wellg-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bk.webp"
-        },
-        {
-         "id": "bri-yos-wellg-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-yos-well",
-       "type": "well",
-       "name": "Yosemite Well Light · Flat Top",
-       "watts": "7 W LED",
-       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-well-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-well-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bk.webp"
-        },
-        {
-         "id": "bri-yos-well-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-yos-wella",
-       "type": "well",
-       "name": "Yosemite Well Light · Angled Top",
-       "watts": "7 W LED",
-       "blurb": "Tilted top aims light at walls and tall trees. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-wella-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-wella-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wella-bk.webp"
-        },
-        {
-         "id": "bri-yos-wella-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wella-bz.webp"
         }
        ]
       }
