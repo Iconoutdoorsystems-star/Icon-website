@@ -58,16 +58,27 @@
     const rows = it.options.map((o) => {
       all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, group, type: it.type };
       const n = qty[o.id] || 0; if (n) any = true;
-      return `<div class="bld-opt${n ? ' on' : ''}" data-id="${o.id}"><span class="bld-opt-l">${esc(o.label)}</span><span class="bld-opt-p">${money(o.price)}</span>${stepper(`${it.name} ${o.label}`, n)}</div>`;
+      return `<div class="bld-opt${n ? ' on' : ''}${o.photo ? ' has-pic' : ''}" data-id="${o.id}"${o.photo ? ` data-photo="${esc(o.photo)}" role="button" tabindex="0" aria-label="See ${esc(o.label)}"` : ''}><span class="bld-opt-l">${esc(o.label)}</span><span class="bld-opt-p">${money(o.price)}</span>${stepper(`${it.name} ${o.label}`, n)}</div>`;
     }).join('');
-    return `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
-      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
+    const shown = it.options.find((o) => o.photo && qty[o.id]) || it.options.find((o) => o.photo);
+    const pic = shown ? shown.photo : it.photo;
+    const out = `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
+      <div class="bld-art${pic ? ' has-photo' : ''}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
       <p class="bld-name">${esc(it.name)}</p>
       ${it.watts ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       <div class="bld-opts">${rows}</div>
       ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
     </article>`;
+    return shown ? out.replace(`data-id="${shown.id}" data-photo`, `data-id="${shown.id}" data-seen data-photo`) : out;
+  };
+  // Tap a color row to see that color in the photo.
+  const showPic = (row) => {
+    const art = row.closest('.bld-item').querySelector('.bld-art img');
+    if (!art || !row.dataset.photo) return;
+    art.src = row.dataset.photo;
+    row.parentElement.querySelectorAll('[data-seen]').forEach((r) => r.removeAttribute('data-seen'));
+    row.setAttribute('data-seen', '');
   };
   const card = (it, group) => {
     if (Array.isArray(it.options)) return optionCard(it, group);
@@ -210,6 +221,8 @@
   }
 
   root.addEventListener('click', (e) => {
+    const pr = e.target.closest('.bld-opt[data-photo]');
+    if (pr) showPic(pr);
     const b = e.target.closest('[data-step]');
     if (!b) return;
     const id = b.closest('[data-id]').dataset.id;
@@ -226,6 +239,10 @@
     setQty(id, n);
     if (all[id] && rules.some((r) => r.countTypes.includes(all[id].type))) applyRules();
     update();
+  });
+  root.addEventListener('keydown', (e) => {
+    const pr = e.target.closest && e.target.closest('.bld-opt[data-photo]');
+    if (pr && e.target === pr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showPic(pr); }
   });
   document.getElementById('buildClear').addEventListener('click', () => {
     Object.keys(qty).forEach((k) => delete qty[k]);

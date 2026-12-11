@@ -711,3 +711,8 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .bld-item-opts .bld-opt.on .stepper{border-color:var(--tier);}
 .bld-line .bld-item-opts .bld-blurb{flex:0 0 auto;}
 .bld-line .bld-item-opts .bld-opts{margin-top:auto;margin-bottom:auto;padding:6px 0 10px;}
+.bld-opt.has-pic{cursor:pointer;}
+.bld-opt.has-pic .bld-opt-l::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle;background:var(--line);}
+.bld-opt.has-pic[data-seen] .bld-opt-l::before{background:var(--tier);}
+.bld-opt.has-pic[data-seen]{background:rgba(255,255,255,.04);}
+.bld-art img{transition:opacity .15s;}

@@ -13,31 +13,32 @@
      "title": "Spotlights",
      "items": [
       {
-       "id": "bri-denali-br",
+       "id": "bri-denali",
        "type": "spot",
-       "name": "Denali Spotlight · Brass",
+       "name": "Denali Spotlight",
        "watts": "MR16 LED bulb, 4–7 W",
-       "blurb": "Solid brass spotlight for trees and walls.",
-       "price": 1169,
-       "photo": "assets/lights/bri-denali-br.webp"
-      },
-      {
-       "id": "bri-denali-cu",
-       "type": "spot",
-       "name": "Denali Spotlight · Copper",
-       "watts": "MR16 LED bulb, 4–7 W",
-       "blurb": "Solid copper spotlight that ages to a rich patina.",
-       "price": 1169,
-       "photo": "assets/lights/bri-denali-cu.webp"
-      },
-      {
-       "id": "bri-denali-bk",
-       "type": "spot",
-       "name": "Denali Spotlight · Black",
-       "watts": "MR16 LED bulb, 4–7 W",
-       "blurb": "Solid brass spotlight with a black finish.",
-       "price": 1169,
-       "photo": "assets/lights/bri-denali-bk.webp"
+       "blurb": "Solid brass or copper spotlight for trees and walls. Tap a color to see it.",
+       "photo": "assets/lights/bri-denali-br.webp",
+       "options": [
+        {
+         "id": "bri-denali-br",
+         "label": "Brass",
+         "price": 1169,
+         "photo": "assets/lights/bri-denali-br.webp"
+        },
+        {
+         "id": "bri-denali-cu",
+         "label": "Copper",
+         "price": 1169,
+         "photo": "assets/lights/bri-denali-cu.webp"
+        },
+        {
+         "id": "bri-denali-bk",
+         "label": "Black",
+         "price": 1169,
+         "photo": "assets/lights/bri-denali-bk.webp"
+        }
+       ]
       },
       {
        "id": "bri-gc-br",
