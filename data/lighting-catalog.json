@@ -381,49 +381,44 @@
      "title": "Spotlights",
      "items": [
       {
-       "id": "sol-bsb060-tb",
+       "id": "sol-bsb",
        "type": "spot",
-       "name": "Bullet Spotlight · Black",
+       "name": "Bullet Spotlight",
        "watts": "4.5 W LED",
-       "blurb": "Aluminum spotlight for trees and walls.",
-       "price": 197,
-       "photo": "assets/lights/sol-bsb060-tb.webp"
-      },
-      {
-       "id": "sol-bsb060-tz",
-       "type": "spot",
-       "name": "Bullet Spotlight · Bronze",
-       "watts": "4.5 W LED",
-       "blurb": "Aluminum spotlight with a bronze finish.",
-       "price": 197,
-       "photo": "assets/lights/sol-bsb060-tz.webp"
-      },
-      {
-       "id": "sol-bsb-ab",
-       "type": "spot",
-       "name": "Bullet Spotlight · Antique Brass",
-       "watts": "4.5 W LED",
-       "blurb": "Solid brass spotlight with an aged look.",
-       "price": 210,
-       "photo": "assets/lights/sol-bsb-ab.webp"
-      },
-      {
-       "id": "sol-bsb-cu",
-       "type": "spot",
-       "name": "Bullet Spotlight · Copper",
-       "watts": "4.5 W LED",
-       "blurb": "Solid copper spotlight that ages to a patina.",
-       "price": 330,
-       "photo": "assets/lights/sol-bsb-cu.webp"
-      },
-      {
-       "id": "sol-bcb067-ss",
-       "type": "spot",
-       "name": "Straight Spotlight · Stainless",
-       "watts": "4.5 W LED",
-       "blurb": "Stainless steel spotlight that will not rust.",
-       "price": 336,
-       "photo": "assets/lights/sol-bcb067-ss.webp"
+       "blurb": "Spotlight for trees and walls. Tap a color to see it.",
+       "photo": "assets/lights/sol-bsb060-tb.webp",
+       "options": [
+        {
+         "id": "sol-bsb060-tb",
+         "label": "Black",
+         "price": 197,
+         "photo": "assets/lights/sol-bsb060-tb.webp"
+        },
+        {
+         "id": "sol-bsb060-tz",
+         "label": "Bronze",
+         "price": 197,
+         "photo": "assets/lights/sol-bsb060-tz.webp"
+        },
+        {
+         "id": "sol-bsb-ab",
+         "label": "Brass",
+         "price": 210,
+         "photo": "assets/lights/sol-bsb-ab.webp"
+        },
+        {
+         "id": "sol-bsb-cu",
+         "label": "Copper",
+         "price": 330,
+         "photo": "assets/lights/sol-bsb-cu.webp"
+        },
+        {
+         "id": "sol-bcb067-ss",
+         "label": "Stainless",
+         "price": 336,
+         "photo": "assets/lights/sol-bcb067-ss.webp"
+        }
+       ]
       }
      ]
     },
