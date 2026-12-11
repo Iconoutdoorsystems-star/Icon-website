@@ -716,3 +716,5 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .bld-opt.has-pic[data-seen] .bld-opt-l::before{background:var(--tier);}
 .bld-opt.has-pic[data-seen]{background:rgba(255,255,255,.04);}
 .bld-art img{transition:opacity .15s;}
+/* Every line: rows of three on desktop, same card width everywhere */
+@media (min-width:601px){.bld-line .bld-item{flex:0 0 300px;width:300px;}}
