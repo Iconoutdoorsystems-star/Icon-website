@@ -430,7 +430,7 @@
        "type": "path",
        "name": "Shade Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Bronze path light. Pick a size. Tap one to see it.",
+       "blurb": "Shade path light. Pick a size or color. Tap one to see it.",
        "photo": "assets/lights/sol-psh040.webp",
        "options": [
         {
@@ -444,6 +444,12 @@
          "label": "Bronze, 5.5 inch",
          "price": 282,
          "photo": "assets/lights/sol-psh055.webp"
+        },
+        {
+         "id": "sol-pth040-ab",
+         "label": "Brass",
+         "price": 300,
+         "photo": "assets/lights/sol-pth040-ab.webp"
         }
        ]
       },
@@ -474,15 +480,9 @@
        "type": "path",
        "name": "Traditional Path Light, Small",
        "watts": "2.5 W LED",
-       "blurb": "Classic path light with a small hat. Tap a color to see it.",
-       "photo": "assets/lights/sol-pth040-ab.webp",
+       "blurb": "Classic copper path light with a small hat.",
+       "photo": "assets/lights/sol-trad-cu-sm.webp",
        "options": [
-        {
-         "id": "sol-pth040-ab",
-         "label": "Brass",
-         "price": 300,
-         "photo": "assets/lights/sol-pth040-ab.webp"
-        },
         {
          "id": "sol-trad-cu-sm",
          "label": "Copper",
