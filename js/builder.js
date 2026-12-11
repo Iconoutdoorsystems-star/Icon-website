@@ -172,13 +172,16 @@
     </article>`;
   };
 
+  // Left to right in every brand: path, spot, down, flood/wash, well, transformer, upgrades.
+  const ORDER = ['path', 'spot', 'down', 'flood', 'wall', 'well', 'transformer', 'upgrade'];
   let html = '';
   cat.tiers.forEach((t, i) => {
     // A brand can list its items in named lines (Spotlights, Path lights...)
     // or as one flat list of fixtures.
     let lines = Array.isArray(t.lines) ? t.lines : [{ title: '', items: t.fixtures || [] }];
     // Lighting: one continuous grid per brand (5 per row on big screens).
-    if (service === 'lighting') lines = [{ title: '', items: lines.flatMap((l) => l.items).filter((it, k, a) => a.findIndex((x) => x.id === it.id) === k) }];
+    if (service === 'lighting') lines = [{ title: '', items: lines.flatMap((l) => l.items).filter((it, k, a) => a.findIndex((x) => x.id === it.id) === k)
+      .map((it, k) => [it, k]).sort((a, b) => (ORDER.indexOf(a[0].type) + 1 || 99) - (ORDER.indexOf(b[0].type) + 1 || 99) || a[1] - b[1]).map((x) => x[0]) }];
     html += `<section class="bld-tier tier-${i + 1}">
       <header class="bld-head">
         <p class="bld-kicker">${esc(t.collection)}</p>

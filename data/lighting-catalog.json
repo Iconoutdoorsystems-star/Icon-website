@@ -196,7 +196,7 @@
       },
       {
        "id": "bri-bd-ww",
-       "type": "spot",
+       "type": "wall",
        "name": "Black Diamond Wall Wash",
        "watts": "3 W LED",
        "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
@@ -685,7 +685,7 @@
       },
       {
        "id": "lp-ww",
-       "type": "spot",
+       "type": "wall",
        "name": "Flood Light",
        "watts": "4 W LED",
        "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
