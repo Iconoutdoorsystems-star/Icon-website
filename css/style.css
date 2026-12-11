@@ -791,3 +791,11 @@ body[data-service="lighting"] .bld-line-title{display:none;}
 body[data-service="lighting"] .builder-main > .wrap{max-width:none;padding-left:clamp(10px,2vw,32px);padding-right:clamp(10px,2vw,32px);}
 @media (min-width:1000px){body[data-service="lighting"] .bld-line .bld-item,body[data-service="lighting"] .bld-line .bld-item-opts{flex:0 0 calc((100% - 3*14px)/4);width:auto;max-width:none;}}
 @media (min-width:1280px){body[data-service="lighting"] .bld-line .bld-item,body[data-service="lighting"] .bld-line .bld-item-opts{flex:0 0 calc((100% - 4*14px)/5);}}
+/* Wiring, string lights and old light removal sit side by side */
+@media (min-width:1000px){
+  .bld-extras{display:flex;gap:18px;align-items:stretch;margin-top:56px;}
+  .bld-extras > .bld-tier{margin-top:0;flex:1 1 0;min-width:0;}
+  .bld-extras > .bld-tier:first-child{flex-grow:2;}
+  body[data-service="lighting"] .bld-extras .bld-line .bld-item,body[data-service="lighting"] .bld-extras .bld-line .bld-item-opts{flex:1 1 0;max-width:340px;}
+  .bld-extras .bld-head h2{font-size:clamp(1.5rem,2.2vw,2.1rem);}
+}
