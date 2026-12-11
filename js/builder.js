@@ -70,8 +70,8 @@
     });
     SW[it.id] = list;
     const has = (o) => o.choices.reduce((n, z) => n + (qty[z.id] || 0), 0);
-    const oi = Math.max(0, list.findIndex((o) => has(o)));
-    const o = list[oi];
+    const oi = list.findIndex((o) => has(o)); // -1: nothing picked yet, so no price shows until a finish is tapped
+    const o = list[Math.max(0, oi)];
     const cur = o.choices.find((z) => qty[z.id]) || o.choices[0];
     const any = list.some(has);
     const pic = cur.photo || it.photo;
@@ -80,8 +80,7 @@
       <div class="bld-art${pic ? ' has-photo' : ''}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
       <p class="bld-name">${esc(it.name)}</p>
       <div class="bld-sws" role="radiogroup" aria-label="Pick a finish">${list.map((x, i) => { const q = has(x); return `<button type="button" class="sw sw-${x.finish}${i === oi ? ' is-on' : ''}" role="radio" aria-checked="${i === oi}" data-sw="${i}" data-ids="${x.choices.map((z) => z.id).join(' ')}" title="${esc(x.label)}" aria-label="${esc(x.label)}"><b class="sw-q"${q ? '' : ' hidden'}>${q}</b></button>`; }).join('')}</div>
-      <div class="bld-opt bld-pick${n ? ' on' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${sizesHtml(o, cur)}<span class="bld-opt-p">${money(cur.price)}</span>${stepper(it.name, n)}</div>
-      ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
+      <div class="bld-opt bld-pick${n ? ' on' : ''}${oi < 0 ? ' is-off' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${oi < 0 ? '' : sizesHtml(o, cur)}<span class="bld-opt-p">${money(cur.price)}</span>${stepper(it.name, n)}</div>
     </article>`;
   };
   const pickFinish = (btn) => {
@@ -94,6 +93,7 @@
     row.querySelector('.bld-opt-p').textContent = money(cur.price);
     row.querySelector('[data-qty]').textContent = qty[cur.id] || 0;
     row.classList.toggle('on', !!qty[cur.id]);
+    row.classList.remove('is-off');
     art.querySelectorAll('.sw').forEach((b) => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-checked', b === btn); });
     const img = art.querySelector('.bld-art img'); if (img && cur.photo) img.src = cur.photo;
   };

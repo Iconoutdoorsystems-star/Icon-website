@@ -764,3 +764,11 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 /* Brand headers: just the brand name, a bit larger */
 .bld-tier .bld-kicker,.bld-tier .bld-tag{display:none;}
 .bld-head h2{font-size:clamp(2.1rem,4vw,3.1rem);margin-bottom:4px;}
+/* Price and quantity appear once a finish is tapped */
+.bld-pick.is-off{visibility:hidden;}
+/* More breathing room on light cards */
+.bld-item-sw .bld-name{margin:6px 0 14px;}
+.bld-sws{gap:18px;margin:4px 0 20px;}
+.bld-pick{gap:14px;margin-bottom:6px;}
+.bld-pick .bld-sizes{gap:8px;margin-bottom:10px;}
+.bld-item-sw{padding-bottom:26px;}
