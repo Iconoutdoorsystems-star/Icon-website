@@ -215,7 +215,7 @@
      ]
     },
     {
-     "title": "Path lights",
+     "title": "More Brilliance lights",
      "items": [
       {
        "id": "bri-yos",
@@ -244,12 +244,7 @@
          "photo": "assets/lights/bri-yos-cu.webp"
         }
        ]
-      }
-     ]
-    },
-    {
-     "title": "Spotlights",
-     "items": [
+      },
       {
        "id": "bri-denali",
        "type": "spot",
