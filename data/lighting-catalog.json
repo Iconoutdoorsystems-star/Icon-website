@@ -95,18 +95,20 @@
        "type": "spot",
        "name": "Black Diamond Wall Wash",
        "watts": "3 W LED",
-       "blurb": "Wide, soft light that washes a wall or hedge. Pick your finish.",
-       "photo": "assets/lights/bri-bd-ww.webp",
+       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-ww-br.webp",
        "options": [
         {
          "id": "bri-bd-ww-br",
          "label": "Brass",
-         "price": 255
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-br.webp"
         },
         {
          "id": "bri-bd-ww-bk",
          "label": "Black",
-         "price": 255
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-bk.webp"
         }
        ]
       },
