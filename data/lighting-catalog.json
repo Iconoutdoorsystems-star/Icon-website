@@ -73,18 +73,20 @@
        "type": "spot",
        "name": "Black Diamond Spotlight",
        "watts": "4 W LED",
-       "blurb": "Solid brass spotlight. Our most popular pick. Pick your finish.",
-       "photo": "assets/lights/bri-bd-dl.webp",
+       "blurb": "Solid brass spotlight. Our most popular pick. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-dl-bk.webp",
        "options": [
         {
          "id": "bri-bd-dl-bk",
          "label": "Black",
-         "price": 314
+         "price": 314,
+         "photo": "assets/lights/bri-bd-dl-bk.webp"
         },
         {
          "id": "bri-bd-dl-bz",
          "label": "Bronze",
-         "price": 314
+         "price": 314,
+         "photo": "assets/lights/bri-bd-dl-bz.webp"
         }
        ]
       },
