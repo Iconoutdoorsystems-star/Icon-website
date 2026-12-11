@@ -176,7 +176,9 @@
   cat.tiers.forEach((t, i) => {
     // A brand can list its items in named lines (Spotlights, Path lights...)
     // or as one flat list of fixtures.
-    const lines = Array.isArray(t.lines) ? t.lines : [{ title: '', items: t.fixtures || [] }];
+    let lines = Array.isArray(t.lines) ? t.lines : [{ title: '', items: t.fixtures || [] }];
+    // Lighting: one continuous grid per brand (5 per row on big screens).
+    if (service === 'lighting') lines = [{ title: '', items: lines.flatMap((l) => l.items).filter((it, k, a) => a.findIndex((x) => x.id === it.id) === k) }];
     html += `<section class="bld-tier tier-${i + 1}">
       <header class="bld-head">
         <p class="bld-kicker">${esc(t.collection)}</p>

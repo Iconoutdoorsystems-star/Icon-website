@@ -785,4 +785,9 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .sw-q{background:#f2f2f2;color:#111;}
 .bld-size.has-qty:not(.is-on)::after{color:#fff;}
 /* No row labels (Design package 1, Transformers...) */
-.bld-line-title{display:none;}
+body[data-service="lighting"] .bld-line-title{display:none;}
+
+/* Lighting builder: use the full screen, 5 cards per row on big screens */
+body[data-service="lighting"] .builder-main > .wrap{max-width:none;padding-left:clamp(10px,2vw,32px);padding-right:clamp(10px,2vw,32px);}
+@media (min-width:1000px){body[data-service="lighting"] .bld-line .bld-item,body[data-service="lighting"] .bld-line .bld-item-opts{flex:0 0 calc((100% - 3*14px)/4);width:auto;max-width:none;}}
+@media (min-width:1280px){body[data-service="lighting"] .bld-line .bld-item,body[data-service="lighting"] .bld-line .bld-item-opts{flex:0 0 calc((100% - 4*14px)/5);}}
