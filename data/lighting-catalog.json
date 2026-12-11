@@ -378,7 +378,7 @@
    "tagline": "Pro-grade lights with clean, modern style.",
    "lines": [
     {
-     "title": "Spotlights",
+     "title": "Spot & path lights",
      "items": [
       {
        "id": "sol-bsb",
@@ -419,18 +419,13 @@
          "photo": "assets/lights/sol-bcb067-ss.webp"
         }
        ]
-      }
-     ]
-    },
-    {
-     "title": "Path lights",
-     "items": [
+      },
       {
        "id": "sol-psh",
        "type": "path",
-       "name": "Shade Path Light",
+       "name": "Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Shade path light. Pick a size or color. Tap one to see it.",
+       "blurb": "Path light. Pick a color or size. Tap one to see it.",
        "photo": "assets/lights/sol-psh040.webp",
        "options": [
         {
@@ -452,22 +447,6 @@
          "photo": "assets/lights/sol-pth040-ab.webp"
         },
         {
-         "id": "sol-trad-ss",
-         "label": "Stainless",
-         "price": 300,
-         "photo": "assets/lights/sol-trad-ss.webp"
-        }
-       ]
-      },
-      {
-       "id": "sol-trad",
-       "type": "path",
-       "name": "Traditional Path Light",
-       "watts": "2.5 W LED",
-       "blurb": "Classic copper path light. Pick a hat size. Tap one to see it.",
-       "photo": "assets/lights/sol-trad-cu-sm.webp",
-       "options": [
-        {
          "id": "sol-trad-cu-sm",
          "label": "Copper, small hat",
          "price": 345,
@@ -478,6 +457,12 @@
          "label": "Copper, wide hat",
          "price": 345,
          "photo": "assets/lights/sol-trad-cu.webp"
+        },
+        {
+         "id": "sol-trad-ss",
+         "label": "Stainless",
+         "price": 300,
+         "photo": "assets/lights/sol-trad-ss.webp"
         }
        ]
       }
