@@ -309,31 +309,30 @@
      "title": "Transformers",
      "items": [
       {
-       "id": "bri-tr-150",
+       "id": "bri-tr-x",
        "type": "transformer",
-       "name": "150 Watt Transformer",
-       "watts": "Powers up to about 30 lights",
-       "blurb": "Stainless steel power box with a timer.",
-       "price": 835,
-       "photo": "assets/lights/bri-tr-150.webp"
-      },
-      {
-       "id": "bri-tr-300",
-       "type": "transformer",
-       "name": "300 Watt Transformer",
-       "watts": "Powers up to about 60 lights",
-       "blurb": "Stainless steel power box for bigger yards.",
-       "price": 1102,
-       "photo": "assets/lights/bri-tr-300.webp"
-      },
-      {
-       "id": "bri-tr-600",
-       "type": "transformer",
-       "name": "600 Watt Transformer",
-       "watts": "Powers up to about 120 lights",
-       "blurb": "Stainless steel power box for large estates.",
-       "price": 1903,
-       "photo": "assets/lights/bri-tr-600.webp"
+       "name": "Transformer",
+       "photo": "assets/lights/bri-tr-150.webp",
+       "options": [
+        {
+         "id": "bri-tr-150",
+         "label": "150 W · about 30 lights",
+         "price": 835,
+         "photo": "assets/lights/bri-tr-150.webp"
+        },
+        {
+         "id": "bri-tr-300",
+         "label": "300 W · about 60 lights",
+         "price": 1102,
+         "photo": "assets/lights/bri-tr-300.webp"
+        },
+        {
+         "id": "bri-tr-600",
+         "label": "600 W · about 120 lights",
+         "price": 1903,
+         "photo": "assets/lights/bri-tr-600.webp"
+        }
+       ]
       }
      ]
     },
@@ -551,31 +550,30 @@
      "title": "Transformers",
      "items": [
       {
-       "id": "sol-tr-150i",
+       "id": "sol-tr-x",
        "type": "transformer",
-       "name": "150 Watt Transformer with Timer",
-       "watts": "Powers up to about 30 lights",
-       "blurb": "Power box with a built-in light sensor and timer.",
-       "price": 601,
-       "photo": "assets/lights/sol-tr-150i.webp"
-      },
-      {
-       "id": "sol-tr-300",
-       "type": "transformer",
-       "name": "300 Watt Stainless Transformer",
-       "watts": "Powers up to about 60 lights",
-       "blurb": "Heavy-duty power box for bigger yards.",
-       "price": 837,
-       "photo": "assets/lights/sol-tr-300.webp"
-      },
-      {
-       "id": "sol-tr-600",
-       "type": "transformer",
-       "name": "600 Watt Stainless Transformer",
-       "watts": "Powers up to about 120 lights",
-       "blurb": "Heavy-duty power box for large estates.",
-       "price": 1566,
-       "photo": "assets/lights/sol-tr-600.webp"
+       "name": "Transformer",
+       "photo": "assets/lights/sol-tr-150i.webp",
+       "options": [
+        {
+         "id": "sol-tr-150i",
+         "label": "150 W · about 30 lights",
+         "price": 601,
+         "photo": "assets/lights/sol-tr-150i.webp"
+        },
+        {
+         "id": "sol-tr-300",
+         "label": "300 W · about 60 lights",
+         "price": 837,
+         "photo": "assets/lights/sol-tr-300.webp"
+        },
+        {
+         "id": "sol-tr-600",
+         "label": "600 W · about 120 lights",
+         "price": 1566,
+         "photo": "assets/lights/sol-tr-600.webp"
+        }
+       ]
       }
      ]
     }
@@ -775,22 +773,24 @@
      "title": "Transformers",
      "items": [
       {
-       "id": "lp-tr-150",
+       "id": "lp-tr-x",
        "type": "transformer",
-       "name": "150 Watt Transformer",
-       "watts": "Powers up to about 30 lights",
-       "blurb": "Stainless steel power box with timer and light sensor.",
-       "price": 531,
-       "photo": "assets/lights/lp-tr-150.webp"
-      },
-      {
-       "id": "lp-tr-300",
-       "type": "transformer",
-       "name": "300 Watt Transformer",
-       "watts": "Powers up to about 60 lights",
-       "blurb": "Stainless steel power box for bigger yards.",
-       "price": 731,
-       "photo": "assets/lights/lp-tr-300.webp"
+       "name": "Transformer",
+       "photo": "assets/lights/lp-tr-150.webp",
+       "options": [
+        {
+         "id": "lp-tr-150",
+         "label": "150 W · about 30 lights",
+         "price": 531,
+         "photo": "assets/lights/lp-tr-150.webp"
+        },
+        {
+         "id": "lp-tr-300",
+         "label": "300 W · about 60 lights",
+         "price": 731,
+         "photo": "assets/lights/lp-tr-300.webp"
+        }
+       ]
       }
      ]
     }

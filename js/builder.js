@@ -97,6 +97,25 @@
     art.querySelectorAll('.sw').forEach((b) => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-checked', b === btn); });
     const img = art.querySelector('.bld-art img'); if (img && cur.photo) img.src = cur.photo;
   };
+  const unpickFinish = (btn) => {
+    const art = btn.closest('.bld-item-sw');
+    const ids = btn.dataset.ids.split(' ');
+    const rule = rules.find((r) => ids.some((i) => r.packs[i]));
+    if (rule) { // wire, wire nuts, transformers: never drop below what the lights need
+      const keep = sizeOf(rule, minMix(rule));
+      if (haveOf(rule) - ids.reduce((t, i) => t + (qty[i] || 0) * rule.packs[i], 0) < keep) {
+        const lights = lightCount(rule);
+        toast(fill(rule.message, { lights, s: lights === 1 ? '' : 's', need: keep, watts: Math.round(totalWatts(rule)), min: rule.kind === 'watts' ? wattsNeed(rule) : keep }));
+        return;
+      }
+    }
+    const touched = ids.some((i) => qty[i]);
+    ids.forEach((i) => { if (qty[i]) setQty(i, 0); });
+    btn.classList.remove('is-on'); btn.setAttribute('aria-checked', 'false');
+    const row = art.querySelector('.bld-pick'); row.classList.add('is-off'); row.classList.remove('on');
+    row.querySelectorAll('.bld-sizes').forEach((e) => e.remove());
+    if (touched) { if (ids.some((i) => all[i] && rules.some((r) => r.countTypes.includes(all[i].type)))) applyRules(); update(); }
+  };
   const optionCard = (it, group) => {
     return swatchCard(it, group); // finishes show as circles, sizes (100 ft, 10 count...) as buttons
     let any = false;
@@ -316,7 +335,11 @@
 
   root.addEventListener('click', (e) => {
     const swb = e.target.closest('.sw[data-sw]');
-    if (swb) { pickFinish(swb); return; }
+    if (swb) {
+      // Tap a picked finish (or double tap) to clear it.
+      if (swb.classList.contains('is-on')) unpickFinish(swb); else pickFinish(swb);
+      return;
+    }
     const sb = e.target.closest('[data-size]');
     if (sb) {
       const row = sb.closest('.bld-opt');
