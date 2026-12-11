@@ -87,6 +87,26 @@
        ]
       },
       {
+       "id": "bri-bd-ww",
+       "type": "spot",
+       "name": "Black Diamond Wall Wash",
+       "watts": "3 W LED",
+       "blurb": "Wide, soft light that washes a wall or hedge. Pick your finish.",
+       "photo": "assets/lights/bri-bd-ww.webp",
+       "options": [
+        {
+         "id": "bri-bd-ww-br",
+         "label": "Brass",
+         "price": 247
+        },
+        {
+         "id": "bri-bd-ww-bk",
+         "label": "Black",
+         "price": 247
+        }
+       ]
+      },
+      {
        "id": "bri-vb11-bk",
        "type": "spot",
        "name": "Versa Beam Spotlight · Black",
