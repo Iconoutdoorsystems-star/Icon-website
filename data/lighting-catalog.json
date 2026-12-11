@@ -10,7 +10,7 @@
    "tagline": "Solid brass and copper, built to last a lifetime.",
    "lines": [
     {
-     "title": "Black Diamond path lights",
+     "title": "Design package 1",
      "items": [
       {
        "id": "bri-bd-pl",
@@ -35,55 +35,6 @@
        ]
       },
       {
-       "id": "bri-bd-mpl",
-       "type": "path",
-       "name": "Black Diamond Modern Path Light",
-       "watts": "3 W LED",
-       "blurb": "20 inch modern, clean-lined brass path light. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-mpl-bk.webp",
-       "options": [
-        {
-         "id": "bri-bd-mpl-bk",
-         "label": "Black",
-         "price": 397,
-         "photo": "assets/lights/bri-bd-mpl-bk.webp"
-        },
-        {
-         "id": "bri-bd-mpl-bz",
-         "label": "Bronze",
-         "price": 397,
-         "photo": "assets/lights/bri-bd-mpl-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-tiki",
-       "type": "path",
-       "name": "Black Diamond Tiki Light",
-       "watts": "G4 LED bulb, 2–3 W",
-       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
-       "photo": "assets/lights/bri-tiki-bk.webp",
-       "options": [
-        {
-         "id": "bri-tiki-bk",
-         "label": "Black",
-         "price": 897,
-         "photo": "assets/lights/bri-tiki-bk.webp"
-        },
-        {
-         "id": "bri-tiki-ab",
-         "label": "Brass",
-         "price": 897,
-         "photo": "assets/lights/bri-tiki-ab.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Black Diamond spotlights",
-     "items": [
-      {
        "id": "bri-bd-dl",
        "type": "spot",
        "name": "Black Diamond Spotlight",
@@ -102,77 +53,6 @@
          "label": "Bronze",
          "price": 314,
          "photo": "assets/lights/bri-bd-dl-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-bd-ww",
-       "type": "spot",
-       "name": "Black Diamond Wall Wash",
-       "watts": "3 W LED",
-       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-ww-bk.webp",
-       "options": [
-        {
-         "id": "bri-bd-ww-bk",
-         "label": "Black",
-         "price": 255,
-         "photo": "assets/lights/bri-bd-ww-bk.webp"
-        },
-        {
-         "id": "bri-bd-ww-br",
-         "label": "Brass",
-         "price": 255,
-         "photo": "assets/lights/bri-bd-ww-br.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Black Diamond well lights",
-     "items": [
-      {
-       "id": "bri-yos-wellg",
-       "type": "well",
-       "name": "Black Diamond Well Light · Grate Top",
-       "watts": "7 W LED",
-       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-wellg-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-wellg-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bk.webp"
-        },
-        {
-         "id": "bri-yos-wellg-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-yos-well",
-       "type": "well",
-       "name": "Black Diamond Well Light · Flat Top",
-       "watts": "7 W LED",
-       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-well-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-well-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bk.webp"
-        },
-        {
-         "id": "bri-yos-well-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bz.webp"
         }
        ]
       },
@@ -201,8 +81,123 @@
      ]
     },
     {
-     "title": "Black Diamond down light",
+     "title": "Design package 2",
      "items": [
+      {
+       "id": "bri-bd-mpl",
+       "type": "path",
+       "name": "Black Diamond Modern Path Light",
+       "watts": "3 W LED",
+       "blurb": "20 inch modern, clean-lined brass path light. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-mpl-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-mpl-bk",
+         "label": "Black",
+         "price": 397,
+         "photo": "assets/lights/bri-bd-mpl-bk.webp"
+        },
+        {
+         "id": "bri-bd-mpl-bz",
+         "label": "Bronze",
+         "price": 397,
+         "photo": "assets/lights/bri-bd-mpl-bz.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-well",
+       "type": "well",
+       "name": "Black Diamond Well Light · Flat Top",
+       "watts": "7 W LED",
+       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-well-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-well-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bk.webp"
+        },
+        {
+         "id": "bri-yos-well-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bz.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-bd-ww",
+       "type": "spot",
+       "name": "Black Diamond Wall Wash",
+       "watts": "3 W LED",
+       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-ww-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-ww-bk",
+         "label": "Black",
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-bk.webp"
+        },
+        {
+         "id": "bri-bd-ww-br",
+         "label": "Brass",
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-br.webp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Design package 3",
+     "items": [
+      {
+       "id": "bri-tiki",
+       "type": "path",
+       "name": "Black Diamond Tiki Light",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
+       "photo": "assets/lights/bri-tiki-bk.webp",
+       "options": [
+        {
+         "id": "bri-tiki-bk",
+         "label": "Black",
+         "price": 897,
+         "photo": "assets/lights/bri-tiki-bk.webp"
+        },
+        {
+         "id": "bri-tiki-ab",
+         "label": "Brass",
+         "price": 897,
+         "photo": "assets/lights/bri-tiki-ab.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-wellg",
+       "type": "well",
+       "name": "Black Diamond Well Light · Grate Top",
+       "watts": "7 W LED",
+       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-wellg-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wellg-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bk.webp"
+        },
+        {
+         "id": "bri-yos-wellg-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bz.webp"
+        }
+       ]
+      },
       {
        "id": "bri-bd-down",
        "type": "down",
@@ -215,7 +210,7 @@
      ]
     },
     {
-     "title": "More Brilliance lights",
+     "title": "Design package 4",
      "items": [
       {
        "id": "bri-yos",
