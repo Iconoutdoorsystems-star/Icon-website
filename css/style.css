@@ -724,3 +724,12 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .bld-size{font:inherit;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted,#aaa);cursor:pointer;}
 .bld-size.is-on{border-color:var(--tier);color:var(--tier);}
 .bld-size.has-qty:not(.is-on)::after{content:" •";color:var(--tier);}
+/* Size buttons get their own line under the color, so the +/- never gets pushed off */
+.bld-opt .bld-sizes{grid-column:1/-1;margin-top:0;}
+.bld-opt .stepper{flex-shrink:0;}
+.bld-opt-l{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:1100px){.bld-opt{gap:6px;padding-left:10px;}.bld-opt .stepper button{width:26px;height:26px;}}
+/* Every row in a card is the same height, and the price and +/- line up */
+.bld-opts{display:grid;grid-auto-rows:1fr;}
+.bld-opt{grid-template-columns:1fr 4.2em auto;align-content:center;}
+.bld-opt-p{text-align:right;}
