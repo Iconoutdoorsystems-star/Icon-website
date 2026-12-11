@@ -772,3 +772,7 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .bld-pick{gap:14px;margin-bottom:6px;}
 .bld-pick .bld-sizes{gap:8px;margin-bottom:10px;}
 .bld-item-sw{padding-bottom:26px;}
+/* Size buttons for wire and wire nuts (same tap-to-pick style as finishes) */
+.sw.sw-txt{width:auto;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel-2);box-shadow:none;color:var(--text,#eee);font:inherit;font-size:.85rem;font-weight:600;white-space:nowrap;}
+.sw.sw-txt.is-on{border-color:var(--tier);color:var(--tier);outline:none;}
+.bld-sws:has(.sw-txt){gap:10px;}

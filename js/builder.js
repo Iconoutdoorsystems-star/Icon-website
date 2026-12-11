@@ -44,7 +44,7 @@
   const icon = (type) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[type] || ''}</svg>`;
 
   // Light cards show just the photo, name, colors and price (no watts or description).
-  const LIGHT = new Set(['spot', 'path', 'well', 'down', 'wall', 'flood']);
+  const LIGHT = new Set(['spot', 'path', 'well', 'down', 'wall', 'flood', 'wire']);
   const all = {}; // id -> { name, price, group }
   const qtyKey = 'iconBuildQty-' + service;
   const qty = JSON.parse(sessionStorage.getItem(qtyKey) || '{}');
@@ -79,7 +79,7 @@
     return `<article class="bld-item bld-item-opts bld-item-sw${any ? ' on' : ''}" data-item="${esc(it.id)}">
       <div class="bld-art${pic ? ' has-photo' : ''}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
       <p class="bld-name">${esc(it.name)}</p>
-      <div class="bld-sws" role="radiogroup" aria-label="Pick a finish">${list.map((x, i) => { const q = has(x); return `<button type="button" class="sw sw-${x.finish}${i === oi ? ' is-on' : ''}" role="radio" aria-checked="${i === oi}" data-sw="${i}" data-ids="${x.choices.map((z) => z.id).join(' ')}" title="${esc(x.label)}" aria-label="${esc(x.label)}"><b class="sw-q"${q ? '' : ' hidden'}>${q}</b></button>`; }).join('')}</div>
+      <div class="bld-sws" role="radiogroup" aria-label="Pick a finish">${list.map((x, i) => { const q = has(x); return `<button type="button" class="sw ${x.finish ? 'sw-' + x.finish : 'sw-txt'}${i === oi ? ' is-on' : ''}" role="radio" aria-checked="${i === oi}" data-sw="${i}" data-ids="${x.choices.map((z) => z.id).join(' ')}" title="${esc(x.label)}" aria-label="${esc(x.label)}">${x.finish ? '' : esc(x.label)}<b class="sw-q"${q ? '' : ' hidden'}>${q}</b></button>`; }).join('')}</div>
       <div class="bld-opt bld-pick${n ? ' on' : ''}${oi < 0 ? ' is-off' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${oi < 0 ? '' : sizesHtml(o, cur)}<span class="bld-opt-p">${money(cur.price)}</span>${stepper(it.name, n)}</div>
     </article>`;
   };
@@ -98,7 +98,7 @@
     const img = art.querySelector('.bld-art img'); if (img && cur.photo) img.src = cur.photo;
   };
   const optionCard = (it, group) => {
-    if (it.options.every((o) => finishOf(o.label))) return swatchCard(it, group);
+    return swatchCard(it, group); // finishes show as circles, sizes (100 ft, 10 count...) as buttons
     let any = false;
     const rows = it.options.map((o0) => {
       // A color row can offer sizes (Small / Large). The row shows one size at a time.
@@ -224,7 +224,8 @@
     root.querySelectorAll('.sw[data-ids]').forEach((b) => {
       const ids = b.dataset.ids.split(' '); if (!ids.includes(id)) return;
       const q = ids.reduce((t, i) => t + (qty[i] || 0), 0); const el = b.querySelector('.sw-q'); el.textContent = q; el.hidden = !q;
-      const c = b.closest('.bld-item-sw'); c.classList.toggle('on', [...c.querySelectorAll('.sw[data-ids]')].some((x) => x.dataset.ids.split(' ').some((i) => qty[i])));
+      const c = b.closest('.bld-item-sw'); if (q && c.querySelector('.bld-pick.is-off')) pickFinish(b);
+      c.classList.toggle('on', [...c.querySelectorAll('.sw[data-ids]')].some((x) => x.dataset.ids.split(' ').some((i) => qty[i])));
     });
   };
   const lightCount = (r) => Object.keys(qty).reduce((s, id) => s + ((all[id] && r.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
