@@ -869,22 +869,24 @@
    "tagline": "Warm café-style lights over your patio.",
    "items": [
     {
-     "id": "dauer-50",
+     "id": "dauer",
      "type": "upgrade",
-     "name": "Dauer Bistro Boss 50 ft String Lights",
-     "watts": "Standard E26 bulbs",
-     "blurb": "50 feet of heavy-duty hanging string lights for a patio.",
-     "price": 966,
-     "photo": "assets/lights/dauer-50.webp"
-    },
-    {
-     "id": "dauer-300",
-     "type": "upgrade",
-     "name": "Dauer 300 ft Bistro String Lights",
-     "watts": "150 sockets, E26 bulbs",
-     "blurb": "Commercial-grade 300 foot string lights for big yards and events.",
-     "price": 2697,
-     "photo": "assets/lights/dauer-300.webp"
+     "name": "Dauer Bistro String Lights",
+     "photo": "assets/lights/dauer-50.webp",
+     "options": [
+      {
+       "id": "dauer-50",
+       "label": "50 ft",
+       "price": 966,
+       "photo": "assets/lights/dauer-50.webp"
+      },
+      {
+       "id": "dauer-300",
+       "label": "300 ft",
+       "price": 2697,
+       "photo": "assets/lights/dauer-300.webp"
+      }
+     ]
     }
    ]
   },
