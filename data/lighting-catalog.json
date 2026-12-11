@@ -13,213 +13,6 @@
      "title": "Design package 1",
      "items": [
       {
-       "id": "bri-bd-pl",
-       "type": "path",
-       "name": "Black Diamond Path Light",
-       "watts": "3 W LED",
-       "blurb": "18 inch brass path light for walkways. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-pl-bk.webp",
-       "options": [
-        {
-         "id": "bri-bd-pl-bk",
-         "label": "Black",
-         "price": 314,
-         "photo": "assets/lights/bri-bd-pl-bk.webp"
-        },
-        {
-         "id": "bri-bd-pl-bz",
-         "label": "Bronze",
-         "price": 314,
-         "photo": "assets/lights/bri-bd-pl-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-bd-dl",
-       "type": "spot",
-       "name": "Black Diamond Spotlight",
-       "watts": "4 W LED",
-       "blurb": "Solid brass spotlight. Our most popular pick. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-dl-bk.webp",
-       "options": [
-        {
-         "id": "bri-bd-dl-bk",
-         "label": "Black",
-         "price": 314,
-         "photo": "assets/lights/bri-bd-dl-bk.webp"
-        },
-        {
-         "id": "bri-bd-dl-bz",
-         "label": "Bronze",
-         "price": 314,
-         "photo": "assets/lights/bri-bd-dl-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-yos-wella",
-       "type": "well",
-       "name": "Black Diamond Well Light · Angled Top",
-       "watts": "7 W LED",
-       "blurb": "Tilted top aims light at walls and tall trees. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-wella-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-wella-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wella-bk.webp"
-        },
-        {
-         "id": "bri-yos-wella-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wella-bz.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Design package 2",
-     "items": [
-      {
-       "id": "bri-bd-mpl",
-       "type": "path",
-       "name": "Black Diamond Modern Path Light",
-       "watts": "3 W LED",
-       "blurb": "20 inch modern, clean-lined brass path light. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-mpl-bk.webp",
-       "options": [
-        {
-         "id": "bri-bd-mpl-bk",
-         "label": "Black",
-         "price": 397,
-         "photo": "assets/lights/bri-bd-mpl-bk.webp"
-        },
-        {
-         "id": "bri-bd-mpl-bz",
-         "label": "Bronze",
-         "price": 397,
-         "photo": "assets/lights/bri-bd-mpl-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-bd-ww",
-       "type": "spot",
-       "name": "Black Diamond Wall Wash",
-       "watts": "3 W LED",
-       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-ww-bk.webp",
-       "options": [
-        {
-         "id": "bri-bd-ww-bk",
-         "label": "Black",
-         "price": 255,
-         "photo": "assets/lights/bri-bd-ww-bk.webp"
-        },
-        {
-         "id": "bri-bd-ww-br",
-         "label": "Brass",
-         "price": 255,
-         "photo": "assets/lights/bri-bd-ww-br.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-yos-well",
-       "type": "well",
-       "name": "Black Diamond Well Light · Flat Top",
-       "watts": "7 W LED",
-       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-well-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-well-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bk.webp"
-        },
-        {
-         "id": "bri-yos-well-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bz.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Design package 3",
-     "items": [
-      {
-       "id": "bri-tiki",
-       "type": "path",
-       "name": "Black Diamond Tiki Light",
-       "watts": "G4 LED bulb, 2–3 W",
-       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
-       "photo": "assets/lights/bri-tiki-bk.webp",
-       "options": [
-        {
-         "id": "bri-tiki-bk",
-         "label": "Black",
-         "price": 897,
-         "photo": "assets/lights/bri-tiki-bk.webp"
-        },
-        {
-         "id": "bri-tiki-ab",
-         "label": "Brass",
-         "price": 897,
-         "photo": "assets/lights/bri-tiki-ab.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-bd-down",
-       "type": "down",
-       "name": "Black Diamond Down Light",
-       "watts": "4 W LED",
-       "blurb": "Mounts in a tree and shines down like moonlight. Comes in bronze.",
-       "photo": "assets/lights/bri-bd-down.webp",
-       "options": [
-        {
-         "id": "bri-bd-down-bz",
-         "label": "Bronze",
-         "price": 447,
-         "photo": "assets/lights/bri-bd-down.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-yos-wellg",
-       "type": "well",
-       "name": "Black Diamond Well Light · Grate Top",
-       "watts": "7 W LED",
-       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-wellg-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-wellg-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bk.webp"
-        },
-        {
-         "id": "bri-yos-wellg-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bz.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Design package 4",
-     "items": [
-      {
        "id": "bri-yos",
        "type": "path",
        "name": "Yosemite Path Light",
@@ -300,6 +93,213 @@
          "label": "Copper",
          "price": 1286,
          "photo": "assets/lights/bri-gc-cu.webp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Design package 2",
+     "items": [
+      {
+       "id": "bri-bd-pl",
+       "type": "path",
+       "name": "Black Diamond Path Light",
+       "watts": "3 W LED",
+       "blurb": "18 inch brass path light for walkways. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-pl-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-pl-bk",
+         "label": "Black",
+         "price": 314,
+         "photo": "assets/lights/bri-bd-pl-bk.webp"
+        },
+        {
+         "id": "bri-bd-pl-bz",
+         "label": "Bronze",
+         "price": 314,
+         "photo": "assets/lights/bri-bd-pl-bz.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-bd-dl",
+       "type": "spot",
+       "name": "Black Diamond Spotlight",
+       "watts": "4 W LED",
+       "blurb": "Solid brass spotlight. Our most popular pick. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-dl-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-dl-bk",
+         "label": "Black",
+         "price": 314,
+         "photo": "assets/lights/bri-bd-dl-bk.webp"
+        },
+        {
+         "id": "bri-bd-dl-bz",
+         "label": "Bronze",
+         "price": 314,
+         "photo": "assets/lights/bri-bd-dl-bz.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-wella",
+       "type": "well",
+       "name": "Black Diamond Well Light · Angled Top",
+       "watts": "7 W LED",
+       "blurb": "Tilted top aims light at walls and tall trees. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-wella-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wella-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wella-bk.webp"
+        },
+        {
+         "id": "bri-yos-wella-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wella-bz.webp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Design package 3",
+     "items": [
+      {
+       "id": "bri-bd-mpl",
+       "type": "path",
+       "name": "Black Diamond Modern Path Light",
+       "watts": "3 W LED",
+       "blurb": "20 inch modern, clean-lined brass path light. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-mpl-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-mpl-bk",
+         "label": "Black",
+         "price": 397,
+         "photo": "assets/lights/bri-bd-mpl-bk.webp"
+        },
+        {
+         "id": "bri-bd-mpl-bz",
+         "label": "Bronze",
+         "price": 397,
+         "photo": "assets/lights/bri-bd-mpl-bz.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-bd-ww",
+       "type": "spot",
+       "name": "Black Diamond Wall Wash",
+       "watts": "3 W LED",
+       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-ww-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-ww-bk",
+         "label": "Black",
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-bk.webp"
+        },
+        {
+         "id": "bri-bd-ww-br",
+         "label": "Brass",
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-br.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-well",
+       "type": "well",
+       "name": "Black Diamond Well Light · Flat Top",
+       "watts": "7 W LED",
+       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-well-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-well-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bk.webp"
+        },
+        {
+         "id": "bri-yos-well-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bz.webp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Design package 4",
+     "items": [
+      {
+       "id": "bri-tiki",
+       "type": "path",
+       "name": "Black Diamond Tiki Light",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
+       "photo": "assets/lights/bri-tiki-bk.webp",
+       "options": [
+        {
+         "id": "bri-tiki-bk",
+         "label": "Black",
+         "price": 897,
+         "photo": "assets/lights/bri-tiki-bk.webp"
+        },
+        {
+         "id": "bri-tiki-ab",
+         "label": "Brass",
+         "price": 897,
+         "photo": "assets/lights/bri-tiki-ab.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-bd-down",
+       "type": "down",
+       "name": "Black Diamond Down Light",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree and shines down like moonlight. Comes in bronze.",
+       "photo": "assets/lights/bri-bd-down.webp",
+       "options": [
+        {
+         "id": "bri-bd-down-bz",
+         "label": "Bronze",
+         "price": 447,
+         "photo": "assets/lights/bri-bd-down.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-wellg",
+       "type": "well",
+       "name": "Black Diamond Well Light · Grate Top",
+       "watts": "7 W LED",
+       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-wellg-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wellg-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bk.webp"
+        },
+        {
+         "id": "bri-yos-wellg-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bz.webp"
         }
        ]
       }
@@ -426,76 +426,82 @@
      "title": "Path lights",
      "items": [
       {
-       "id": "sol-psh040",
+       "id": "sol-psh",
        "type": "path",
-       "name": "Shade Path Light · 4 inch",
+       "name": "Shade Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Small bronze path light for tight spots.",
-       "price": 197,
-       "photo": "assets/lights/sol-psh040.webp"
+       "blurb": "Bronze path light. Pick a size. Tap one to see it.",
+       "photo": "assets/lights/sol-psh040.webp",
+       "options": [
+        {
+         "id": "sol-psh040",
+         "label": "Bronze, 4 inch",
+         "price": 197,
+         "photo": "assets/lights/sol-psh040.webp"
+        },
+        {
+         "id": "sol-psh055",
+         "label": "Bronze, 5.5 inch",
+         "price": 282,
+         "photo": "assets/lights/sol-psh055.webp"
+        }
+       ]
       },
       {
-       "id": "sol-psh055",
+       "id": "sol-pdo",
        "type": "path",
-       "name": "Shade Path Light · 5.5 inch",
+       "name": "Dome Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Medium bronze path light for walkways.",
-       "price": 282,
-       "photo": "assets/lights/sol-psh055.webp"
+       "blurb": "Round dome path light. Tap a color to see it.",
+       "photo": "assets/lights/sol-pdo083-tb.webp",
+       "options": [
+        {
+         "id": "sol-pdo083-tb",
+         "label": "Black",
+         "price": 230,
+         "photo": "assets/lights/sol-pdo083-tb.webp"
+        },
+        {
+         "id": "sol-pdo083-tz",
+         "label": "Bronze",
+         "price": 230,
+         "photo": "assets/lights/sol-pdo083-tz.webp"
+        }
+       ]
       },
       {
-       "id": "sol-pdo083-tb",
+       "id": "sol-trad",
        "type": "path",
-       "name": "Dome Path Light · Black",
+       "name": "Traditional Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Round dome path light in black.",
-       "price": 230,
-       "photo": "assets/lights/sol-pdo083-tb.webp"
-      },
-      {
-       "id": "sol-pdo083-tz",
-       "type": "path",
-       "name": "Dome Path Light · Bronze",
-       "watts": "2.5 W LED",
-       "blurb": "Round dome path light in bronze.",
-       "price": 230,
-       "photo": "assets/lights/sol-pdo083-tz.webp"
-      },
-      {
-       "id": "sol-pth040-ab",
-       "type": "path",
-       "name": "Traditional Path Light · Brass",
-       "watts": "2.5 W LED",
-       "blurb": "Classic brass path light.",
-       "price": 300,
-       "photo": "assets/lights/sol-pth040-ab.webp"
-      },
-      {
-       "id": "sol-trad-cu-sm",
-       "type": "path",
-       "name": "Traditional Path Light · Copper, Small",
-       "watts": "3 W LED",
-       "blurb": "Classic copper path light with a smaller hat.",
-       "price": 345,
-       "photo": "assets/lights/sol-trad-cu-sm.webp"
-      },
-      {
-       "id": "sol-trad-cu",
-       "type": "path",
-       "name": "Traditional Path Light · Copper, Large",
-       "watts": "3 W LED",
-       "blurb": "Classic copper path light with a wide hat.",
-       "price": 345,
-       "photo": "assets/lights/sol-trad-cu.webp"
-      },
-      {
-       "id": "sol-trad-ss",
-       "type": "path",
-       "name": "Traditional Path Light · Stainless",
-       "watts": "3 W LED",
-       "blurb": "Classic stainless steel path light.",
-       "price": 300,
-       "photo": "assets/lights/sol-trad-ss.webp"
+       "blurb": "Classic path light. Tap a color to see it.",
+       "photo": "assets/lights/sol-pth040-ab.webp",
+       "options": [
+        {
+         "id": "sol-pth040-ab",
+         "label": "Brass",
+         "price": 300,
+         "photo": "assets/lights/sol-pth040-ab.webp"
+        },
+        {
+         "id": "sol-trad-cu-sm",
+         "label": "Copper, small hat",
+         "price": 345,
+         "photo": "assets/lights/sol-trad-cu-sm.webp"
+        },
+        {
+         "id": "sol-trad-cu",
+         "label": "Copper, wide hat",
+         "price": 345,
+         "photo": "assets/lights/sol-trad-cu.webp"
+        },
+        {
+         "id": "sol-trad-ss",
+         "label": "Stainless",
+         "price": 300,
+         "photo": "assets/lights/sol-trad-ss.webp"
+        }
+       ]
       },
       {
        "id": "sol-p90",
