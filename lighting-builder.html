@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261211j">
+<link rel="stylesheet" href="css/style.css?v=20261211k">
 <script src="js/site.js" defer></script>
-<script src="js/builder.js?v=20261211j" defer></script>
+<script src="js/builder.js?v=20261211k" defer></script>
 <script src="js/terms-modal.js" defer></script>
 </head>
 <body data-page="builder" data-service="lighting">
@@ -22,8 +22,21 @@
 <main class="section waves builder-main" style="padding-top:40px;">
   <div class="wrap">
     <a class="page-logo" href="index.html" aria-label="Icon Outdoor Systems home"><img src="assets/img/icon-logo.png" alt="Icon Outdoor Systems" width="924" height="208"></a>
-    <div class="section-head">
-      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);">See your real estimate, live</h1>
+    <div class="section-head sort-head">
+      <nav class="sort-side sort-left" aria-label="Jump to a section">
+        <button type="button" class="sort-go" data-go="sec-brilliance" tabindex="-1">Brilliance lighting</button>
+        <button type="button" class="sort-go" data-go="sec-sollos" tabindex="-1">Sollos lighting</button>
+        <button type="button" class="sort-go" data-go="sec-landscape-products" tabindex="-1">Landscape Products lighting</button>
+      </nav>
+      <div class="sort-mid">
+        <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);">Build a live estimate</h1>
+        <button type="button" class="sort-btn" id="sortBtn" aria-expanded="false">Sort product</button>
+      </div>
+      <nav class="sort-side sort-right" aria-label="Jump to a section">
+        <button type="button" class="sort-go" data-go="sec-patio-string-lights" tabindex="-1">String lights</button>
+        <button type="button" class="sort-go" data-go="transformers" tabindex="-1">Transformers</button>
+        <button type="button" class="sort-go" data-go="sec-misc" tabindex="-1">Misc</button>
+      </nav>
     </div>
     <div id="builder"></div>
     <section class="my-pkg" id="myPkg" hidden aria-live="polite">

@@ -799,3 +799,50 @@ body[data-service="lighting"] .builder-main > .wrap{max-width:none;padding-left:
   body[data-service="lighting"] .bld-extras .bld-line .bld-item,body[data-service="lighting"] .bld-extras .bld-line .bld-item-opts{flex:1 1 0;max-width:340px;}
   .bld-extras .bld-head h2{font-size:clamp(1.5rem,2.2vw,2.1rem);}
 }
+
+/* Lighting builder: "Sort product" button. Tap it and six jump buttons glide out, three each side. */
+.sort-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;}
+.sort-mid{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.sort-btn{
+  padding:10px 22px;border-radius:6px;border:2px solid rgba(255,255,255,.9);background:rgba(7,9,12,.7);
+  color:#fff;font:inherit;font-size:.8rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 0 12px -2px rgba(255,255,255,.7), inset 0 0 10px -4px rgba(255,255,255,.5);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.sort-btn:hover,.sort-btn:focus-visible,.sort-btn[aria-expanded="true"]{transform:translateY(-2px);box-shadow:0 0 22px 0 rgba(255,255,255,.8), inset 0 0 12px -4px rgba(255,255,255,.6);}
+.sort-side{display:flex;gap:10px;align-items:center;}
+.sort-left{justify-content:flex-end;}
+.sort-right{justify-content:flex-start;}
+.sort-go{
+  padding:9px 14px;border-radius:6px;border:1.5px solid rgba(255,255,255,.75);background:rgba(7,9,12,.7);
+  color:#fff;font:inherit;font-size:.74rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease;
+}
+.sort-left .sort-go{transform:translateX(60px);}
+.sort-right .sort-go{transform:translateX(-60px);}
+.sort-head.is-open .sort-go{opacity:1;pointer-events:auto;transform:none;}
+.sort-head.is-open .sort-left .sort-go:nth-child(3),.sort-head.is-open .sort-right .sort-go:nth-child(1){transition-delay:0s;}
+.sort-head.is-open .sort-left .sort-go:nth-child(2),.sort-head.is-open .sort-right .sort-go:nth-child(2){transition-delay:.07s;}
+.sort-head.is-open .sort-left .sort-go:nth-child(1),.sort-head.is-open .sort-right .sort-go:nth-child(3){transition-delay:.14s;}
+.sort-go:hover,.sort-go:focus-visible{box-shadow:0 0 16px -2px rgba(255,255,255,.75);}
+/* Medium screens: the side buttons wrap into two columns. */
+@media (max-width:1279px){.sort-side{flex-direction:column;}.sort-left{align-items:flex-end;}.sort-right{align-items:flex-start;}}
+/* Phones: the buttons drop below the heading and slide in from the sides. */
+@media (max-width:760px){
+  .sort-head{grid-template-columns:1fr 1fr;gap:10px 10px;}
+  .sort-mid{grid-column:1 / -1;grid-row:1;}
+  .sort-side{display:grid;gap:10px;max-height:0;overflow:hidden;transition:max-height .4s ease;}
+  .sort-head.is-open .sort-side{max-height:260px;overflow:visible;}
+  .sort-left,.sort-right{align-items:stretch;}
+  .sort-go{white-space:normal;}
+}
+/* Transformers button: the transformer cards glow for a moment. */
+.bld-item.sort-flash{box-shadow:0 0 0 2px rgba(255,255,255,.8),0 0 26px rgba(255,255,255,.45);transition:box-shadow .3s ease;}
+/* Misc gets a full row; string lights and old light removal sit side by side below. */
+.bld-full{margin-top:56px;}
+@media (min-width:1000px){.bld-extras > .bld-tier:first-child{flex-grow:1;}}
+.sort-mid h1{white-space:nowrap;}
+@media (max-width:760px){.sort-mid h1{white-space:normal;}.sort-go{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;}}
+.sort-head{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);}
+@media (max-width:1799px){.sort-side{flex-direction:column;}.sort-left{align-items:flex-end;}.sort-right{align-items:flex-start;}}
+@media (max-width:760px){.sort-head{grid-template-columns:1fr 1fr;}.sort-left,.sort-right{align-items:stretch;}}

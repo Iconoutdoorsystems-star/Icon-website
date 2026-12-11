@@ -335,38 +335,6 @@
        ]
       }
      ]
-    },
-    {
-     "title": "Upgrades",
-     "items": [
-      {
-       "id": "bri-socket",
-       "type": "upgrade",
-       "name": "Wi-Fi Smart Socket",
-       "watts": "Phone app control",
-       "blurb": "Turn your lights on and off from your phone.",
-       "price": 174,
-       "photo": "assets/lights/bri-socket.webp"
-      },
-      {
-       "id": "bri-dimmer",
-       "type": "upgrade",
-       "name": "Light Dimmer Switch",
-       "watts": "Dims the whole system",
-       "blurb": "Set your lights as bright or soft as you like.",
-       "price": 464,
-       "photo": "assets/lights/bri-dimmer.webp"
-      },
-      {
-       "id": "bri-sector",
-       "type": "upgrade",
-       "name": "Sector Selector Smart Controller",
-       "watts": "4 zones, 800 W",
-       "blurb": "Control 4 areas of your yard on their own from your phone.",
-       "price": 1486,
-       "photo": "assets/lights/bri-sector.webp"
-      }
-     ]
     }
    ]
   },
@@ -799,8 +767,8 @@
  ],
  "extras": [
   {
-   "title": "Wiring and wire nuts",
-   "tagline": "Heavy-duty low-voltage cable, buried out of sight, plus the kit to connect it all.",
+   "title": "Misc",
+   "tagline": "Wire, wire nuts and upgrades.",
    "lines": [
     {
      "title": "",
@@ -859,10 +827,38 @@
          "price": 232
         }
        ]
+      },
+      {
+       "id": "bri-socket",
+       "type": "upgrade",
+       "name": "Wi-Fi Smart Socket",
+       "watts": "Phone app control",
+       "blurb": "Turn your lights on and off from your phone.",
+       "price": 174,
+       "photo": "assets/lights/bri-socket.webp"
+      },
+      {
+       "id": "bri-dimmer",
+       "type": "upgrade",
+       "name": "Light Dimmer Switch",
+       "watts": "Dims the whole system",
+       "blurb": "Set your lights as bright or soft as you like.",
+       "price": 464,
+       "photo": "assets/lights/bri-dimmer.webp"
+      },
+      {
+       "id": "bri-sector",
+       "type": "upgrade",
+       "name": "Sector Selector Smart Controller",
+       "watts": "4 zones, 800 W",
+       "blurb": "Control 4 areas of your yard on their own from your phone.",
+       "price": 1486,
+       "photo": "assets/lights/bri-sector.webp"
       }
      ]
     }
-   ]
+   ],
+   "full": true
   },
   {
    "title": "Patio string lights",

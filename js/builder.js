@@ -174,6 +174,7 @@
 
   // Left to right in every brand: path, spot, down, flood/wash, well, transformer, upgrades.
   const ORDER = ['path', 'spot', 'down', 'flood', 'wall', 'well', 'transformer', 'upgrade'];
+  const sid = (s) => 'sec-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   let html = '';
   cat.tiers.forEach((t, i) => {
     // A brand can list its items in named lines (Spotlights, Path lights...)
@@ -182,7 +183,7 @@
     // Lighting: one continuous grid per brand (5 per row on big screens).
     if (service === 'lighting') lines = [{ title: '', items: lines.flatMap((l) => l.items).filter((it, k, a) => a.findIndex((x) => x.id === it.id) === k)
       .map((it, k) => [it, k]).sort((a, b) => (ORDER.indexOf(a[0].type) + 1 || 99) - (ORDER.indexOf(b[0].type) + 1 || 99) || a[1] - b[1]).map((x) => x[0]) }];
-    html += `<section class="bld-tier tier-${i + 1}">
+    html += `<section class="bld-tier tier-${i + 1}" id="${sid(t.brand)}">
       <header class="bld-head">
         <p class="bld-kicker">${esc(t.collection)}</p>
         <h2>${esc(t.brand)}</h2>
@@ -194,14 +195,17 @@
       </div>`).join('')}
     </section>`;
   });
-  if (service === 'lighting' && (cat.extras || []).length) html += '<div class="bld-extras">';
-  (cat.extras || []).forEach((g) => {
-    html += `<section class="bld-tier bld-extra bld-n${(g.items || []).length}">
+  // Full-width extras (Misc) get their own row; the rest sit side by side.
+  const extras = cat.extras || [];
+  const extraHtml = (g) => `<section class="bld-tier bld-extra bld-n${(g.items || []).length}${g.full ? ' bld-full' : ''}" id="${sid(g.title)}">
       <header class="bld-head"><h2>${esc(g.title)}</h2>${g.tagline ? `<p class="bld-tag">${esc(g.tagline)}</p>` : ''}</header>
       ${(g.lines || [{ title: '', items: g.items }]).map((l) => `<div class="bld-line bld-n${l.items.length}">${l.title ? `<h3 class="bld-line-title">${esc(l.title)}</h3>` : ''}<div class="bld-grid">${l.items.map((it) => card(it, g.title)).join('')}</div></div>`).join('')}
     </section>`;
-  });
-  if (service === 'lighting' && (cat.extras || []).length) html += '</div>';
+  if (service === 'lighting') extras.filter((g) => g.full).forEach((g) => { html += extraHtml(g); });
+  const side = service === 'lighting' ? extras.filter((g) => !g.full) : extras;
+  if (service === 'lighting' && side.length) html += '<div class="bld-extras">';
+  side.forEach((g) => { html += extraHtml(g); });
+  if (service === 'lighting' && side.length) html += '</div>';
   root.innerHTML = html;
   // Line up cards that sit side by side: same blurb height, and every option row the same height.
   const evenRows = () => {
@@ -395,4 +399,35 @@
     $('myPkg').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   update();
+})();
+
+// "Sort product": tap to slide out jump buttons; each one scrolls to its section.
+(() => {
+  const btn = document.getElementById('sortBtn');
+  if (!btn) return;
+  const head = btn.closest('.sort-head');
+  const gos = head.querySelectorAll('.sort-go');
+  btn.addEventListener('click', () => {
+    const open = !head.classList.contains('is-open');
+    head.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    gos.forEach((g) => { g.tabIndex = open ? 0 : -1; });
+  });
+  head.addEventListener('click', (e) => {
+    const go = e.target.closest('.sort-go');
+    if (!go) return;
+    let target;
+    let flash = [];
+    if (go.dataset.go === 'transformers') {
+      flash = [...document.querySelectorAll('[data-item$="-tr-x"]')];
+      target = flash[0];
+    } else target = document.getElementById(go.dataset.go);
+    if (!target) return;
+    const y = target.getBoundingClientRect().top + window.scrollY - 24;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    flash.forEach((el) => {
+      el.classList.add('sort-flash');
+      setTimeout(() => el.classList.remove('sort-flash'), 1800);
+    });
+  });
 })();
