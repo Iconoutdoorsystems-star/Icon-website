@@ -512,15 +512,6 @@
          "photo": "assets/lights/sol-trad-cu.webp"
         }
        ]
-      },
-      {
-       "id": "sol-p90",
-       "type": "path",
-       "name": "Right Angle Path Light",
-       "watts": "3 W LED",
-       "blurb": "Modern 20 inch path light that shines down.",
-       "price": 267,
-       "photo": "assets/lights/sol-p90.webp"
       }
      ]
     },
