@@ -109,31 +109,32 @@
        ]
       },
       {
-       "id": "bri-vb11-bk",
+       "id": "bri-vb11",
        "type": "spot",
-       "name": "Versa Beam Spotlight · Black",
+       "name": "Versa Beam Spotlight",
        "watts": "Built-in warm LED",
-       "blurb": "Small, sleek brass spotlight for plants and accents.",
-       "price": 331,
-       "photo": "assets/lights/bri-vb11-bk.webp"
-      },
-      {
-       "id": "bri-vb11-br",
-       "type": "spot",
-       "name": "Versa Beam Spotlight · Brass",
-       "watts": "Built-in warm LED",
-       "blurb": "Small, sleek brass spotlight for plants and accents.",
-       "price": 331,
-       "photo": "assets/lights/bri-vb11-br.webp"
-      },
-      {
-       "id": "bri-vb11-ni",
-       "type": "spot",
-       "name": "Versa Beam Spotlight · Nickel",
-       "watts": "Built-in warm LED",
-       "blurb": "Small, sleek spotlight with a nickel finish.",
-       "price": 331,
-       "photo": "assets/lights/bri-vb11-ni.webp"
+       "blurb": "Small, sleek spotlight for plants and accents. Tap a color to see it.",
+       "photo": "assets/lights/bri-vb11-bk.webp",
+       "options": [
+        {
+         "id": "bri-vb11-bk",
+         "label": "Black",
+         "price": 331,
+         "photo": "assets/lights/bri-vb11-bk.webp"
+        },
+        {
+         "id": "bri-vb11-br",
+         "label": "Brass",
+         "price": 331,
+         "photo": "assets/lights/bri-vb11-br.webp"
+        },
+        {
+         "id": "bri-vb11-ni",
+         "label": "Nickel",
+         "price": 331,
+         "photo": "assets/lights/bri-vb11-ni.webp"
+        }
+       ]
       }
      ]
     },
