@@ -771,7 +771,7 @@
        "type": "path",
        "name": "Modern Path Light",
        "watts": "3 W LED",
-       "blurb": "Clean, modern path light.",
+       "blurb": "Clean, modern path light. Tap a color to see it.",
        "photo": "assets/lights/lp-mp1-bk.webp",
        "options": [
         {
@@ -779,6 +779,18 @@
          "label": "Black",
          "price": 237,
          "photo": "assets/lights/lp-mp1-bk.webp"
+        },
+        {
+         "id": "lp-mp1-bz",
+         "label": "Bronze",
+         "price": 237,
+         "photo": "assets/lights/lp-mp1-bz.webp"
+        },
+        {
+         "id": "lp-mp1-gy",
+         "label": "Gray",
+         "price": 237,
+         "photo": "assets/lights/lp-mp1-gy.webp"
         }
        ]
       },
