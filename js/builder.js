@@ -43,6 +43,8 @@
   };
   const icon = (type) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[type] || ''}</svg>`;
 
+  // Light cards show just the photo, name, colors and price (no watts or description).
+  const LIGHT = new Set(['spot', 'path', 'well', 'down', 'wall', 'flood']);
   const all = {}; // id -> { name, price, group }
   const qtyKey = 'iconBuildQty-' + service;
   const qty = JSON.parse(sessionStorage.getItem(qtyKey) || '{}');
@@ -75,8 +77,8 @@
     const out = `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
       <div class="bld-art${pic ? ' has-photo' : ''}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
       <p class="bld-name">${esc(it.name)}</p>
-      ${it.watts ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
-      ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
+      ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
+      ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       <div class="bld-opts">${rows}</div>
       ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
     </article>`;
@@ -97,8 +99,8 @@
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}</div>
       <p class="bld-name">${esc(it.name)}</p>
-      ${it.watts ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
-      ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
+      ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
+      ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <p class="bld-price">${money(it.price)}${it.unit ? ` <span>${esc(it.unit)}</span>` : ''}</p>
       ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}

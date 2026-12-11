@@ -737,3 +737,7 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .bld-opt-l{white-space:nowrap;}
 /* Rows start at the same height in every card of a row (sizes are set by builder.js) */
 .bld-line .bld-item-opts .bld-opts{margin-top:0;}
+/* Bigger, bolder light names */
+.bld-item .bld-name{font-size:1.2rem;font-weight:800;letter-spacing:.01em;}
+/* Prices: thinner and light gray */
+.bld-item .bld-price,.bld-opt-p{font-weight:300;color:#d4d7dc;}
