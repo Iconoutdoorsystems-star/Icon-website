@@ -215,9 +215,20 @@
        "type": "well",
        "name": "Yosemite Well Light",
        "watts": "7 W LED",
-       "blurb": "Sits in the ground and lights up trees from below.",
-       "price": 598,
-       "photo": "assets/lights/bri-yos-well.webp"
+       "blurb": "Sits in the ground and lights up trees from below. Pick your finish.",
+       "photo": "assets/lights/bri-yos-well.webp",
+       "options": [
+        {
+         "id": "bri-yos-well-bk",
+         "label": "Black",
+         "price": 598
+        },
+        {
+         "id": "bri-yos-well-bz",
+         "label": "Bronze",
+         "price": 598
+        }
+       ]
       },
       {
        "id": "bri-bd-down",
