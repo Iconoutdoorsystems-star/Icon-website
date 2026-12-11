@@ -203,9 +203,16 @@
        "type": "down",
        "name": "Black Diamond Down Light",
        "watts": "4 W LED",
-       "blurb": "Mounts in a tree and shines down like moonlight.",
-       "price": 447,
-       "photo": "assets/lights/bri-bd-down.webp"
+       "blurb": "Mounts in a tree and shines down like moonlight. Comes in bronze.",
+       "photo": "assets/lights/bri-bd-down.webp",
+       "options": [
+        {
+         "id": "bri-bd-down-bz",
+         "label": "Bronze",
+         "price": 447,
+         "photo": "assets/lights/bri-bd-down.webp"
+        }
+       ]
       }
      ]
     },
