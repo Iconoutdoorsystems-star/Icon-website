@@ -215,39 +215,6 @@
      ]
     },
     {
-     "title": "Path lights",
-     "items": [
-      {
-       "id": "bri-yos",
-       "type": "path",
-       "name": "Yosemite Path Light",
-       "watts": "G4 LED bulb, 2–3 W",
-       "blurb": "Tall 18 inch solid brass or copper path light. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-bk",
-         "label": "Black",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-bk.webp"
-        },
-        {
-         "id": "bri-yos-br",
-         "label": "Brass",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-br.webp"
-        },
-        {
-         "id": "bri-yos-cu",
-         "label": "Copper",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-cu.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
      "title": "Spotlights",
      "items": [
       {
