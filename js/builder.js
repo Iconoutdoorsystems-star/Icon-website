@@ -47,7 +47,30 @@
   const qtyKey = 'iconBuildQty-' + service;
   const qty = JSON.parse(sessionStorage.getItem(qtyKey) || '{}');
 
+  const stepper = (label, n) => `<div class="stepper" role="group" aria-label="How many ${esc(label)}">
+        <button type="button" data-step="-1" aria-label="One less">−</button>
+        <output data-qty>${n}</output>
+        <button type="button" data-step="1" aria-label="One more">+</button>
+      </div>`;
+  // One card, several sizes: each option row has its own price and how-many picker.
+  const optionCard = (it, group) => {
+    let any = false;
+    const rows = it.options.map((o) => {
+      all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, group, type: it.type };
+      const n = qty[o.id] || 0; if (n) any = true;
+      return `<div class="bld-opt${n ? ' on' : ''}" data-id="${o.id}"><span class="bld-opt-l">${esc(o.label)}</span><span class="bld-opt-p">${money(o.price)}</span>${stepper(`${it.name} ${o.label}`, n)}</div>`;
+    }).join('');
+    return `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
+      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
+      <p class="bld-name">${esc(it.name)}</p>
+      ${it.watts ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
+      ${it.blurb ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
+      <div class="bld-opts">${rows}</div>
+      ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
+    </article>`;
+  };
   const card = (it, group) => {
+    if (Array.isArray(it.options)) return optionCard(it, group);
     all[it.id] = { name: it.name, price: it.price, group, type: it.type };
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
@@ -104,8 +127,12 @@
   const rules = (cat.minRules || (cat.minPacks ? [{ kind: 'units', ...cat.minPacks }] : []));
   const setQty = (id, n) => {
     if (n) qty[id] = n; else delete qty[id];
-    const el = root.querySelector(`.bld-item[data-id="${id}"]`);
-    if (el) { el.querySelector('[data-qty]').textContent = n; el.classList.toggle('on', n > 0); }
+    const el = root.querySelector(`[data-id="${id}"]`);
+    if (el) {
+      el.querySelector('[data-qty]').textContent = n; el.classList.toggle('on', n > 0);
+      const c = el.closest('.bld-item-opts');
+      if (c) c.classList.toggle('on', [...c.querySelectorAll('[data-id]')].some((r) => qty[r.dataset.id]));
+    }
   };
   const lightCount = (r) => Object.keys(qty).reduce((s, id) => s + ((all[id] && r.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
   const sizeOf = (r, mix) => Object.keys(mix).reduce((s, id) => s + mix[id] * r.packs[id], 0);
@@ -185,8 +212,7 @@
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-step]');
     if (!b) return;
-    const cardEl = b.closest('.bld-item');
-    const id = cardEl.dataset.id;
+    const id = b.closest('[data-id]').dataset.id;
     const n = Math.max(0, Math.min(99, (qty[id] || 0) + Number(b.dataset.step)));
     const rule = rules.find((r) => r.packs[id]);
     if (rule && n < (qty[id] || 0)) {
@@ -203,7 +229,8 @@
   });
   document.getElementById('buildClear').addEventListener('click', () => {
     Object.keys(qty).forEach((k) => delete qty[k]);
-    root.querySelectorAll('.bld-item').forEach((c) => { c.classList.remove('on'); c.querySelector('[data-qty]').textContent = 0; });
+    root.querySelectorAll('.bld-item, .bld-opt').forEach((c) => c.classList.remove('on'));
+    root.querySelectorAll('[data-qty]').forEach((o) => { o.textContent = 0; });
     update();
   });
   bar.see.addEventListener('click', () => {

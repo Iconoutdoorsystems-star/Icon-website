@@ -457,15 +457,6 @@
        "photo": "assets/lights/sol-tr-150i.webp"
       },
       {
-       "id": "sol-tr-150",
-       "type": "transformer",
-       "name": "150 Watt Stainless Transformer",
-       "watts": "Powers up to about 30 lights",
-       "blurb": "Heavy-duty stainless steel power box.",
-       "price": 657,
-       "photo": "assets/lights/sol-tr-150.webp"
-      },
-      {
        "id": "sol-tr-300",
        "type": "transformer",
        "name": "300 Watt Stainless Transformer",
@@ -657,72 +648,62 @@
    "tagline": "Heavy-duty low-voltage cable, buried out of sight, plus the kit to connect it all.",
    "lines": [
     {
-     "title": "Wire",
+     "title": "",
      "items": [
       {
-       "id": "w-100",
+       "id": "w",
        "type": "wire",
-       "name": "100 ft spool",
-       "blurb": "Add-on for a few extra lights",
-       "price": 173,
-       "photo": "assets/lights/wire.webp"
+       "name": "Low-voltage wire",
+       "watts": "Heavy-duty, buried out of sight",
+       "blurb": "Pick a spool size and how many. We add the minimum your lights need for you.",
+       "photo": "assets/lights/wire.webp",
+       "options": [
+        {
+         "id": "w-100",
+         "label": "100 ft",
+         "price": 173
+        },
+        {
+         "id": "w-250",
+         "label": "250 ft",
+         "price": 95
+        },
+        {
+         "id": "w-500",
+         "label": "500 ft",
+         "price": 175
+        }
+       ]
       },
       {
-       "id": "w-250",
+       "id": "wn",
        "type": "wire",
-       "name": "250 ft spool",
-       "blurb": "Small yards",
-       "price": 95,
-       "photo": "assets/lights/wire.webp"
-      },
-      {
-       "id": "w-500",
-       "type": "wire",
-       "name": "500 ft spool",
-       "blurb": "Most homes",
-       "price": 175,
-       "photo": "assets/lights/wire.webp"
-      }
-     ]
-    },
-    {
-     "title": "Wire nuts",
-     "items": [
-      {
-       "id": "wn-10",
-       "type": "wire",
-       "name": "Wire nuts · 10 count",
+       "name": "Wire nuts",
        "watts": "Waterproof, gel-filled",
-       "blurb": "A small pack for a few lights.",
-       "price": 42,
-       "photo": "assets/lights/connectors.webp"
-      },
-      {
-       "id": "wn-25",
-       "type": "wire",
-       "name": "Wire nuts · 25 count",
-       "watts": "Waterproof, gel-filled",
-       "blurb": "Good for a small yard.",
-       "price": 62,
-       "photo": "assets/lights/connectors.webp"
-      },
-      {
-       "id": "wn-50",
-       "type": "wire",
-       "name": "Wire nuts · 50 count",
-       "watts": "Waterproof, gel-filled",
-       "blurb": "Good for most homes.",
-       "price": 122,
-       "photo": "assets/lights/connectors.webp"
-      },
-      {
-       "id": "wn-150",
-       "type": "wire",
-       "name": "Wire nuts · 150 count",
-       "watts": "Waterproof, gel-filled",
-       "blurb": "For big jobs with lots of lights.",
-       "price": 232,
-       "photo": "assets/lights/connectors.webp"
+       "blurb": "Pick a pack size and how many. We add the minimum your lights need for you.",
+       "photo": "assets/lights/connectors.webp",
+       "options": [
+        {
+         "id": "wn-10",
+         "label": "10 count",
+         "price": 42
+        },
+        {
+         "id": "wn-25",
+         "label": "25 count",
+         "price": 62
+        },
+        {
+         "id": "wn-50",
+         "label": "50 count",
+         "price": 122
+        },
+        {
+         "id": "wn-150",
+         "label": "150 count",
+         "price": 232
+        }
+       ]
       }
      ]
     }
@@ -732,15 +713,6 @@
    "title": "Patio string lights",
    "tagline": "Warm café-style lights over your patio.",
    "items": [
-    {
-     "id": "pp-propack-48",
-     "type": "upgrade",
-     "name": "PrimePatio 48 ft String Lights",
-     "watts": "24 glass S14 LED bulbs",
-     "blurb": "48 feet of patio string lights with 24 warm glass bulbs, hung by our crew.",
-     "price": 930,
-     "photo": "assets/lights/primepatio.webp"
-    },
     {
      "id": "dauer-50",
      "type": "upgrade",
