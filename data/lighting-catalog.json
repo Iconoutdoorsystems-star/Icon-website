@@ -231,6 +231,26 @@
        ]
       },
       {
+       "id": "bri-bisc-well",
+       "type": "well",
+       "name": "Biscayne Well Light",
+       "watts": "4 W LED",
+       "blurb": "Smaller in-ground light for plants and columns. Pick your finish.",
+       "photo": "assets/lights/bri-bisc-well.webp",
+       "options": [
+        {
+         "id": "bri-bisc-well-bk",
+         "label": "Black",
+         "price": 451
+        },
+        {
+         "id": "bri-bisc-well-bz",
+         "label": "Bronze",
+         "price": 451
+        }
+       ]
+      },
+      {
        "id": "bri-bd-down",
        "type": "down",
        "name": "Black Diamond Down Light",
