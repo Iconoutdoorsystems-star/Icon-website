@@ -67,22 +67,24 @@
        "photo": "assets/lights/bri-gc-bk.webp"
       },
       {
-       "id": "bri-bd-dl-bk",
+       "id": "bri-bd-dl",
        "type": "spot",
-       "name": "Black Diamond Spotlight · Black",
+       "name": "Black Diamond Spotlight",
        "watts": "4 W LED",
-       "blurb": "Solid brass spotlight. Our most popular pick.",
-       "price": 314,
-       "photo": "assets/lights/bri-bd-dl-bk.webp"
-      },
-      {
-       "id": "bri-bd-dl-bz",
-       "type": "spot",
-       "name": "Black Diamond Spotlight · Bronze",
-       "watts": "4 W LED",
-       "blurb": "Solid brass spotlight with a bronze finish.",
-       "price": 314,
-       "photo": "assets/lights/bri-bd-dl-bz.webp"
+       "blurb": "Solid brass spotlight. Our most popular pick. Pick your finish.",
+       "photo": "assets/lights/bri-bd-dl.webp",
+       "options": [
+        {
+         "id": "bri-bd-dl-bk",
+         "label": "Black",
+         "price": 314
+        },
+        {
+         "id": "bri-bd-dl-bz",
+         "label": "Bronze",
+         "price": 314
+        }
+       ]
       },
       {
        "id": "bri-vb11-bk",
@@ -144,22 +146,24 @@
        "photo": "assets/lights/bri-yos-bk.webp"
       },
       {
-       "id": "bri-bd-pl-bk",
+       "id": "bri-bd-pl",
        "type": "path",
-       "name": "Black Diamond Path Light · Black",
+       "name": "Black Diamond Path Light",
        "watts": "3 W LED",
-       "blurb": "18 inch brass path light for walkways.",
-       "price": 314,
-       "photo": "assets/lights/bri-bd-pl-bk.webp"
-      },
-      {
-       "id": "bri-bd-pl-bz",
-       "type": "path",
-       "name": "Black Diamond Path Light · Bronze",
-       "watts": "3 W LED",
-       "blurb": "18 inch brass path light with a bronze finish.",
-       "price": 314,
-       "photo": "assets/lights/bri-bd-pl-bz.webp"
+       "blurb": "18 inch brass path light for walkways. Pick your finish.",
+       "photo": "assets/lights/bri-bd-pl.webp",
+       "options": [
+        {
+         "id": "bri-bd-pl-bk",
+         "label": "Black",
+         "price": 314
+        },
+        {
+         "id": "bri-bd-pl-bz",
+         "label": "Bronze",
+         "price": 314
+        }
+       ]
       },
       {
        "id": "bri-bd-mpl",
