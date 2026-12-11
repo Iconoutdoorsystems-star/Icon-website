@@ -831,7 +831,7 @@
       {
        "id": "bri-socket",
        "type": "upgrade",
-       "name": "Wi-Fi Smart Socket",
+       "name": "Wi-Fi Smart Socket linked to iPhone or Android",
        "watts": "Phone app control",
        "price": 174,
        "photo": "assets/lights/bri-socket.webp"
@@ -847,7 +847,7 @@
       {
        "id": "bri-sector",
        "type": "upgrade",
-       "name": "Sector Selector Smart Controller",
+       "name": "Sector Selector Smart Controller from iPhone or Android",
        "watts": "4 zones, 800 W",
        "price": 1486,
        "photo": "assets/lights/bri-sector.webp"
