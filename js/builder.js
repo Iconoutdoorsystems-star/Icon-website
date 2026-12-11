@@ -134,6 +134,25 @@
     </section>`;
   });
   root.innerHTML = html;
+  // Line up cards that sit side by side: same blurb height, and every option row the same height.
+  const evenRows = () => {
+    root.querySelectorAll('.bld-line').forEach((line) => {
+      const blurbs = [...line.querySelectorAll('.bld-item-opts .bld-blurb')];
+      const rows = [...line.querySelectorAll('.bld-opt')];
+      blurbs.concat(rows).forEach((el) => { el.style.minHeight = ''; });
+      const byTop = {};
+      line.querySelectorAll('.bld-item').forEach((c) => { (byTop[c.offsetTop] = byTop[c.offsetTop] || []).push(c); });
+      Object.values(byTop).forEach((cards) => {
+        const bl = cards.map((c) => c.querySelector('.bld-blurb')).filter(Boolean);
+        const bh = Math.max(0, ...bl.map((b) => b.offsetHeight)); bl.forEach((b) => { b.style.minHeight = bh + 'px'; });
+        const rs = cards.flatMap((c) => [...c.querySelectorAll('.bld-opt')]);
+        const rh = Math.max(0, ...rs.map((r) => r.offsetHeight)); rs.forEach((r) => { r.style.minHeight = rh + 'px'; });
+      });
+    });
+  };
+  evenRows();
+  window.addEventListener('resize', () => { clearTimeout(evenRows.t); evenRows.t = setTimeout(evenRows, 150); });
+  root.querySelectorAll('img').forEach((im) => im.addEventListener('load', evenRows, { once: true }));
 
   const $ = (id) => document.getElementById(id);
   const bar = { total: $('buildTotal'), was: $('buildWas'), count: $('buildCount'), see: $('buildSee') };
