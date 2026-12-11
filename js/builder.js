@@ -212,12 +212,15 @@
     root.querySelectorAll('.bld-line').forEach((line) => {
       const blurbs = [...line.querySelectorAll('.bld-item-opts .bld-blurb')];
       const rows = [...line.querySelectorAll('.bld-opt')];
-      blurbs.concat(rows).forEach((el) => { el.style.minHeight = ''; });
+      const names = [...line.querySelectorAll('.bld-name')];
+      blurbs.concat(rows, names).forEach((el) => { el.style.minHeight = ''; });
       const byTop = {};
       line.querySelectorAll('.bld-item').forEach((c) => { (byTop[c.offsetTop] = byTop[c.offsetTop] || []).push(c); });
       Object.values(byTop).forEach((cards) => {
         const bl = cards.map((c) => c.querySelector('.bld-blurb')).filter(Boolean);
         const bh = Math.max(0, ...bl.map((b) => b.offsetHeight)); bl.forEach((b) => { b.style.minHeight = bh + 'px'; });
+        const nm = cards.map((c) => c.querySelector('.bld-name')).filter(Boolean);
+        const nh = Math.max(0, ...nm.map((b) => b.offsetHeight)); nm.forEach((b) => { b.style.minHeight = nh + 'px'; });
         const rs = cards.flatMap((c) => [...c.querySelectorAll('.bld-opt')]);
         const rh = Math.max(0, ...rs.map((r) => r.offsetHeight)); rs.forEach((r) => { r.style.minHeight = rh + 'px'; });
       });

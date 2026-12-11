@@ -828,25 +828,40 @@
        "id": "bri-socket",
        "type": "upgrade",
        "name": "Wi-Fi Smart Socket linked to iPhone or Android",
-       "watts": "Phone app control",
-       "price": 174,
-       "photo": "assets/lights/bri-socket.webp"
+       "photo": "assets/lights/bri-socket.webp",
+       "options": [
+        {
+         "id": "bri-socket-1",
+         "label": "Phone app control",
+         "price": 174
+        }
+       ]
       },
       {
        "id": "bri-dimmer",
        "type": "upgrade",
        "name": "Light Dimmer Switch",
-       "watts": "Dims the whole system",
-       "price": 464,
-       "photo": "assets/lights/bri-dimmer.webp"
+       "photo": "assets/lights/bri-dimmer.webp",
+       "options": [
+        {
+         "id": "bri-dimmer-1",
+         "label": "Dims the whole system",
+         "price": 464
+        }
+       ]
       },
       {
        "id": "bri-sector",
        "type": "upgrade",
        "name": "Sector Selector Smart Controller from iPhone or Android",
-       "watts": "4 zones, 800 W",
-       "price": 1486,
-       "photo": "assets/lights/bri-sector.webp"
+       "photo": "assets/lights/bri-sector.webp",
+       "options": [
+        {
+         "id": "bri-sector-1",
+         "label": "4 zones, 800 W",
+         "price": 1486
+        }
+       ]
       }
      ]
     }

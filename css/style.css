@@ -850,3 +850,4 @@ body[data-service="lighting"] .builder-main > .wrap{max-width:none;padding-left:
 /* "Delivery & installation included": same light gray as the prices, shown under the price. */
 .bld-incl{color:#d4d7dc;font-weight:300;font-size:.8rem;}
 .bld-pick .bld-incl{flex:1 0 100%;text-align:center;margin:0;}
+body[data-service="lighting"] .bld-name{display:flex;align-items:center;justify-content:center;}
