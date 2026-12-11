@@ -110,24 +110,6 @@
        "blurb": "Small, sleek spotlight with a nickel finish.",
        "price": 331,
        "photo": "assets/lights/bri-vb11-ni.webp"
-      },
-      {
-       "id": "bri-bl110-br",
-       "type": "spot",
-       "name": "Alliance Bullet Spotlight · Brass",
-       "watts": "5 W LED (bulb included)",
-       "blurb": "Solid brass spotlight that tilts any way you want. Lights up walls, trees and paths.",
-       "price": 317,
-       "photo": "assets/lights/bri-bl110-br.webp"
-      },
-      {
-       "id": "bri-bl115-bk",
-       "type": "spot",
-       "name": "Alliance Bullet Spotlight · Black",
-       "watts": "Takes an MR16 LED bulb",
-       "blurb": "Brass spotlight with a black finish. Tilts any way you want.",
-       "price": 247,
-       "photo": "assets/lights/bri-bl115-bk.webp"
       }
      ]
     },
@@ -212,15 +194,6 @@
        "photo": "assets/lights/bri-yos-well.webp"
       },
       {
-       "id": "bri-bisc-well",
-       "type": "well",
-       "name": "Biscayne Well Light",
-       "watts": "4 W LED",
-       "blurb": "Smaller in-ground light for plants and columns.",
-       "price": 451,
-       "photo": "assets/lights/bri-bisc-well.webp"
-      },
-      {
        "id": "bri-bd-down",
        "type": "down",
        "name": "Black Diamond Down Light",
@@ -292,33 +265,6 @@
        "blurb": "Control 4 areas of your yard on their own from your phone.",
        "price": 1486,
        "photo": "assets/lights/bri-sector.webp"
-      },
-      {
-       "id": "bri-chm-g4",
-       "type": "upgrade",
-       "name": "Chameleon Color Bulb · Path",
-       "watts": "2.5 W color LED",
-       "blurb": "Path light bulb that changes colors from your phone.",
-       "price": 167,
-       "photo": "assets/lights/bri-chm-g4.webp"
-      },
-      {
-       "id": "bri-par36",
-       "type": "upgrade",
-       "name": "PAR36 LED Bulb",
-       "watts": "7 W LED",
-       "blurb": "Bright bulb for Grand Canyon spotlights and well lights.",
-       "price": 234,
-       "photo": "assets/lights/bri-par36.webp"
-      },
-      {
-       "id": "bri-deck",
-       "type": "upgrade",
-       "name": "Deck Mount",
-       "watts": "Fits Black Diamond lights",
-       "blurb": "Mounts a light on a deck or flat surface.",
-       "price": 117,
-       "photo": "assets/lights/bri-deck.webp"
       }
      ]
     }
@@ -370,33 +316,6 @@
        "photo": "assets/lights/sol-bsb-cu.webp"
       },
       {
-       "id": "sol-bmb062-tb",
-       "type": "spot",
-       "name": "Modern Bullet Spotlight · Black",
-       "watts": "4.5 W LED",
-       "blurb": "Rounded modern spotlight in black.",
-       "price": 197,
-       "photo": "assets/lights/sol-bmb062-tb.webp"
-      },
-      {
-       "id": "sol-bmb062-tz",
-       "type": "spot",
-       "name": "Modern Bullet Spotlight · Bronze",
-       "watts": "4.5 W LED",
-       "blurb": "Rounded modern spotlight in bronze.",
-       "price": 197,
-       "photo": "assets/lights/sol-bmb062-tz.webp"
-      },
-      {
-       "id": "sol-bcb065-tz",
-       "type": "spot",
-       "name": "Contemporary Spotlight · Bronze",
-       "watts": "4.5 W LED",
-       "blurb": "Ribbed spotlight with a bronze finish.",
-       "price": 197,
-       "photo": "assets/lights/sol-bcb065-tz.webp"
-      },
-      {
        "id": "sol-bcb067-ss",
        "type": "spot",
        "name": "Straight Spotlight · Stainless",
@@ -427,15 +346,6 @@
        "blurb": "Medium bronze path light for walkways.",
        "price": 282,
        "photo": "assets/lights/sol-psh055.webp"
-      },
-      {
-       "id": "sol-psh075",
-       "type": "path",
-       "name": "Shade Path Light · 7.5 inch",
-       "watts": "2.5 W LED",
-       "blurb": "Wide bronze path light that spreads more light.",
-       "price": 234,
-       "photo": "assets/lights/sol-psh075.webp"
       },
       {
        "id": "sol-pdo083-tz",
@@ -531,38 +441,6 @@
        "blurb": "16 inch post light in bronze.",
        "price": 390,
        "photo": "assets/lights/sol-pbl-tz.webp"
-      }
-     ]
-    },
-    {
-     "title": "Well, down and hanging lights",
-     "items": [
-      {
-       "id": "sol-wpo055",
-       "type": "well",
-       "name": "In-Ground Well Light",
-       "watts": "PAR36 LED bulb",
-       "blurb": "Sits in the ground and lights trees from below.",
-       "price": 327,
-       "photo": "assets/lights/sol-wpo055.webp"
-      },
-      {
-       "id": "sol-down-ab",
-       "type": "down",
-       "name": "Down Light Bullet · Brass",
-       "watts": "Takes an MR16 LED bulb",
-       "blurb": "Brass light that mounts up in a tree and shines down like moonlight.",
-       "price": 329,
-       "photo": "assets/lights/sol-down-ab.webp"
-      },
-      {
-       "id": "sol-hang-ab",
-       "type": "down",
-       "name": "Hanging Light · Brass",
-       "watts": "Built-in LED",
-       "blurb": "Hangs from a tree or patio cover.",
-       "price": 274,
-       "photo": "assets/lights/sol-hang-ab.webp"
       }
      ]
     },
@@ -744,29 +622,6 @@
        "blurb": "Mounts in a tree or wall and shines down.",
        "price": 290,
        "photo": "assets/lights/lp-dl1-ab.webp"
-      }
-     ]
-    },
-    {
-     "title": "Ledge lights",
-     "items": [
-      {
-       "id": "lp-ll1-bk",
-       "type": "wall",
-       "name": "Ledge Light · Black",
-       "watts": "3 W LED",
-       "blurb": "Tucks under steps, ledges and seat walls.",
-       "price": 184,
-       "photo": "assets/lights/lp-ll1-bk.webp"
-      },
-      {
-       "id": "lp-ll1-bz",
-       "type": "wall",
-       "name": "Ledge Light · Bronze",
-       "watts": "3 W LED",
-       "blurb": "Tucks under steps, ledges and seat walls.",
-       "price": 184,
-       "photo": "assets/lights/lp-ll1-bz.webp"
       }
      ]
     },
