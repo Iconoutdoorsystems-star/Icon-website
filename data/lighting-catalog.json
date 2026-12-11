@@ -944,6 +944,34 @@
     "prefix": "lp-",
     "units": 25
    }
+  },
+  {
+   "kind": "watts",
+   "load": 0.8,
+   "countTypes": [
+    "spot",
+    "path",
+    "well",
+    "down",
+    "wall"
+   ],
+   "brands": {
+    "Brilliance": {
+     "bri-tr-150": 150,
+     "bri-tr-300": 300,
+     "bri-tr-600": 600
+    },
+    "Sollos": {
+     "sol-tr-150i": 150,
+     "sol-tr-300": 300,
+     "sol-tr-600": 600
+    },
+    "Landscape Products": {
+     "lp-tr-150": 150,
+     "lp-tr-300": 300
+    }
+   },
+   "message": "Your {lights} light{s} use about {watts} watts. A transformer should only be filled to 80%, so you need at least {min} watts of transformer. We added {need} watts for you. You can add more if you like."
   }
  ]
 }

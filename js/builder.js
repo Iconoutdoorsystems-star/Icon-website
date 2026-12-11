@@ -53,10 +53,12 @@
         <button type="button" data-step="1" aria-label="One more">+</button>
       </div>`;
   // One card, several sizes: each option row has its own price and how-many picker.
+  // Watts one light draws: the number right before "W" ("4–7 W" -> 7, "PAR36 ... 7–15 W" -> 15), else 3.
+  const wattsOf = (it) => { const m = String(it.watts || '').match(/(\d+(?:\.\d+)?)\s*W\b/); return m ? Number(m[1]) : 3; };
   const optionCard = (it, group) => {
     let any = false;
     const rows = it.options.map((o) => {
-      all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, group, type: it.type };
+      all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, group, type: it.type, w: wattsOf(it) };
       const n = qty[o.id] || 0; if (n) any = true;
       return `<div class="bld-opt${n ? ' on' : ''}${o.photo ? ' has-pic' : ''}" data-id="${o.id}"${o.photo ? ` data-photo="${esc(o.photo)}" role="button" tabindex="0" aria-label="See ${esc(o.label)}"` : ''}><span class="bld-opt-l">${esc(o.label)}</span><span class="bld-opt-p">${money(o.price)}</span>${stepper(`${it.name} ${o.label}`, n)}</div>`;
     }).join('');
@@ -82,7 +84,7 @@
   };
   const card = (it, group) => {
     if (Array.isArray(it.options)) return optionCard(it, group);
-    all[it.id] = { name: it.name, price: it.price, group, type: it.type };
+    all[it.id] = { name: it.name, price: it.price, group, type: it.type, w: wattsOf(it) };
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}</div>
@@ -135,7 +137,10 @@
   // Minimum rules (wire nuts, wire): counted lights set a minimum mix of items.
   // kind "units": every light needs perItem units; cheapest mix of packs that covers it.
   // kind "tiers": light count picks a fixed mix; past the last tier it repeats.
-  const rules = (cat.minRules || (cat.minPacks ? [{ kind: 'units', ...cat.minPacks }] : []));
+  // kind "watts": one rule per brand. All picked lights' watts are added up and
+  // the brand with the most watts supplies the transformer(s); load stays under r.load (80%).
+  const rules = (cat.minRules || (cat.minPacks ? [{ kind: 'units', ...cat.minPacks }] : []))
+    .flatMap((r) => (r.kind === 'watts' ? Object.keys(r.brands).map((b) => ({ ...r, brand: b, packs: r.brands[b] })) : [r]));
   const setQty = (id, n) => {
     if (n) qty[id] = n; else delete qty[id];
     const el = root.querySelector(`[data-id="${id}"]`);
@@ -179,7 +184,18 @@
     });
     return perLights * r.perItem + (flat ? r.flat.units : 0);
   };
-  const minMix = (r) => (r.kind === 'tiers' ? tierMix(r, lightCount(r)) : cheapest(r, unitsNeed(r)));
+  const wattsBy = (r) => {
+    const by = {};
+    Object.keys(qty).forEach((id) => { const it = all[id]; if (it && r.countTypes.includes(it.type)) by[it.group] = (by[it.group] || 0) + qty[id] * it.w; });
+    return by;
+  };
+  const totalWatts = (r) => Object.values(wattsBy(r)).reduce((a, b) => a + b, 0);
+  const leadBrand = (r) => {
+    const by = wattsBy(r); const have = rules.filter((x) => x.kind === 'watts').map((x) => x.brand);
+    return have.filter((b) => by[b]).sort((a, b) => by[b] - by[a])[0] || have.find(() => Object.keys(by).length);
+  };
+  const wattsNeed = (r) => (leadBrand(r) === r.brand ? Math.ceil(totalWatts(r) / (r.load || 0.8)) : 0);
+  const minMix = (r) => (r.kind === 'tiers' ? tierMix(r, lightCount(r)) : cheapest(r, r.kind === 'watts' ? wattsNeed(r) : unitsNeed(r)));
   const applyRules = () => rules.forEach((r) => { const m = minMix(r); Object.keys(r.packs).forEach((id) => setQty(id, m[id] || 0)); });
   const haveOf = (r) => Object.keys(r.packs).reduce((s, id) => s + (qty[id] || 0) * r.packs[id], 0);
   const fill = (msg, vars) => msg.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
@@ -232,7 +248,7 @@
       const need = sizeOf(rule, minMix(rule));
       if (haveOf(rule) - rule.packs[id] < need) {
         const lights = lightCount(rule);
-        toast(fill(rule.message, { lights, s: lights === 1 ? '' : 's', need }));
+        toast(fill(rule.message, { lights, s: lights === 1 ? '' : 's', need, watts: Math.round(totalWatts(rule)), min: rule.kind === 'watts' ? wattsNeed(rule) : need }));
         return;
       }
     }
