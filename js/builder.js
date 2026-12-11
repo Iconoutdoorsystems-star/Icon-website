@@ -57,7 +57,48 @@
   // One card, several sizes: each option row has its own price and how-many picker.
   // Watts one light draws: the number right before "W" ("4–7 W" -> 7, "PAR36 ... 7–15 W" -> 15), else 3.
   const wattsOf = (it) => { const m = String(it.watts || '').match(/(\d+(?:\.\d+)?)\s*W\b/); return m ? Number(m[1]) : 3; };
+  // Finish circles: when every option is a finish (Black, Bronze, Brass...), show tap-able circles instead of rows.
+  const FINISHES = ['black', 'bronze', 'brass', 'copper', 'stainless', 'nickel', 'gray', 'white'];
+  const finishOf = (label) => { const f = String(label).toLowerCase().split(/[ ,]/)[0]; return FINISHES.includes(f) ? f : ''; };
+  const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
+  const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
+  const swatchCard = (it, group) => {
+    const list = it.options.map((o) => {
+      const choices = Array.isArray(o.sizes) ? o.sizes.map((z) => ({ ...z, photo: z.photo || o.photo })) : [{ id: o.id, label: '', price: o.price, photo: o.photo }];
+      choices.forEach((z) => { all[z.id] = { name: `${it.name} · ${o.label}${z.label ? ', ' + z.label : ''}`, price: z.price, group, type: it.type, w: wattsOf(it) }; });
+      return { label: o.label, finish: finishOf(o.label), photo: o.photo, choices };
+    });
+    SW[it.id] = list;
+    const has = (o) => o.choices.reduce((n, z) => n + (qty[z.id] || 0), 0);
+    const oi = Math.max(0, list.findIndex((o) => has(o)));
+    const o = list[oi];
+    const cur = o.choices.find((z) => qty[z.id]) || o.choices[0];
+    const any = list.some(has);
+    const pic = cur.photo || it.photo;
+    const n = qty[cur.id] || 0;
+    return `<article class="bld-item bld-item-opts bld-item-sw${any ? ' on' : ''}" data-item="${esc(it.id)}">
+      <div class="bld-art${pic ? ' has-photo' : ''}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
+      <p class="bld-name">${esc(it.name)}</p>
+      <div class="bld-sws" role="radiogroup" aria-label="Pick a finish">${list.map((x, i) => { const q = has(x); return `<button type="button" class="sw sw-${x.finish}${i === oi ? ' is-on' : ''}" role="radio" aria-checked="${i === oi}" data-sw="${i}" data-ids="${x.choices.map((z) => z.id).join(' ')}" title="${esc(x.label)}" aria-label="${esc(x.label)}"><b class="sw-q"${q ? '' : ' hidden'}>${q}</b></button>`; }).join('')}</div>
+      <div class="bld-opt bld-pick${n ? ' on' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${sizesHtml(o, cur)}<span class="bld-opt-p">${money(cur.price)}</span>${stepper(it.name, n)}</div>
+      ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
+    </article>`;
+  };
+  const pickFinish = (btn) => {
+    const art = btn.closest('.bld-item-sw'); const o = SW[art.dataset.item][Number(btn.dataset.sw)];
+    const cur = o.choices.find((z) => qty[z.id]) || o.choices[0];
+    const row = art.querySelector('.bld-pick');
+    row.dataset.id = cur.id; if (cur.photo) row.dataset.photo = cur.photo;
+    row.querySelectorAll('.bld-sizes').forEach((e) => e.remove());
+    row.insertAdjacentHTML('afterbegin', sizesHtml(o, cur));
+    row.querySelector('.bld-opt-p').textContent = money(cur.price);
+    row.querySelector('[data-qty]').textContent = qty[cur.id] || 0;
+    row.classList.toggle('on', !!qty[cur.id]);
+    art.querySelectorAll('.sw').forEach((b) => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-checked', b === btn); });
+    const img = art.querySelector('.bld-art img'); if (img && cur.photo) img.src = cur.photo;
+  };
   const optionCard = (it, group) => {
+    if (it.options.every((o) => finishOf(o.label))) return swatchCard(it, group);
     let any = false;
     const rows = it.options.map((o0) => {
       // A color row can offer sizes (Small / Large). The row shows one size at a time.
@@ -180,6 +221,11 @@
       if (c) c.classList.toggle('on', [...c.querySelectorAll('[data-id],[data-size]')].some((r) => qty[r.dataset.id || r.dataset.size]));
     });
     root.querySelectorAll(`[data-size="${id}"]`).forEach((x) => x.classList.toggle('has-qty', n > 0));
+    root.querySelectorAll('.sw[data-ids]').forEach((b) => {
+      const ids = b.dataset.ids.split(' '); if (!ids.includes(id)) return;
+      const q = ids.reduce((t, i) => t + (qty[i] || 0), 0); const el = b.querySelector('.sw-q'); el.textContent = q; el.hidden = !q;
+      const c = b.closest('.bld-item-sw'); c.classList.toggle('on', [...c.querySelectorAll('.sw[data-ids]')].some((x) => x.dataset.ids.split(' ').some((i) => qty[i])));
+    });
   };
   const lightCount = (r) => Object.keys(qty).reduce((s, id) => s + ((all[id] && r.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
   const sizeOf = (r, mix) => Object.keys(mix).reduce((s, id) => s + mix[id] * r.packs[id], 0);
@@ -268,6 +314,8 @@
   }
 
   root.addEventListener('click', (e) => {
+    const swb = e.target.closest('.sw[data-sw]');
+    if (swb) { pickFinish(swb); return; }
     const sb = e.target.closest('[data-size]');
     if (sb) {
       const row = sb.closest('.bld-opt');
@@ -307,6 +355,8 @@
     Object.keys(qty).forEach((k) => delete qty[k]);
     root.querySelectorAll('.bld-item, .bld-opt').forEach((c) => c.classList.remove('on'));
     root.querySelectorAll('[data-qty]').forEach((o) => { o.textContent = 0; });
+    root.querySelectorAll('.sw-q').forEach((b) => { b.hidden = true; });
+    root.querySelectorAll('.bld-size.has-qty').forEach((b) => b.classList.remove('has-qty'));
     update();
   });
   bar.see.addEventListener('click', () => {

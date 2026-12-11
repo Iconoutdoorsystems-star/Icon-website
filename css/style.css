@@ -741,3 +741,26 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 .bld-item .bld-name{font-size:1.2rem;font-weight:800;letter-spacing:.01em;}
 /* Prices: thinner and light gray */
 .bld-item .bld-price,.bld-opt-p{font-weight:300;color:#d4d7dc;}
+/* Finish circles */
+.bld-sws{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:6px 0 14px;}
+.sw{position:relative;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.85);padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.5);
+  background-image:repeating-linear-gradient(118deg,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 4px),radial-gradient(circle at 32% 28%,var(--hi),var(--base) 55%,var(--lo));}
+.sw.is-on{outline:2px solid var(--tier);outline-offset:3px;}
+.sw:focus-visible{outline:2px solid var(--tier);outline-offset:3px;}
+.sw-black{--hi:#3a3a3a;--base:#121212;--lo:#000;}
+.sw-bronze{--hi:#7a6650;--base:#4a3c2f;--lo:#2a211a;}
+.sw-brass{--hi:#e2cd92;--base:#b4975a;--lo:#7d6534;}
+.sw-copper{--hi:#e6b39b;--base:#b97a5f;--lo:#7e4c37;}
+.sw-stainless{--hi:#ecece8;--base:#bdbdb6;--lo:#86867f;}
+.sw-nickel{--hi:#d8d5ca;--base:#a9a596;--lo:#77736a;}
+.sw-gray{--hi:#b5b5b5;--base:#7d7d7d;--lo:#555;}
+.sw-white{--hi:#fff;--base:#eee;--lo:#c8c8c8;}
+.sw-q{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--tier);color:#111;font-size:.68rem;font-weight:700;line-height:18px;}
+.sw-q[hidden]{display:none;}
+.bld-pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;border:0;background:none;padding:0;}
+.bld-pick .bld-sizes{flex:1 0 100%;justify-content:center;margin:0 0 4px;}
+.bld-pick .bld-opt-p{font-size:1.15rem;}
+.bld-pick .stepper button{width:34px;height:34px;}
+/* Brand headers: just the brand name, a bit larger */
+.bld-tier .bld-kicker,.bld-tier .bld-tag{display:none;}
+.bld-head h2{font-size:clamp(2.1rem,4vw,3.1rem);margin-bottom:4px;}
