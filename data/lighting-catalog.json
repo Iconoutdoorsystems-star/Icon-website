@@ -178,18 +178,20 @@
        "type": "path",
        "name": "Black Diamond Path Light",
        "watts": "3 W LED",
-       "blurb": "18 inch brass path light for walkways. Pick your finish.",
-       "photo": "assets/lights/bri-bd-pl.webp",
+       "blurb": "18 inch brass path light for walkways. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-pl-bk.webp",
        "options": [
         {
          "id": "bri-bd-pl-bk",
          "label": "Black",
-         "price": 314
+         "price": 314,
+         "photo": "assets/lights/bri-bd-pl-bk.webp"
         },
         {
          "id": "bri-bd-pl-bz",
          "label": "Bronze",
-         "price": 314
+         "price": 314,
+         "photo": "assets/lights/bri-bd-pl-bz.webp"
         }
        ]
       },
@@ -198,18 +200,20 @@
        "type": "path",
        "name": "Black Diamond Modern Path Light",
        "watts": "3 W LED",
-       "blurb": "20 inch modern, clean-lined brass path light. Pick your finish.",
-       "photo": "assets/lights/bri-bd-mpl.webp",
+       "blurb": "20 inch modern, clean-lined brass path light. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-mpl-bk.webp",
        "options": [
         {
          "id": "bri-bd-mpl-bk",
          "label": "Black",
-         "price": 397
+         "price": 397,
+         "photo": "assets/lights/bri-bd-mpl-bk.webp"
         },
         {
          "id": "bri-bd-mpl-bz",
          "label": "Bronze",
-         "price": 397
+         "price": 397,
+         "photo": "assets/lights/bri-bd-mpl-bz.webp"
         }
        ]
       },
@@ -218,18 +222,20 @@
        "type": "path",
        "name": "Black Diamond Tiki Light",
        "watts": "G4 LED bulb, 2–3 W",
-       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Pick your finish.",
-       "photo": "assets/lights/bri-tiki.webp",
+       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
+       "photo": "assets/lights/bri-tiki-ab.webp",
        "options": [
         {
          "id": "bri-tiki-ab",
          "label": "Brass",
-         "price": 897
+         "price": 897,
+         "photo": "assets/lights/bri-tiki-ab.webp"
         },
         {
          "id": "bri-tiki-bk",
          "label": "Black",
-         "price": 897
+         "price": 897,
+         "photo": "assets/lights/bri-tiki-bk.webp"
         }
        ]
       }
