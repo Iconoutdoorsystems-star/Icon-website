@@ -143,12 +143,12 @@
     .flatMap((r) => (r.kind === 'watts' ? Object.keys(r.brands).map((b) => ({ ...r, brand: b, packs: r.brands[b] })) : [r]));
   const setQty = (id, n) => {
     if (n) qty[id] = n; else delete qty[id];
-    const el = root.querySelector(`[data-id="${id}"]`);
-    if (el) {
+    // A light can show up in more than one design package, so update every copy.
+    root.querySelectorAll(`[data-id="${id}"]`).forEach((el) => {
       el.querySelector('[data-qty]').textContent = n; el.classList.toggle('on', n > 0);
       const c = el.closest('.bld-item-opts');
       if (c) c.classList.toggle('on', [...c.querySelectorAll('[data-id]')].some((r) => qty[r.dataset.id]));
-    }
+    });
   };
   const lightCount = (r) => Object.keys(qty).reduce((s, id) => s + ((all[id] && r.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
   const sizeOf = (r, mix) => Object.keys(mix).reduce((s, id) => s + mix[id] * r.packs[id], 0);

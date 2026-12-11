@@ -586,7 +586,7 @@
    "tagline": "Great lights at a friendly price.",
    "lines": [
     {
-     "title": "Path lights",
+     "title": "Design package 1",
      "items": [
       {
        "id": "lp-pl1",
@@ -617,6 +617,67 @@
        ]
       },
       {
+       "id": "lp-bul1",
+       "type": "spot",
+       "name": "Bullet Spotlight",
+       "watts": "4 W LED",
+       "blurb": "Spotlight for trees and walls. Tap a color to see it.",
+       "photo": "assets/lights/lp-bul1-bk.webp",
+       "options": [
+        {
+         "id": "lp-bul1-bk",
+         "label": "Black",
+         "price": 187,
+         "photo": "assets/lights/lp-bul1-bk.webp"
+        },
+        {
+         "id": "lp-bul1-bz",
+         "label": "Bronze",
+         "price": 187,
+         "photo": "assets/lights/lp-bul1-bz.webp"
+        },
+        {
+         "id": "lp-bul1-ab",
+         "label": "Brass",
+         "price": 240,
+         "photo": "assets/lights/lp-bul1-ab.webp"
+        }
+       ]
+      },
+      {
+       "id": "lp-dl1",
+       "type": "down",
+       "name": "Tree Down Light",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree or wall and shines down. Tap a color to see it.",
+       "photo": "assets/lights/lp-dl1-bk.webp",
+       "options": [
+        {
+         "id": "lp-dl1-bk",
+         "label": "Black",
+         "price": 234,
+         "photo": "assets/lights/lp-dl1-bk.webp"
+        },
+        {
+         "id": "lp-dl1-bz",
+         "label": "Bronze",
+         "price": 234,
+         "photo": "assets/lights/lp-dl1-bz.webp"
+        },
+        {
+         "id": "lp-dl1-ab",
+         "label": "Brass",
+         "price": 290,
+         "photo": "assets/lights/lp-dl1-ab.webp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Design package 2",
+     "items": [
+      {
        "id": "lp-pl2",
        "type": "path",
        "name": "18 inch Path Light",
@@ -645,27 +706,6 @@
        ]
       },
       {
-       "id": "lp-mp1",
-       "type": "path",
-       "name": "Modern Path Light",
-       "watts": "3 W LED",
-       "blurb": "Clean, modern path light.",
-       "photo": "assets/lights/lp-mp1-bk.webp",
-       "options": [
-        {
-         "id": "lp-mp1-bk",
-         "label": "Black",
-         "price": 237,
-         "photo": "assets/lights/lp-mp1-bk.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Spotlights",
-     "items": [
-      {
        "id": "lp-bul1",
        "type": "spot",
        "name": "Bullet Spotlight",
@@ -692,12 +732,84 @@
          "photo": "assets/lights/lp-bul1-ab.webp"
         }
        ]
+      },
+      {
+       "id": "lp-ww",
+       "type": "spot",
+       "name": "Wash Light",
+       "watts": "4 W LED",
+       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
+       "photo": "assets/lights/lp-ww-bk.webp",
+       "options": [
+        {
+         "id": "lp-ww-bk",
+         "label": "Black",
+         "price": 187,
+         "photo": "assets/lights/lp-ww-bk.webp"
+        },
+        {
+         "id": "lp-ww-bz",
+         "label": "Bronze",
+         "price": 187,
+         "photo": "assets/lights/lp-ww-bz.webp"
+        },
+        {
+         "id": "lp-ww-ab",
+         "label": "Brass",
+         "price": 240,
+         "photo": "assets/lights/lp-ww-ab.webp"
+        }
+       ]
       }
      ]
     },
     {
-     "title": "Down lights",
+     "title": "Design package 3",
      "items": [
+      {
+       "id": "lp-mp1",
+       "type": "path",
+       "name": "Modern Path Light",
+       "watts": "3 W LED",
+       "blurb": "Clean, modern path light.",
+       "photo": "assets/lights/lp-mp1-bk.webp",
+       "options": [
+        {
+         "id": "lp-mp1-bk",
+         "label": "Black",
+         "price": 237,
+         "photo": "assets/lights/lp-mp1-bk.webp"
+        }
+       ]
+      },
+      {
+       "id": "lp-ww",
+       "type": "spot",
+       "name": "Wash Light",
+       "watts": "4 W LED",
+       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
+       "photo": "assets/lights/lp-ww-bk.webp",
+       "options": [
+        {
+         "id": "lp-ww-bk",
+         "label": "Black",
+         "price": 187,
+         "photo": "assets/lights/lp-ww-bk.webp"
+        },
+        {
+         "id": "lp-ww-bz",
+         "label": "Bronze",
+         "price": 187,
+         "photo": "assets/lights/lp-ww-bz.webp"
+        },
+        {
+         "id": "lp-ww-ab",
+         "label": "Brass",
+         "price": 240,
+         "photo": "assets/lights/lp-ww-ab.webp"
+        }
+       ]
+      },
       {
        "id": "lp-dl1",
        "type": "down",
