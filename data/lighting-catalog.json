@@ -588,129 +588,79 @@
    "tagline": "Great lights at a friendly price.",
    "lines": [
     {
-     "title": "Design package 1",
+     "title": "Lights",
      "items": [
       {
-       "id": "lp-pl1",
+       "id": "lp-pl",
        "type": "path",
-       "name": "12 inch Mini Path Light",
+       "name": "Path Light",
        "watts": "2.1 W LED",
        "blurb": "Short path light for flower beds and edges. Tap a color to see it.",
        "photo": "assets/lights/lp-pl1-bk.webp",
        "options": [
         {
-         "id": "lp-pl1-bk",
+         "id": "lp-pl-bk",
          "label": "Black",
-         "price": 187,
-         "photo": "assets/lights/lp-pl1-bk.webp"
+         "photo": "assets/lights/lp-pl1-bk.webp",
+         "sizes": [
+          {
+           "id": "lp-pl1-bk",
+           "label": "Small",
+           "price": 187,
+           "photo": "assets/lights/lp-pl1-bk.webp"
+          },
+          {
+           "id": "lp-pl2-bk",
+           "label": "Large",
+           "price": 217,
+           "photo": "assets/lights/lp-pl2-bk.webp"
+          }
+         ]
         },
         {
-         "id": "lp-pl1-bz",
+         "id": "lp-pl-bz",
          "label": "Bronze",
-         "price": 187,
-         "photo": "assets/lights/lp-pl1-bz.webp"
+         "photo": "assets/lights/lp-pl1-bz.webp",
+         "sizes": [
+          {
+           "id": "lp-pl1-bz",
+           "label": "Small",
+           "price": 187,
+           "photo": "assets/lights/lp-pl1-bz.webp"
+          },
+          {
+           "id": "lp-pl2-bz",
+           "label": "Large",
+           "price": 217,
+           "photo": "assets/lights/lp-pl2-bz.webp"
+          }
+         ]
         },
         {
-         "id": "lp-pl1-ab",
+         "id": "lp-pl-ab",
          "label": "Brass",
-         "price": 247,
-         "photo": "assets/lights/lp-pl1-ab.webp"
+         "photo": "assets/lights/lp-pl1-ab.webp",
+         "sizes": [
+          {
+           "id": "lp-pl1-ab",
+           "label": "Small",
+           "price": 247,
+           "photo": "assets/lights/lp-pl1-ab.webp"
+          },
+          {
+           "id": "lp-pl2-ab",
+           "label": "Large",
+           "price": 327,
+           "photo": "assets/lights/lp-pl2-ab.webp"
+          }
+         ]
         }
        ]
       },
       {
        "id": "lp-bul1",
        "type": "spot",
-       "name": "Bullet Spotlight",
-       "watts": "4 W LED",
-       "blurb": "Spotlight for trees and walls. Tap a color to see it.",
-       "photo": "assets/lights/lp-bul1-bk.webp",
-       "options": [
-        {
-         "id": "lp-bul1-bk",
-         "label": "Black",
-         "price": 187,
-         "photo": "assets/lights/lp-bul1-bk.webp"
-        },
-        {
-         "id": "lp-bul1-bz",
-         "label": "Bronze",
-         "price": 187,
-         "photo": "assets/lights/lp-bul1-bz.webp"
-        },
-        {
-         "id": "lp-bul1-ab",
-         "label": "Brass",
-         "price": 240,
-         "photo": "assets/lights/lp-bul1-ab.webp"
-        }
-       ]
-      },
-      {
-       "id": "lp-dl1",
-       "type": "down",
-       "name": "Tree Down Light",
-       "watts": "4 W LED",
-       "blurb": "Mounts in a tree or wall and shines down. Tap a color to see it.",
-       "photo": "assets/lights/lp-dl1-bk.webp",
-       "options": [
-        {
-         "id": "lp-dl1-bk",
-         "label": "Black",
-         "price": 234,
-         "photo": "assets/lights/lp-dl1-bk.webp"
-        },
-        {
-         "id": "lp-dl1-bz",
-         "label": "Bronze",
-         "price": 234,
-         "photo": "assets/lights/lp-dl1-bz.webp"
-        },
-        {
-         "id": "lp-dl1-ab",
-         "label": "Brass",
-         "price": 290,
-         "photo": "assets/lights/lp-dl1-ab.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Design package 2",
-     "items": [
-      {
-       "id": "lp-pl2",
-       "type": "path",
-       "name": "18 inch Path Light",
-       "watts": "2.1 W LED",
-       "blurb": "Taller path light for walkways. Tap a color to see it.",
-       "photo": "assets/lights/lp-pl2-bk.webp",
-       "options": [
-        {
-         "id": "lp-pl2-bk",
-         "label": "Black",
-         "price": 217,
-         "photo": "assets/lights/lp-pl2-bk.webp"
-        },
-        {
-         "id": "lp-pl2-bz",
-         "label": "Bronze",
-         "price": 217,
-         "photo": "assets/lights/lp-pl2-bz.webp"
-        },
-        {
-         "id": "lp-pl2-ab",
-         "label": "Brass",
-         "price": 327,
-         "photo": "assets/lights/lp-pl2-ab.webp"
-        }
-       ]
-      },
-      {
-       "id": "lp-bul1",
-       "type": "spot",
-       "name": "Bullet Spotlight",
+       "name": "Spotlight",
        "watts": "4 W LED",
        "blurb": "Spotlight for trees and walls. Tap a color to see it.",
        "photo": "assets/lights/lp-bul1-bk.webp",
@@ -738,7 +688,7 @@
       {
        "id": "lp-ww",
        "type": "spot",
-       "name": "Wash Light",
+       "name": "Flood Light",
        "watts": "4 W LED",
        "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
        "photo": "assets/lights/lp-ww-bk.webp",
@@ -762,12 +712,7 @@
          "photo": "assets/lights/lp-ww-ab.webp"
         }
        ]
-      }
-     ]
-    },
-    {
-     "title": "Design package 3",
-     "items": [
+      },
       {
        "id": "lp-mp1",
        "type": "path",
@@ -797,37 +742,9 @@
        ]
       },
       {
-       "id": "lp-ww",
-       "type": "spot",
-       "name": "Wash Light",
-       "watts": "4 W LED",
-       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
-       "photo": "assets/lights/lp-ww-bk.webp",
-       "options": [
-        {
-         "id": "lp-ww-bk",
-         "label": "Black",
-         "price": 187,
-         "photo": "assets/lights/lp-ww-bk.webp"
-        },
-        {
-         "id": "lp-ww-bz",
-         "label": "Bronze",
-         "price": 187,
-         "photo": "assets/lights/lp-ww-bz.webp"
-        },
-        {
-         "id": "lp-ww-ab",
-         "label": "Brass",
-         "price": 240,
-         "photo": "assets/lights/lp-ww-ab.webp"
-        }
-       ]
-      },
-      {
        "id": "lp-dl1",
        "type": "down",
-       "name": "Tree Down Light",
+       "name": "Down Light",
        "watts": "4 W LED",
        "blurb": "Mounts in a tree or wall and shines down. Tap a color to see it.",
        "photo": "assets/lights/lp-dl1-bk.webp",
