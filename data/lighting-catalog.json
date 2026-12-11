@@ -787,10 +787,10 @@
          "photo": "assets/lights/lp-mp1-bz.webp"
         },
         {
-         "id": "lp-mp1-gy",
-         "label": "Gray",
+         "id": "lp-mp1-ab",
+         "label": "Brass",
          "price": 237,
-         "photo": "assets/lights/lp-mp1-gy.webp"
+         "photo": "assets/lights/lp-mp1-ab.webp"
         }
        ]
       },
