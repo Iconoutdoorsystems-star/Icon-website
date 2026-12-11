@@ -9,7 +9,7 @@
 
   let cat;
   const service = document.body.getAttribute('data-service') || 'lighting';
-  try { cat = await fetch(root.dataset.catalog || 'data/lighting-catalog.json').then((r) => r.json()); } catch (e) {
+  try { cat = await fetch(root.dataset.catalog || 'data/lighting-catalog.json', { cache: 'no-cache' }).then((r) => r.json()); } catch (e) {
     root.innerHTML = '<p class="center muted">The lighting catalog could not load. Call us at <a data-phone href="#"></a>.</p>';
     return;
   }
