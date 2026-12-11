@@ -106,28 +106,6 @@
        ]
       },
       {
-       "id": "bri-yos-well",
-       "type": "well",
-       "name": "Black Diamond Well Light · Flat Top",
-       "watts": "7 W LED",
-       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-well-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-well-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bk.webp"
-        },
-        {
-         "id": "bri-yos-well-bz",
-         "label": "Bronze",
-         "price": 598,
-         "photo": "assets/lights/bri-yos-well-bz.webp"
-        }
-       ]
-      },
-      {
        "id": "bri-bd-ww",
        "type": "spot",
        "name": "Black Diamond Wall Wash",
@@ -146,6 +124,28 @@
          "label": "Brass",
          "price": 255,
          "photo": "assets/lights/bri-bd-ww-br.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-well",
+       "type": "well",
+       "name": "Black Diamond Well Light · Flat Top",
+       "watts": "7 W LED",
+       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-well-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-well-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bk.webp"
+        },
+        {
+         "id": "bri-yos-well-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bz.webp"
         }
        ]
       }
@@ -177,6 +177,22 @@
        ]
       },
       {
+       "id": "bri-bd-down",
+       "type": "down",
+       "name": "Black Diamond Down Light",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree and shines down like moonlight. Comes in bronze.",
+       "photo": "assets/lights/bri-bd-down.webp",
+       "options": [
+        {
+         "id": "bri-bd-down-bz",
+         "label": "Bronze",
+         "price": 447,
+         "photo": "assets/lights/bri-bd-down.webp"
+        }
+       ]
+      },
+      {
        "id": "bri-yos-wellg",
        "type": "well",
        "name": "Black Diamond Well Light · Grate Top",
@@ -195,22 +211,6 @@
          "label": "Bronze",
          "price": 598,
          "photo": "assets/lights/bri-yos-wellg-bz.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-bd-down",
-       "type": "down",
-       "name": "Black Diamond Down Light",
-       "watts": "4 W LED",
-       "blurb": "Mounts in a tree and shines down like moonlight. Comes in bronze.",
-       "photo": "assets/lights/bri-bd-down.webp",
-       "options": [
-        {
-         "id": "bri-bd-down-bz",
-         "label": "Bronze",
-         "price": 447,
-         "photo": "assets/lights/bri-bd-down.webp"
         }
        ]
       }
