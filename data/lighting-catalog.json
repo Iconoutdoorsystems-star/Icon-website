@@ -10,7 +10,7 @@
    "tagline": "Solid brass and copper, built to last a lifetime.",
    "lines": [
     {
-     "title": "Path lights",
+     "title": "Black Diamond",
      "items": [
       {
        "id": "bri-bd-pl",
@@ -79,39 +79,6 @@
        ]
       },
       {
-       "id": "bri-yos",
-       "type": "path",
-       "name": "Yosemite Path Light",
-       "watts": "G4 LED bulb, 2–3 W",
-       "blurb": "Tall 18 inch solid brass or copper path light. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-bk",
-         "label": "Black",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-bk.webp"
-        },
-        {
-         "id": "bri-yos-br",
-         "label": "Brass",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-br.webp"
-        },
-        {
-         "id": "bri-yos-cu",
-         "label": "Copper",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-cu.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Spotlights",
-     "items": [
-      {
        "id": "bri-bd-dl",
        "type": "spot",
        "name": "Black Diamond Spotlight",
@@ -155,6 +122,53 @@
         }
        ]
       },
+      {
+       "id": "bri-bd-down",
+       "type": "down",
+       "name": "Black Diamond Down Light",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree and shines down like moonlight.",
+       "price": 447,
+       "photo": "assets/lights/bri-bd-down.webp"
+      }
+     ]
+    },
+    {
+     "title": "Path lights",
+     "items": [
+      {
+       "id": "bri-yos",
+       "type": "path",
+       "name": "Yosemite Path Light",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "Tall 18 inch solid brass or copper path light. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-bk",
+         "label": "Black",
+         "price": 1332,
+         "photo": "assets/lights/bri-yos-bk.webp"
+        },
+        {
+         "id": "bri-yos-br",
+         "label": "Brass",
+         "price": 1332,
+         "photo": "assets/lights/bri-yos-br.webp"
+        },
+        {
+         "id": "bri-yos-cu",
+         "label": "Copper",
+         "price": 1332,
+         "photo": "assets/lights/bri-yos-cu.webp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Spotlights",
+     "items": [
       {
        "id": "bri-denali",
        "type": "spot",
@@ -309,20 +323,6 @@
          "photo": "assets/lights/bri-yos-wella-bz.webp"
         }
        ]
-      }
-     ]
-    },
-    {
-     "title": "Down lights",
-     "items": [
-      {
-       "id": "bri-bd-down",
-       "type": "down",
-       "name": "Black Diamond Down Light",
-       "watts": "4 W LED",
-       "blurb": "Mounts in a tree and shines down like moonlight.",
-       "price": 447,
-       "photo": "assets/lights/bri-bd-down.webp"
       }
      ]
     },
