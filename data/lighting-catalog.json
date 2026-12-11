@@ -304,37 +304,6 @@
        ]
       }
      ]
-    },
-    {
-     "title": "Transformers",
-     "items": [
-      {
-       "id": "bri-tr-x",
-       "type": "transformer",
-       "name": "Transformer",
-       "photo": "assets/lights/bri-tr-150.webp",
-       "options": [
-        {
-         "id": "bri-tr-150",
-         "label": "150 W · about 30 lights",
-         "price": 835,
-         "photo": "assets/lights/bri-tr-150.webp"
-        },
-        {
-         "id": "bri-tr-300",
-         "label": "300 W · about 60 lights",
-         "price": 1102,
-         "photo": "assets/lights/bri-tr-300.webp"
-        },
-        {
-         "id": "bri-tr-600",
-         "label": "600 W · about 120 lights",
-         "price": 1903,
-         "photo": "assets/lights/bri-tr-600.webp"
-        }
-       ]
-      }
-     ]
     }
    ]
   },
@@ -509,37 +478,6 @@
          "label": "Brass",
          "price": 390,
          "photo": "assets/lights/sol-pbl-ab.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "title": "Transformers",
-     "items": [
-      {
-       "id": "sol-tr-x",
-       "type": "transformer",
-       "name": "Transformer",
-       "photo": "assets/lights/sol-tr-150i.webp",
-       "options": [
-        {
-         "id": "sol-tr-150i",
-         "label": "150 W · about 30 lights",
-         "price": 601,
-         "photo": "assets/lights/sol-tr-150i.webp"
-        },
-        {
-         "id": "sol-tr-300",
-         "label": "300 W · about 60 lights",
-         "price": 837,
-         "photo": "assets/lights/sol-tr-300.webp"
-        },
-        {
-         "id": "sol-tr-600",
-         "label": "600 W · about 120 lights",
-         "price": 1566,
-         "photo": "assets/lights/sol-tr-600.webp"
         }
        ]
       }
@@ -736,14 +674,74 @@
        ]
       }
      ]
-    },
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "title": "Transformers",
+   "full": true,
+   "lines": [
     {
-     "title": "Transformers",
+     "title": "",
      "items": [
+      {
+       "id": "bri-tr-x",
+       "type": "transformer",
+       "name": "Brilliance Transformer",
+       "photo": "assets/lights/bri-tr-150.webp",
+       "options": [
+        {
+         "id": "bri-tr-150",
+         "label": "150 W · about 30 lights",
+         "price": 835,
+         "photo": "assets/lights/bri-tr-150.webp"
+        },
+        {
+         "id": "bri-tr-300",
+         "label": "300 W · about 60 lights",
+         "price": 1102,
+         "photo": "assets/lights/bri-tr-300.webp"
+        },
+        {
+         "id": "bri-tr-600",
+         "label": "600 W · about 120 lights",
+         "price": 1903,
+         "photo": "assets/lights/bri-tr-600.webp"
+        }
+       ]
+      },
+      {
+       "id": "sol-tr-x",
+       "type": "transformer",
+       "name": "Sollos Transformer",
+       "photo": "assets/lights/sol-tr-150i.webp",
+       "options": [
+        {
+         "id": "sol-tr-150i",
+         "label": "150 W · about 30 lights",
+         "price": 601,
+         "photo": "assets/lights/sol-tr-150i.webp"
+        },
+        {
+         "id": "sol-tr-300",
+         "label": "300 W · about 60 lights",
+         "price": 837,
+         "photo": "assets/lights/sol-tr-300.webp"
+        },
+        {
+         "id": "sol-tr-600",
+         "label": "600 W · about 120 lights",
+         "price": 1566,
+         "photo": "assets/lights/sol-tr-600.webp"
+        }
+       ]
+      },
       {
        "id": "lp-tr-x",
        "type": "transformer",
-       "name": "Transformer",
+       "name": "Landscape Products Transformer",
        "photo": "assets/lights/lp-tr-150.webp",
        "options": [
         {
@@ -763,9 +761,7 @@
      ]
     }
    ]
-  }
- ],
- "extras": [
+  },
   {
    "title": "Misc",
    "tagline": "Wire, wire nuts and upgrades.",

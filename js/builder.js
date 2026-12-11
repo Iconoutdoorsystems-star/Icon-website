@@ -416,18 +416,9 @@
   head.addEventListener('click', (e) => {
     const go = e.target.closest('.sort-go');
     if (!go) return;
-    let target;
-    let flash = [];
-    if (go.dataset.go === 'transformers') {
-      flash = [...document.querySelectorAll('[data-item$="-tr-x"]')];
-      target = flash[0];
-    } else target = document.getElementById(go.dataset.go);
+    const target = document.getElementById(go.dataset.go);
     if (!target) return;
     const y = target.getBoundingClientRect().top + window.scrollY - 24;
     window.scrollTo({ top: y, behavior: 'smooth' });
-    flash.forEach((el) => {
-      el.classList.add('sort-flash');
-      setTimeout(() => el.classList.remove('sort-flash'), 1800);
-    });
   });
 })();
