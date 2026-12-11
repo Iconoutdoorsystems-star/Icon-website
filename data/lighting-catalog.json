@@ -682,14 +682,6 @@
        "blurb": "Most homes",
        "price": 175,
        "photo": "assets/lights/wire.webp"
-      },
-      {
-       "id": "w-1000",
-       "type": "wire",
-       "name": "1000 ft spool",
-       "blurb": "Big properties",
-       "price": 325,
-       "photo": "assets/lights/wire.webp"
       }
      ]
     },
@@ -810,8 +802,7 @@
    "packs": {
     "w-100": 100,
     "w-250": 250,
-    "w-500": 500,
-    "w-1000": 1000
+    "w-500": 500
    },
    "tiers": [
     {
@@ -843,14 +834,13 @@
     {
      "max": 70,
      "mix": {
-      "w-1000": 1
+      "w-500": 2
      }
     },
     {
      "max": 100,
      "mix": {
-      "w-1000": 1,
-      "w-500": 1
+      "w-500": 3
      }
     }
    ],
