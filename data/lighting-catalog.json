@@ -460,28 +460,6 @@
        ]
       },
       {
-       "id": "sol-pdo",
-       "type": "path",
-       "name": "Dome Path Light",
-       "watts": "2.5 W LED",
-       "blurb": "Round dome path light. Tap a color to see it.",
-       "photo": "assets/lights/sol-pdo083-tb.webp",
-       "options": [
-        {
-         "id": "sol-pdo083-tb",
-         "label": "Black",
-         "price": 230,
-         "photo": "assets/lights/sol-pdo083-tb.webp"
-        },
-        {
-         "id": "sol-pdo083-tz",
-         "label": "Bronze",
-         "price": 230,
-         "photo": "assets/lights/sol-pdo083-tz.webp"
-        }
-       ]
-      },
-      {
        "id": "sol-trad-sm",
        "type": "path",
        "name": "Traditional Path Light, Small",
