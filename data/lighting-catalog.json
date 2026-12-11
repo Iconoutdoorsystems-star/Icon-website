@@ -245,22 +245,68 @@
      "title": "Well and down lights",
      "items": [
       {
+       "id": "bri-yos-wellg",
+       "type": "well",
+       "name": "Yosemite Well Light · Grate Top",
+       "watts": "7 W LED",
+       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-wellg-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wellg-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bk.webp"
+        },
+        {
+         "id": "bri-yos-wellg-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wellg-bz.webp"
+        }
+       ]
+      },
+      {
        "id": "bri-yos-well",
        "type": "well",
-       "name": "Yosemite Well Light",
+       "name": "Yosemite Well Light · Flat Top",
        "watts": "7 W LED",
-       "blurb": "Sits in the ground and lights up trees from below. Pick your finish.",
-       "photo": "assets/lights/bri-yos-well.webp",
+       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-well-bk.webp",
        "options": [
         {
          "id": "bri-yos-well-bk",
          "label": "Black",
-         "price": 598
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bk.webp"
         },
         {
          "id": "bri-yos-well-bz",
          "label": "Bronze",
-         "price": 598
+         "price": 598,
+         "photo": "assets/lights/bri-yos-well-bz.webp"
+        }
+       ]
+      },
+      {
+       "id": "bri-yos-wella",
+       "type": "well",
+       "name": "Yosemite Well Light · Angled Top",
+       "watts": "7 W LED",
+       "blurb": "Tilted top aims light at walls and tall trees. Tap a color to see it.",
+       "photo": "assets/lights/bri-yos-wella-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wella-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wella-bk.webp"
+        },
+        {
+         "id": "bri-yos-wella-bz",
+         "label": "Bronze",
+         "price": 598,
+         "photo": "assets/lights/bri-yos-wella-bz.webp"
         }
        ]
       },
