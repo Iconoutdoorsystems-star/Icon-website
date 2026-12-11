@@ -426,8 +426,27 @@
        "name": "Path Light",
        "watts": "2.5 W LED",
        "blurb": "Path light. Pick a color and size. Tap one to see it.",
-       "photo": "assets/lights/sol-psh040.webp",
+       "photo": "assets/lights/sol-trad-bk-sm.webp",
        "options": [
+        {
+         "id": "sol-trad-bk",
+         "label": "Black",
+         "photo": "assets/lights/sol-trad-bk-sm.webp",
+         "sizes": [
+          {
+           "id": "sol-trad-bk-sm",
+           "label": "Small",
+           "price": 197,
+           "photo": "assets/lights/sol-trad-bk-sm.webp"
+          },
+          {
+           "id": "sol-trad-bk-lg",
+           "label": "Large",
+           "price": 282,
+           "photo": "assets/lights/sol-trad-bk-lg.webp"
+          }
+         ]
+        },
         {
          "id": "sol-psh-bz",
          "label": "Bronze",
