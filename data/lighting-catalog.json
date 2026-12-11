@@ -425,14 +425,27 @@
        "type": "path",
        "name": "Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Path light. Tap a color to see it.",
+       "blurb": "Path light. Pick a color and size. Tap one to see it.",
        "photo": "assets/lights/sol-psh040.webp",
        "options": [
         {
-         "id": "sol-psh040",
+         "id": "sol-psh-bz",
          "label": "Bronze",
-         "price": 197,
-         "photo": "assets/lights/sol-psh040.webp"
+         "photo": "assets/lights/sol-psh040.webp",
+         "sizes": [
+          {
+           "id": "sol-psh040",
+           "label": "Small",
+           "price": 197,
+           "photo": "assets/lights/sol-psh040.webp"
+          },
+          {
+           "id": "sol-psh055",
+           "label": "Large",
+           "price": 282,
+           "photo": "assets/lights/sol-psh055.webp"
+          }
+         ]
         },
         {
          "id": "sol-pth040-ab",
@@ -441,10 +454,23 @@
          "photo": "assets/lights/sol-pth040-ab.webp"
         },
         {
-         "id": "sol-trad-cu-sm",
+         "id": "sol-trad-cu-x",
          "label": "Copper",
-         "price": 345,
-         "photo": "assets/lights/sol-trad-cu-sm.webp"
+         "photo": "assets/lights/sol-trad-cu-sm.webp",
+         "sizes": [
+          {
+           "id": "sol-trad-cu-sm",
+           "label": "Small",
+           "price": 345,
+           "photo": "assets/lights/sol-trad-cu-sm.webp"
+          },
+          {
+           "id": "sol-trad-cu",
+           "label": "Large",
+           "price": 345,
+           "photo": "assets/lights/sol-trad-cu.webp"
+          }
+         ]
         },
         {
          "id": "sol-trad-ss",

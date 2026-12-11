@@ -57,12 +57,20 @@
   const wattsOf = (it) => { const m = String(it.watts || '').match(/(\d+(?:\.\d+)?)\s*W\b/); return m ? Number(m[1]) : 3; };
   const optionCard = (it, group) => {
     let any = false;
-    const rows = it.options.map((o) => {
-      all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, group, type: it.type, w: wattsOf(it) };
+    const rows = it.options.map((o0) => {
+      // A color row can offer sizes (Small / Large). The row shows one size at a time.
+      let o = o0, sz = '';
+      if (Array.isArray(o0.sizes)) {
+        o0.sizes.forEach((z) => { all[z.id] = { name: `${it.name} · ${o0.label}, ${z.label}`, price: z.price, group, type: it.type, w: wattsOf(it) }; if (qty[z.id]) any = true; });
+        const cur = o0.sizes.find((z) => qty[z.id]) || o0.sizes[0];
+        o = { id: cur.id, label: o0.label, price: cur.price, photo: cur.photo || o0.photo };
+        sz = `<span class="bld-sizes" role="group" aria-label="Pick a size">${o0.sizes.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>`;
+      } else all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, group, type: it.type, w: wattsOf(it) };
       const n = qty[o.id] || 0; if (n) any = true;
-      return `<div class="bld-opt${n ? ' on' : ''}${o.photo ? ' has-pic' : ''}" data-id="${o.id}"${o.photo ? ` data-photo="${esc(o.photo)}" role="button" tabindex="0" aria-label="See ${esc(o.label)}"` : ''}><span class="bld-opt-l">${esc(o.label)}</span><span class="bld-opt-p">${money(o.price)}</span>${stepper(`${it.name} ${o.label}`, n)}</div>`;
+      return `<div class="bld-opt${n ? ' on' : ''}${o.photo ? ' has-pic' : ''}" data-id="${o.id}"${o.photo ? ` data-photo="${esc(o.photo)}" role="button" tabindex="0" aria-label="See ${esc(o.label)}"` : ''}><span class="bld-opt-l">${esc(o.label)}${sz}</span><span class="bld-opt-p">${money(o.price)}</span>${stepper(`${it.name} ${o.label}`, n)}</div>`;
     }).join('');
-    const shown = it.options.find((o) => o.photo && qty[o.id]) || it.options.find((o) => o.photo);
+    const shown = it.options.map((o) => (Array.isArray(o.sizes) ? (() => { const c = o.sizes.find((z) => qty[z.id]) || o.sizes[0]; return { id: c.id, photo: c.photo || o.photo, q: o.sizes.some((z) => qty[z.id]) }; })() : { id: o.id, photo: o.photo, q: qty[o.id] }))
+      .reduce((a, o) => a || (o.photo && o.q ? o : null), null) || (() => { const o = it.options.find((x) => x.photo || x.sizes); return o && (o.sizes ? { id: o.sizes[0].id, photo: o.sizes[0].photo || o.photo } : o); })();
     const pic = shown ? shown.photo : it.photo;
     const out = `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
       <div class="bld-art${pic ? ' has-photo' : ''}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
@@ -145,10 +153,12 @@
     if (n) qty[id] = n; else delete qty[id];
     // A light can show up in more than one design package, so update every copy.
     root.querySelectorAll(`[data-id="${id}"]`).forEach((el) => {
-      el.querySelector('[data-qty]').textContent = n; el.classList.toggle('on', n > 0);
+      el.querySelector('[data-qty]').textContent = n;
+      el.classList.toggle('on', n > 0 || [...el.querySelectorAll('[data-size]')].some((x) => qty[x.dataset.size]));
       const c = el.closest('.bld-item-opts');
-      if (c) c.classList.toggle('on', [...c.querySelectorAll('[data-id]')].some((r) => qty[r.dataset.id]));
+      if (c) c.classList.toggle('on', [...c.querySelectorAll('[data-id],[data-size]')].some((r) => qty[r.dataset.id || r.dataset.size]));
     });
+    root.querySelectorAll(`[data-size="${id}"]`).forEach((x) => x.classList.toggle('has-qty', n > 0));
   };
   const lightCount = (r) => Object.keys(qty).reduce((s, id) => s + ((all[id] && r.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
   const sizeOf = (r, mix) => Object.keys(mix).reduce((s, id) => s + mix[id] * r.packs[id], 0);
@@ -237,6 +247,18 @@
   }
 
   root.addEventListener('click', (e) => {
+    const sb = e.target.closest('[data-size]');
+    if (sb) {
+      const row = sb.closest('.bld-opt');
+      row.dataset.id = sb.dataset.size;
+      if (sb.dataset.photo) row.dataset.photo = sb.dataset.photo;
+      row.querySelector('.bld-opt-p').textContent = money(Number(sb.dataset.price));
+      row.querySelector('[data-qty]').textContent = qty[sb.dataset.size] || 0;
+      row.querySelectorAll('[data-size]').forEach((x) => x.classList.toggle('is-on', x === sb));
+      row.classList.toggle('on', !!qty[sb.dataset.size] || [...row.querySelectorAll('[data-size]')].some((x) => qty[x.dataset.size]));
+      showPic(row);
+      return;
+    }
     const pr = e.target.closest('.bld-opt[data-photo]');
     if (pr) showPic(pr);
     const b = e.target.closest('[data-step]');
