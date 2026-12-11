@@ -21,7 +21,35 @@
     month: null, // { y, m } (m 0-based)
     days: {}, // iso -> [windowIds]
     sample: false,
+    addons: null, // null = not asked yet, otherwise the list of add-on ids picked
   };
+
+  // ---------- Square card form (fixed-price packages only) ----------
+  // Shown only when /api/square-config says Square is set up. Until then
+  // bookings go through unpaid, exactly as before.
+  const pay = { cfg: null, card: null, loading: null };
+  const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+  async function setupPayment() {
+    const c = cart();
+    const needs = !!(c && c.fixed);
+    if (!needs) { $('payBox').hidden = true; return; }
+    if (!pay.cfg) pay.cfg = await fetch('/api/square-config').then((r) => (r.ok ? r.json() : { enabled: false })).catch(() => ({ enabled: false }));
+    if (!pay.cfg.enabled) { $('payBox').hidden = true; return; }
+    $('payBox').hidden = false;
+    if (pay.card) return;
+    if (!pay.loading) {
+      pay.loading = (async () => {
+        await loadScript(pay.cfg.env === 'production' ? 'https://web.squarecdn.com/v1/square.js' : 'https://sandbox.web.squarecdn.com/v1/square.js');
+        const payments = window.Square.payments(pay.cfg.appId, pay.cfg.locationId);
+        const card = await payments.card({ style: { input: { color: '#f2ede4' }, 'input::placeholder': { color: '#8d877d' }, '.input-container': { borderColor: '#3a3f46', borderRadius: '8px' }, '.input-container.is-focus': { borderColor: '#f2ede4' } } });
+        await card.attach('#cardBox');
+        pay.card = card;
+      })().catch((e) => { pay.loading = null; console.error(e); $('payNote').textContent = 'The card form didn\'t load. Please refresh the page, or call us to book.'; });
+    }
+    await pay.loading;
+  }
+  const paying = () => !$('payBox').hidden;
+  function bookLabel() { const c = cart(); return paying() && c ? `Pay ${money(c.total)} & book` : 'Book my visit'; }
 
   // ---------- helpers ----------
   const pad = (n) => String(n).padStart(2, '0');
@@ -35,16 +63,35 @@
     const p = t.packages.find((x) => x.id === state.packageId); if (!p) return null;
     return { s, t, p };
   };
+  const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+  const addonsOf = () => { const i = pkg(); return i && Array.isArray(i.t.addons) && i.t.addons.length ? i.t.addons : null; };
+  const pickedAddons = () => (addonsOf() || []).filter((a) => (state.addons || []).includes(a.id));
+  // Cart: the package plus the add-on (if they took it). Fixed-price
+  // packages (repair call-outs) have a real total; others are a starting price.
+  const cart = () => {
+    const i = pkg(); if (!i) return null;
+    const lines = [];
+    // Fixed price (repair call-out) or a deposit (maintenance) is paid online.
+    const dep = typeof i.p.deposit === 'number';
+    const fixed = typeof i.p.price === 'number' || dep;
+    lines.push([dep ? `${i.p.name} ${i.p.depositLabel || 'deposit'}` : i.p.name, dep ? i.p.deposit : fixed ? i.p.price : i.p.startingAt]);
+    pickedAddons().forEach((a) => lines.push([a.name, a.price]));
+    const total = lines.reduce((n, l) => n + (typeof l[1] === 'number' ? l[1] : 0), 0);
+    return { lines, total, fixed };
+  };
   const winLabel = (id) => (cfg.windows.find((w) => w.id === id) || {}).label || '';
 
   function setStep(step) {
-    ['Package', 'Date', 'Details', 'Done'].forEach((s) => { const el = $('step' + s); if (el) el.hidden = s.toLowerCase() !== step; });
-    const order = ['package', 'date', 'details'];
+    ['Package', 'Addon', 'Date', 'Details', 'Done'].forEach((s) => { const el = $('step' + s); if (el) el.hidden = s.toLowerCase() !== step; });
+    const hasAddon = !!addonsOf();
+    $('st-addon').hidden = !hasAddon;
+    $('sep-addon').hidden = !hasAddon;
+    const order = ['package', 'addon', 'date', 'details'];
     order.forEach((s, i) => {
       const el = $('st-' + s);
       el.className = s === step ? 'on' : order.indexOf(step) > i || step === 'done' ? 'done' : '';
     });
-    $('stepTitle').textContent = step === 'package' ? 'Choose your package.' : step === 'details' ? 'Almost done.' : step === 'done' ? 'See you soon.' : 'Find a time that works.';
+    $('stepTitle').textContent = step === 'package' ? 'Choose your package.' : step === 'addon' ? 'Want to add a check?' : step === 'details' ? 'Almost done.' : step === 'done' ? 'See you soon.' : 'Find a time that works.';
     if (state.service) document.body.setAttribute('data-service', state.service);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -62,13 +109,83 @@
     fillSelect($('pType'), Object.keys(types).map((k) => [k, types[k].name]), state.type);
     const pk = types[state.type].packages;
     if (!pk.find((p) => p.id === state.packageId)) state.packageId = pk[0].id;
-    fillSelect($('pPackage'), pk.map((p) => [p.id, p.name + (typeof p.startingAt === 'number' ? ` — from $${p.startingAt}` : '')]), state.packageId);
+    fillSelect($('pPackage'), pk.map((p) => [p.id, p.name + (typeof p.price === 'number' ? ` — ${money(p.price)}` : typeof p.deposit === 'number' ? ` — ${money(p.deposit)} deposit` : typeof p.startingAt === 'number' ? ` — from ${money(p.startingAt)}` : '')]), state.packageId);
     document.body.setAttribute('data-service', state.service);
   }
   $('pService').addEventListener('change', (e) => { state.service = e.target.value; refreshPicker(); });
   $('pType').addEventListener('change', (e) => { state.type = e.target.value; refreshPicker(); });
   $('pPackage').addEventListener('change', (e) => { state.packageId = e.target.value; });
-  $('pkgContinue').addEventListener('click', () => { startDateStep(); });
+  $('pkgContinue').addEventListener('click', () => { state.addons = null; state.editAddonsFrom = null; nextAfterPackage(); });
+
+  // ---------- add-on (repair call-outs offer an inspection) ----------
+  function nextAfterPackage() {
+    if (addonsOf() && state.addons === null) startAddonStep(); else startDateStep();
+  }
+  function startAddonStep() {
+    const i = pkg();
+    if (state.addons === null) state.addons = [];
+    $('addonFor').textContent = `You picked: ${i.s.name} ${i.p.name.toLowerCase()} (${money(i.p.price)}).`;
+    renderAddons();
+    setStep('addon');
+  }
+  function renderAddons() {
+    $('addonList').innerHTML = addonsOf().map((a) => {
+      const on = state.addons.includes(a.id);
+      return `<div class="addon-card${on ? ' on' : ''}">
+        <div>
+          <h3>${esc(a.name)}</h3>
+          <p class="muted">${esc(a.blurb || '')}</p>
+        </div>
+        <div class="addon-side">
+          <p class="addon-price">${typeof a.listPrice === 'number' ? `<s class="pkg-was">${money(a.listPrice)}</s> ` : ''}${money(a.price)}</p>
+          <button type="button" class="btn btn-solid btn-pay addon-toggle${on ? ' is-on' : ''}" data-addon="${esc(a.id)}" aria-pressed="${on}">${on ? 'Added ✓' : 'Add'}</button>
+        </div>
+      </div>`;
+    }).join('');
+    $('addonYes').textContent = state.editAddonsFrom ? 'Confirm' : state.addons.length ? 'Continue' : 'Skip';
+  }
+  $('addonList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-addon]'); if (!b) return;
+    const id = b.dataset.addon;
+    state.addons = state.addons.includes(id) ? state.addons.filter((x) => x !== id) : state.addons.concat(id);
+    renderAddons();
+  });
+  $('addonYes').addEventListener('click', () => {
+    const from = state.editAddonsFrom; state.editAddonsFrom = null;
+    startDateStep();
+    // Came here from "Change add-ons": go back to where they were, with the new total.
+    if (from === 'details' && state.date && state.windowId) $('dateContinue').click();
+  });
+  // Lighting build from lighting-builder.html (an estimate, not paid online).
+  const buildOf = () => {
+    if (state.packageId !== 'build') return null;
+    try { const b = JSON.parse(sessionStorage.getItem('iconBuild') || 'null'); return b && b.lines && b.lines.length && (b.service || 'lighting') === state.service ? b : null; } catch (e) { return null; }
+  };
+  const buildText = () => {
+    const b = buildOf(); if (!b) return undefined;
+    return b.lines.map((l) => `${l.qty} x ${l.group} ${l.name} @ ${money(l.price)}`).join('\n') + `\nEstimated total: ${money(b.total)}`;
+  };
+  function renderCart() {
+    const c = cart(); const el = $('sideCart');
+    const b = buildOf();
+    if (b) {
+      el.innerHTML = b.lines.map((l) => `<div><span>${l.qty} × ${esc(l.name)}<small>${esc(l.group)}</small></span><span>${money(l.qty * l.price)}</span></div>`).join('') +
+        (b.was > b.total ? `<div class="cart-was"><span>Original price</span><s>${money(b.was)}</s></div>` : '') +
+        `<div class="cart-total"><span>Your price</span><span>${money(b.total)}</span></div>` +
+        `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`;
+      el.hidden = false; return;
+    }
+    if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }
+    el.innerHTML = c.lines.map(([n, v]) => `<div><span>${esc(n)}</span><span>${money(v)}</span></div>`).join('') +
+      `<div class="cart-total"><span>Total</span><span>${money(c.total)}</span></div>` +
+      (addonsOf() ? `<button type="button" class="cart-edit" id="cartEdit">Change add-ons</button>` : '');
+    el.hidden = false;
+  }
+  $('sideCart').addEventListener('click', (e) => {
+    if (!e.target.closest('#cartEdit')) return;
+    state.editAddonsFrom = $('stepDetails').hidden ? 'date' : 'details';
+    startAddonStep();
+  });
 
   // ---------- step 2: calendar ----------
   function localAvailability(y, m) {
@@ -161,6 +278,7 @@
     if (!info) { refreshPicker(); setStep('package'); return; }
     $('sideService').textContent = info.s.name;
     $('sidePackage').textContent = `${info.t.name} · ${info.p.name}`;
+    renderCart();
     if (!state.month) {
       const first = addDays(azToday(), cfg.leadDays).split('-').map(Number);
       state.month = { y: first[0], m: first[1] - 1 };
@@ -172,7 +290,11 @@
   $('dateContinue').addEventListener('click', () => {
     const info = pkg();
     $('detailsSummary').textContent = `${info.s.name} ${info.t.name.toLowerCase()}, ${info.p.name} — ${dateLabel(state.date)}, ${winLabel(state.windowId)} (Arizona time)`;
+    const c = cart();
+    $('detailsTotal').hidden = !(c && c.fixed);
+    if (c && c.fixed) $('detailsTotal').textContent = `${c.lines.map(([n, v]) => `${n} ${money(v)}`).join(' + ')} · Total due: ${money(c.total)}`;
     setStep('details');
+    setupPayment().then(() => { $('bookBtn').textContent = bookLabel(); });
     $('fName').focus({ preventScroll: true });
   });
   $('backToDate').addEventListener('click', () => setStep('date'));
@@ -191,11 +313,24 @@
     btn.disabled = true;
     btn.textContent = 'Booking…';
     try {
+      let token = null;
+      if (paying()) {
+        if (!pay.card) throw new Error('The card form is still loading. Please wait a moment and try again.');
+        const c = cart();
+        const [first, ...rest] = $('fName').value.trim().split(/\s+/);
+        const result = await pay.card.tokenize({
+          amount: c.total.toFixed(2), currencyCode: 'USD', intent: 'CHARGE', customerInitiated: true, sellerKeyedIn: false,
+          billingContact: { givenName: first, familyName: rest.join(' '), email: $('fEmail').value.trim(), phone: $('fPhone').value.trim() },
+        });
+        if (result.status !== 'OK') throw new Error((result.errors && result.errors[0] && result.errors[0].message) || 'Please check your card details.');
+        token = result;
+      }
       const resp = await fetch('/api/create-booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          service: state.service, type: state.type, packageId: state.packageId,
+          service: state.service, type: state.type, packageId: state.packageId, addons: (state.addons || []).slice(), build: buildText(),
+          sourceId: token ? token.token : undefined, verificationToken: token && token.verificationToken ? token.verificationToken : undefined,
           date: state.date, windowId: state.windowId,
           name: $('fName').value.trim(), phone: $('fPhone').value.trim(), email: $('fEmail').value.trim(),
           address: $('fAddress').value.trim(), notes: $('fNotes').value.trim(),
@@ -207,7 +342,7 @@
         if (out.code === 'slot_taken') { state.windowId = null; await loadMonth(); renderWindows(); setStep('date'); }
         throw new Error(out.error || 'We couldn\'t save your booking. Please try again, or call us.');
       }
-      $('doneText').textContent = `${dateLabel(state.date)}, arriving ${winLabel(state.windowId)}.`;
+      $('doneText').textContent = `${dateLabel(state.date)}, arriving ${winLabel(state.windowId)}.${out.paid ? ` Paid ${money(cart().total)}.` : ''}`;
       setStep('done');
     } catch (ex) {
       err.textContent = ex.message;
@@ -216,7 +351,7 @@
       else alert(ex.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Book my visit';
+      btn.textContent = bookLabel();
     }
   });
 
@@ -224,5 +359,5 @@
   // Visitors who already agreed in the "Before you continue" popup arrive
   // with ?agreed=1, so the box starts ticked (they can still untick it).
   if (params.get('agreed') === '1') $('fTerms').checked = true;
-  if (pkg()) startDateStep(); else { refreshPicker(); setStep('package'); }
+  if (pkg()) nextAfterPackage(); else { refreshPicker(); setStep('package'); }
 })();

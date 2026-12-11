@@ -11,8 +11,9 @@
       <button class="modal-close" type="button" aria-label="Close">✕</button>
       <h2 id="termsTitle">Before you continue</h2>
       <p class="modal-pkg" id="termsPkg"></p>
-      <ul>
-        <li>Package prices are starting prices. The final price depends on what we find on site, like yard size, hidden damage, and parts or materials needed.</li>
+      <ul id="termsList">
+        <li id="termsFine" hidden></li>
+        <li class="std">Package prices are starting prices. The final price depends on what we find on site, like yard size, hidden damage, and parts or materials needed.</li>
         <li>We'll always explain and get your OK before doing any work beyond your package.</li>
         <li>The time you pick is an arrival window in Arizona time. We'll call to confirm before heading out.</li>
         <li>Need to reschedule or cancel? Let us know at least 24 hours before your window.</li>
@@ -28,10 +29,16 @@
   const agree = overlay.querySelector('#termsAgree');
   const err = overlay.querySelector('#termsErr');
 
-  function open(href, label) {
+  function open(href, label, fine) {
     nextHref = href;
     lastFocus = document.activeElement;
     overlay.querySelector('#termsPkg').textContent = label || '';
+    // Fixed-price items (the repair call-out) show their own terms instead
+    // of the "starting prices" line.
+    const fineEl = overlay.querySelector('#termsFine');
+    fineEl.textContent = fine || '';
+    fineEl.hidden = !fine;
+    overlay.querySelectorAll('#termsList .std').forEach((li) => { li.hidden = !!fine; });
     agree.checked = false;
     err.hidden = true;
     overlay.classList.add('open');
@@ -46,7 +53,7 @@
     const a = e.target.closest('a[href^="schedule.html"][data-terms]');
     if (!a) return;
     e.preventDefault();
-    open(a.getAttribute('href'), a.dataset.terms);
+    open(a.getAttribute('href'), a.dataset.terms, a.dataset.fine);
   });
   overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
   overlay.querySelector('.modal-close').addEventListener('click', close);

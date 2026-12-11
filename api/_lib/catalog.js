@@ -11,7 +11,7 @@ function findPackage(service, type, packageId) {
   const t = s && s.types[type];
   const p = t && t.packages.find((x) => x.id === String(packageId));
   if (!p) return null;
-  return { serviceName: s.name, typeName: t.name, pkg: p };
+  return { serviceName: s.name, typeName: t.name, pkg: p, addons: Array.isArray(t.addons) ? t.addons : [] };
 }
 
 function findWindow(windowId) {

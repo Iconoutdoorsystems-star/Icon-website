@@ -12,16 +12,11 @@
 <link rel="icon" href="assets/img/icon-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261211r">
 <script src="js/site.js" defer></script>
 </head>
 <body data-page="home" data-service="lighting">
-
-<div class="intro" id="intro" hidden>
-  <img src="assets/img/icon-reveal.gif" alt="">
-  <button type="button" id="skipIntro">Skip</button>
-</div>
 
 <div id="site-header"></div>
 
@@ -32,47 +27,33 @@
     <h1 class="sr-only">Icon Outdoor Systems</h1>
     <img class="home-logo" src="assets/img/icon-logo.png" alt="Icon Outdoor Systems" width="924" height="208">
     <div class="home-rule" aria-hidden="true"></div>
-    <p class="home-question">What are you here for?</p>
+    <p class="home-question">Purchase packages below</p>
 
     <div class="service-cards">
       <a class="service-card" data-c="lighting" href="lighting.html">
         <div class="img" style="background-image:url('assets/img/lighting-scene.jpg');--pos:12% 40%"></div>
         <span class="bar" aria-hidden="true"></span>
-        <span class="label"><strong>Lighting</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+        <span class="label"><strong>Buy Lighting</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
       </a>
       <a class="service-card" data-c="irrigation" href="irrigation.html">
         <div class="img" style="background-image:url('assets/img/irrigation-scene.jpg');--pos:14% 60%"></div>
         <span class="bar" aria-hidden="true"></span>
-        <span class="label"><strong>Irrigation</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+        <span class="label"><strong>Buy Irrigation</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
       </a>
       <a class="service-card" data-c="drainage" href="drainage.html">
         <div class="img" style="background-image:url('assets/img/drainage-scene.jpg');--pos:40% 70%"></div>
         <span class="bar" aria-hidden="true"></span>
-        <span class="label"><strong>Drainage</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+        <span class="label"><strong>Buy Drainage</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
       </a>
+    </div>
+    <div class="home-actions">
+      <a class="wide-btn" href="tech.html"><span>Talk to our tech on call</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a class="wide-btn" href="credentials.html"><span>Credentials &amp; reviews</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
-<script>
-  // Logo reveal plays once per visit, then fades away. Skipped for anyone
-  // who has reduced motion turned on.
-  (function () {
-    const intro = document.getElementById('intro');
-    let seen = false;
-    try { seen = sessionStorage.getItem('icon_intro_seen') === '1'; } catch (e) {}
-    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    intro.hidden = false;
-    const hide = () => {
-      intro.classList.add('gone');
-      try { sessionStorage.setItem('icon_intro_seen', '1'); } catch (e) {}
-      setTimeout(() => intro.remove(), 700);
-    };
-    document.getElementById('skipIntro').addEventListener('click', hide);
-    setTimeout(hide, 3200);
-  })();
-</script>
 </body>
 </html>

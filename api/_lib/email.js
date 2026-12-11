@@ -10,7 +10,7 @@
 // Until then Resend's shared test sender is used, which only delivers to
 // the Resend account owner's own inbox.
 const DEFAULT_FROM = 'Icon Outdoor Systems <onboarding@resend.dev>';
-const PHONE = '480-283-1930';
+const PHONE = '480-263-1930';
 
 function escapeHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

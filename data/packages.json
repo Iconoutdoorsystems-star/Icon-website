@@ -7,23 +7,76 @@
         "install": {
           "name": "New installation",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Walkthrough and lighting design", "Path and entry lights", "Low-voltage transformer and timer"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Tree and wall uplighting", "Smart app control"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property design", "Architectural and patio accents"] }
-          ]
+            {
+              "id": "build",
+              "name": "Custom lighting build",
+              "startingAt": null,
+              "includes": [
+                "The lights, wire and transformer you picked",
+                "Full install by our team",
+                "Your tech confirms the final design and price on site"
+              ]
+            }
+          ],
+          "builder": "lighting-builder.html"
         },
         "repair": {
           "name": "Repair",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Bulb and lens replacement", "Connection check"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Wire fault tracing and splice repair", "Fixture replacement"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Transformer replacement", "System upgrade to LED"] }
+            {
+              "id": "callout",
+              "name": "Repair call-out",
+              "price": 99,
+              "listPrice": 159,
+              "startingAt": 99,
+              "includes": [
+                "We come to your home",
+                "We find the problem",
+                "We fix it today, or set a day to come back",
+                "Your $99 goes toward the fix"
+              ],
+              "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
+            }
+          ],
+          "addons": [
+            {
+              "id": "irrigation",
+              "name": "Sprinkler check",
+              "blurb": "While we are there, we check your sprinklers and drip lines.",
+              "listPrice": 99,
+              "price": 49.5
+            },
+            {
+              "id": "drainage",
+              "name": "Drainage check",
+              "blurb": "While we are there, we check your drains and runoff.",
+              "listPrice": 99,
+              "price": 49.5
+            }
           ]
         },
         "maintenance": {
           "name": "Maintenance",
           "packages": [
-            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Seasonal fixture cleaning and aiming", "Timer adjustment", "Bulb and connection check"] }
+            {
+              "id": "1",
+              "name": "Yearly light care",
+              "startingAt": 599,
+              "includes": [
+                "We deep clean every light",
+                "We oil the parts",
+                "New bulbs if you need them",
+                "We check the wires",
+                "We fix crooked or loose lights",
+                "We aim your spotlights",
+                "We tighten and seal each light",
+                "We come once a year"
+              ],
+              "deposit": 200,
+              "fine": "Pay $200 now to book. Pay the other $399 when we finish.",
+              "price": 599,
+              "listPrice": 899
+            }
           ]
         }
       }
@@ -34,23 +87,77 @@
         "install": {
           "name": "New installation",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Site walkthrough and zone plan", "Drip or spray zones", "Controller install"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Smart Wi-Fi controller", "Additional zones"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property system", "Turf and bed coverage design"] }
-          ]
+            {
+              "id": "build",
+              "name": "Custom irrigation build",
+              "startingAt": null,
+              "includes": [
+                "The system and parts you picked",
+                "Full install by our team",
+                "Your tech confirms the final design and price on site"
+              ]
+            }
+          ],
+          "builder": "irrigation-builder.html"
         },
         "repair": {
           "name": "Repair",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Head and nozzle replacement", "Leak check"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Valve repair or replacement", "Line break repair"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Controller replacement", "Zone rework"] }
+            {
+              "id": "callout",
+              "name": "Repair call-out",
+              "price": 99,
+              "listPrice": 159,
+              "startingAt": 99,
+              "includes": [
+                "We come to your home",
+                "We find the problem",
+                "We fix it today, or set a day to come back",
+                "Your $99 goes toward the fix"
+              ],
+              "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
+            }
+          ],
+          "addons": [
+            {
+              "id": "lighting",
+              "name": "Lighting check",
+              "blurb": "While we are there, we check all your outdoor lights.",
+              "listPrice": 99,
+              "price": 49.5
+            },
+            {
+              "id": "drainage",
+              "name": "Drainage check",
+              "blurb": "While we are there, we check your drains and runoff.",
+              "listPrice": 99,
+              "price": 49.5
+            }
           ]
         },
         "maintenance": {
           "name": "Maintenance",
           "packages": [
-            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Seasonal schedule adjustment", "Head cleaning and alignment", "Leak and pressure check"] }
+            {
+              "id": "1",
+              "name": "Sprinkler care plan",
+              "startingAt": 996,
+              "price": 996,
+              "deposit": 249,
+              "priceNote": "4 visits · $249 each",
+              "depositLabel": "first visit",
+              "includes": [
+                "We set your watering schedule for the season",
+                "We replace worn drip heads",
+                "We line up your sprinkler heads",
+                "We clean out your in-ground valve boxes",
+                "We check and fix your valve wires",
+                "We check for leaks and water pressure",
+                "We come 4 times a year"
+              ],
+              "fine": "Pay $249 now for your first visit. Then pay $249 after each of the other 3 visits is done.",
+              "listPrice": 1395
+            }
           ]
         }
       }
@@ -61,23 +168,76 @@
         "install": {
           "name": "New installation",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Grading and runoff assessment", "Channel or area drains", "Downspout tie-ins"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "French drain", "Pop-up emitters"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Full-property drainage plan", "Dry creek bed or sump"] }
-          ]
+            {
+              "id": "build",
+              "name": "Custom drainage build",
+              "startingAt": null,
+              "includes": [
+                "The drains and parts you picked",
+                "Full install by our team",
+                "Your tech confirms the final design and price on site"
+              ]
+            }
+          ],
+          "builder": "drainage-builder.html"
         },
         "repair": {
           "name": "Repair",
           "packages": [
-            { "id": "1", "name": "Package 01", "startingAt": null, "includes": ["Diagnostic visit", "Drain clearing", "Grate replacement"] },
-            { "id": "2", "name": "Package 02", "startingAt": null, "includes": ["Everything in Package 01", "Pipe repair", "Emitter replacement"] },
-            { "id": "3", "name": "Package 03", "startingAt": null, "includes": ["Everything in Package 02", "Section replacement", "Regrading problem areas"] }
+            {
+              "id": "callout",
+              "name": "Repair call-out",
+              "price": 99,
+              "listPrice": 159,
+              "startingAt": 99,
+              "includes": [
+                "We come to your home",
+                "We find the problem",
+                "We fix it today, or set a day to come back",
+                "Your $99 goes toward the fix"
+              ],
+              "fine": "If you say no to the fix, you don't get the $99 back. It pays for the tech's time and trip."
+            }
+          ],
+          "addons": [
+            {
+              "id": "lighting",
+              "name": "Lighting check",
+              "blurb": "While we are there, we check all your outdoor lights.",
+              "listPrice": 99,
+              "price": 49.5
+            },
+            {
+              "id": "irrigation",
+              "name": "Sprinkler check",
+              "blurb": "While we are there, we check your sprinklers and drip lines.",
+              "listPrice": 99,
+              "price": 49.5
+            }
           ]
         },
         "maintenance": {
           "name": "Maintenance",
           "packages": [
-            { "id": "1", "name": "Maintenance package", "startingAt": null, "includes": ["Pre-monsoon drain flush", "Grate and emitter cleaning", "Flow test"] }
+            {
+              "id": "1",
+              "name": "Drainage care plan",
+              "startingAt": 900,
+              "includes": [
+                "We clean out your drains",
+                "We flush the lines",
+                "We fix leaky seals",
+                "We patch cracks",
+                "We replace small parts if needed",
+                "We come 4 times a year"
+              ],
+              "price": 900,
+              "listPrice": 1260,
+              "deposit": 225,
+              "priceNote": "4 visits · $225 each",
+              "depositLabel": "first visit",
+              "fine": "Pay $225 now for your first visit. Then pay $225 after each of the other 3 visits is done."
+            }
           ]
         }
       }
@@ -86,14 +246,36 @@
   "schedule": {
     "_readme": "Arrival windows customers can pick (Arizona time). workDays: 1 = Monday ... 5 = Friday, 6 = Saturday. jobsPerWindow: how many bookings one window can hold. leadDays: earliest bookable day counted from today. To block a whole day, add an all-day event to the Icon Google Calendar.",
     "timezoneOffset": "-07:00",
-    "workDays": [1, 2, 3, 4, 5],
+    "workDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "jobsPerWindow": 1,
     "leadDays": 2,
     "maxDaysAhead": 90,
     "windows": [
-      { "id": "am1", "label": "8:00–10:00 AM", "start": "08:00", "end": "10:00" },
-      { "id": "am2", "label": "10:00 AM–12:00 PM", "start": "10:00", "end": "12:00" },
-      { "id": "pm1", "label": "1:00–3:00 PM", "start": "13:00", "end": "15:00" }
+      {
+        "id": "am1",
+        "label": "8:00–10:00 AM",
+        "start": "08:00",
+        "end": "10:00"
+      },
+      {
+        "id": "am2",
+        "label": "10:00 AM–12:00 PM",
+        "start": "10:00",
+        "end": "12:00"
+      },
+      {
+        "id": "pm1",
+        "label": "1:00–3:00 PM",
+        "start": "13:00",
+        "end": "15:00"
+      }
     ]
-  }
+  },
+  "_readme_repair": "Repair is one fixed-price call-out per service. price = what the customer pays now, listPrice = the crossed-out regular price. addon = the optional add-on offered right after they pick the repair (its price is half the call-out)."
 }

@@ -1,6 +1,12 @@
 // POST /api/create-booking
 // Body: { service, type, packageId, date, windowId, name, phone, email,
-//         address, notes, marketingConsent, company (spam trap) }
+//         address, notes, marketingConsent, addons (list of add-on ids),
+//         sourceId + verificationToken (Square card token), company (spam trap) }
+//
+// Fixed-price packages (the $99 repair call-out + optional inspection) are
+// charged by card through Square when the Square settings are present: the
+// card is charged after the slot check and before the calendar event, and
+// refunded automatically if the event can't be created.
 //
 // Icon's version of the Kiwi Pools booking backend. Kiwi charged a card
 // first; Icon books the visit without payment (the package price is a
@@ -19,6 +25,7 @@ const { saveLead, readContact, isBot } = require('./_lib/leads');
 const { upsertContact, createDeal } = require('./_lib/hubspot');
 const { sendEmail, wrapEmail, detailsTable, escapeHtml } = require('./_lib/email');
 const { sendLeadWebhook } = require('./_lib/webhook');
+const { squareConfig, chargeCard, refundPayment } = require('./_lib/square');
 
 const ACCENTS = { lighting: '#f28c28', irrigation: '#1aa7ec', drainage: '#19c3b4' };
 
@@ -42,14 +49,41 @@ module.exports = async (req, res) => {
     return;
   }
   if (!process.env.GOOGLE_SERVICE_ACCOUNT_JSON || !process.env.GOOGLE_CALENDAR_ID) {
-    res.status(503).json({ error: 'Online booking isn\'t switched on yet. Please call 480-283-1930 or request an estimate.' });
+    res.status(503).json({ error: 'Online booking isn\'t switched on yet. Please call 480-263-1930 or request an estimate.' });
     return;
   }
 
   const { serviceName, typeName, pkg } = found;
+  // Repair call-outs have a fixed price and can carry an inspection add-on.
+  const wanted = Array.isArray(body.addons) ? body.addons.map(String) : [];
+  const picked = found.addons.filter((a) => wanted.includes(a.id));
+  const addonSum = picked.reduce((n, a) => n + a.price, 0);
+  // Paid online: a fixed price (repair call-out) or a deposit (maintenance).
+  const isDeposit = typeof pkg.deposit === 'number';
+  const base = isDeposit ? pkg.deposit : typeof pkg.price === 'number' ? pkg.price : null;
+  const fixed = base !== null;
+  const total = fixed ? base + addonSum : pkg.startingAt;
+  const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+  const priceLabel = isDeposit && pkg.depositLabel
+    ? `${pkg.depositLabel[0].toUpperCase()}${pkg.depositLabel.slice(1)} (paid now)`
+    : isDeposit
+    ? `Deposit${typeof pkg.price === 'number' ? ` (package ${money(pkg.price)}, ${money(pkg.price - pkg.deposit)} due when the job is done)` : ' (rest due when the job is done)'}`
+    : fixed ? 'Price' : 'Starting price';
+  const priceText = fixed ? money(base) : typeof pkg.startingAt === 'number' ? money(pkg.startingAt) : 'custom quote';
+  const build = found.pkg && body.packageId === 'build' && typeof body.build === 'string'
+    ? body.build.replace(/[^\S\n]+/g, ' ').replace(/[<>]/g, '').slice(0, 2000).trim() : '';
+  const addonText = picked.length ? picked.map((a) => `${a.name} (${money(a.price)})`).join(', ') : 'None';
+  const addonNames = picked.map((a) => a.name).join(' + ');
+  const totalText = fixed ? money(total) : priceText;
   const date = body.date;
   const dateLabel = new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const jobLine = `${serviceName} · ${typeName} · ${pkg.name}`;
+  const takePayment = fixed && squareConfig().enabled;
+  if (takePayment && !body.sourceId) {
+    res.status(400).json({ error: 'Please enter your card details to pay for the visit.' });
+    return;
+  }
+  let payment = null;
 
   try {
     if (!(await isWindowOpen(date, win.id))) {
@@ -57,35 +91,63 @@ module.exports = async (req, res) => {
       return;
     }
 
+    if (takePayment) {
+      try {
+        payment = await chargeCard({
+          sourceId: String(body.sourceId), verificationToken: body.verificationToken ? String(body.verificationToken) : null,
+          amountDollars: total, email: contact.email, referenceId: `${body.service}-${date}`,
+          note: `${jobLine}${addonNames ? ' + ' + addonNames : ''} — ${contact.name}, ${date} ${win.label}`,
+        });
+      } catch (err) {
+        console.error('[create-booking payment]', err.code, err.message);
+        res.status(402).json({ code: 'card_failed', error: err.customerMessage || 'We couldn\'t charge that card.' });
+        return;
+      }
+    }
+    const paidText = payment ? `Paid ${totalText} by card (Square payment ${payment.id})` : fixed ? `Not paid online. Collect ${totalText} on site.` : '';
+
     const { start, end } = windowTimes(date, win);
-    const event = await createCalendarEvent({
+    let event;
+    try {
+      event = await createCalendarEvent({
       summary: `[ICON] ${jobLine} — ${contact.name}`,
       description:
         `Name: ${contact.name}\nPhone: ${contact.phone}\nEmail: ${contact.email}\nAddress: ${contact.address}\n` +
         `Job: ${jobLine}\nArrival window: ${win.label}\n` +
-        `Starting price: ${typeof pkg.startingAt === 'number' ? '$' + pkg.startingAt : 'custom quote'}\n` +
+        `${priceLabel}: ${priceText}\n` +
+        (found.addons.length ? `Add-ons: ${addonText}\n` : '') +
+        (fixed ? `Total: ${totalText}\nPayment: ${paidText}\n` : '') +
+        (build ? `Lighting build (estimate):\n${build}\n` : '') +
         `Notes: ${contact.notes || 'none'}\nMarketing texts/emails OK: ${contact.marketingConsent ? 'Yes' : 'No'}\n` +
         `Agreed to pricing terms + terms of service: Yes (${new Date().toISOString()})`,
       startDateTime: start,
       endDateTime: end,
-    });
+      });
+    } catch (err) {
+      if (payment) {
+        await refundPayment(payment.id, payment.cents, 'Booking could not be saved').catch((e) => console.error('[create-booking refund FAILED]', payment.id, e.message));
+      }
+      throw err;
+    }
 
     const followUps = [
       sendLeadWebhook({
-        type: 'booking', service: body.service, serviceName, jobType: body.type, jobTypeName: typeName,
-        packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt,
+        type: 'booking', build: build || null, service: body.service, serviceName, jobType: body.type, jobTypeName: typeName,
+        packageId: pkg.id, packageName: pkg.name, startingAt: pkg.startingAt, price: fixed ? base : null, deposit: isDeposit,
+        addons: picked.map((a) => ({ name: a.name, price: a.price })), total: fixed ? total : null,
+        paid: !!payment, squarePaymentId: payment ? payment.id : null,
         date, arrivalWindow: win.label, start, end, calendarEventId: event.id,
         termsAccepted: true, ...contact,
       }),
       saveLead({
         Type: 'Booking', Status: 'Scheduled', Name: contact.name, Phone: contact.phone, Email: contact.email,
-        Address: contact.address, Service: serviceName, 'Job type': typeName, Package: pkg.name,
-        Date: date, 'Arrival window': win.label, 'Customer notes': contact.notes,
+        Address: contact.address, Service: serviceName, 'Job type': typeName, Package: pkg.name + (addonNames ? ` + ${addonNames}` : '') + (fixed ? ` (total ${totalText}${payment ? ', paid online' : ', not paid'})` : ''),
+        Date: date, 'Arrival window': win.label, 'Customer notes': (build ? `Lighting build:\n${build}\n\n` : '') + (contact.notes || ''),
         'Marketing OK': contact.marketingConsent ? 'Yes' : 'No', 'Calendar event ID': event.id,
       }),
       (async () => {
         const c = await upsertContact({ ...contact, lifecycleStage: 'opportunity' });
-        await createDeal({ contactId: c && c.id, name: `${jobLine} — ${contact.name}`, amountDollars: pkg.startingAt });
+        await createDeal({ contactId: c && c.id, name: `${jobLine} — ${contact.name}`, amountDollars: total });
       })(),
       sendEmail({
         to: contact.email,
@@ -97,8 +159,13 @@ module.exports = async (req, res) => {
             ['Date', dateLabel],
             ['Arrival window', `${win.label} (Arizona time)`],
             ['Address', contact.address],
-            ['Starting price', typeof pkg.startingAt === 'number' ? `$${pkg.startingAt}` : 'Quoted on site'],
+            ...(fixed
+              ? [[priceLabel, priceText], ...(picked.length ? [['Add-ons', addonText]] : []), [payment ? 'Paid' : 'Total due', totalText]]
+              : [['Starting price', typeof pkg.startingAt === 'number' ? priceText : 'Quoted on site']]),
           ])}
+          ${build ? `<p style="margin:16px 0 4px;font-weight:600;">Lighting build (estimate)</p><p style="margin:0 0 12px;font-size:14px;line-height:1.6;">${escapeHtml(build).replace(/\n/g, '<br>')}</p>` : ''}
+          ${payment && payment.receiptUrl ? `<p style="font-size:14px;"><a href="${escapeHtml(payment.receiptUrl)}" style="color:${ACCENTS[body.service]};">View your receipt</a></p>` : ''}
+          ${pkg.fine ? `<p style="color:#a29d94;font-size:14px;">${escapeHtml(pkg.fine)}</p>` : ''}
           <p style="color:#a29d94;font-size:14px;">We'll call to confirm before we head out. Final pricing depends on what we find on site, and we'll always check with you before doing extra work.</p>
         `, ACCENTS[body.service]),
       }),
@@ -110,18 +177,20 @@ module.exports = async (req, res) => {
           <p style="margin:0 0 8px;font-size:18px;">New online booking</p>
           ${detailsTable([
             ['Name', contact.name], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address],
-            ['Job', jobLine], ['Date', dateLabel], ['Window', win.label], ['Notes', contact.notes],
+            ['Job', jobLine], ...(found.addons.length ? [['Add-ons', addonText]] : []), ...(fixed ? [['Total', totalText], ['Payment', paidText]] : []),
+            ['Date', dateLabel], ['Window', win.label], ['Notes', contact.notes],
             ['Marketing OK', contact.marketingConsent ? 'Yes' : 'No'],
           ])}
+          ${build ? `<p style="margin:16px 0 4px;font-weight:600;">Lighting build (estimate)</p><p style="margin:0 0 12px;font-size:14px;line-height:1.6;">${escapeHtml(build).replace(/\n/g, '<br>')}</p>` : ''}
         `, ACCENTS[body.service]),
       }),
     ];
     const results = await Promise.allSettled(followUps);
     results.forEach((r) => { if (r.status === 'rejected') console.error('[create-booking follow-up]', r.reason && r.reason.message); });
 
-    res.status(200).json({ success: true, eventId: event.id, date, window: win.label });
+    res.status(200).json({ success: true, eventId: event.id, date, window: win.label, paid: !!payment });
   } catch (err) {
     console.error('[create-booking]', err.message);
-    res.status(500).json({ error: 'We couldn\'t save your booking. Please try again or call 480-283-1930.' });
+    res.status(500).json({ error: `We couldn't save your booking${payment ? ', and your card payment has been refunded' : ''}. Please try again or call 480-263-1930.` });
   }
 };
