@@ -450,6 +450,12 @@
          "label": "Brass",
          "price": 300,
          "photo": "assets/lights/sol-pth040-ab.webp"
+        },
+        {
+         "id": "sol-trad-ss",
+         "label": "Stainless",
+         "price": 300,
+         "photo": "assets/lights/sol-trad-ss.webp"
         }
        ]
       },
@@ -496,7 +502,7 @@
        "type": "path",
        "name": "Traditional Path Light, Large",
        "watts": "2.5 W LED",
-       "blurb": "Classic path light with a wide hat. Tap a color to see it.",
+       "blurb": "Classic copper path light with a wide hat.",
        "photo": "assets/lights/sol-trad-cu.webp",
        "options": [
         {
@@ -504,12 +510,6 @@
          "label": "Copper",
          "price": 345,
          "photo": "assets/lights/sol-trad-cu.webp"
-        },
-        {
-         "id": "sol-trad-ss",
-         "label": "Stainless",
-         "price": 300,
-         "photo": "assets/lights/sol-trad-ss.webp"
         }
        ]
       },
