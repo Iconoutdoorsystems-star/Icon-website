@@ -62,19 +62,19 @@
        "name": "Black Diamond Tiki Light",
        "watts": "G4 LED bulb, 2–3 W",
        "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
-       "photo": "assets/lights/bri-tiki-ab.webp",
+       "photo": "assets/lights/bri-tiki-bk.webp",
        "options": [
-        {
-         "id": "bri-tiki-ab",
-         "label": "Brass",
-         "price": 897,
-         "photo": "assets/lights/bri-tiki-ab.webp"
-        },
         {
          "id": "bri-tiki-bk",
          "label": "Black",
          "price": 897,
          "photo": "assets/lights/bri-tiki-bk.webp"
+        },
+        {
+         "id": "bri-tiki-ab",
+         "label": "Brass",
+         "price": 897,
+         "photo": "assets/lights/bri-tiki-ab.webp"
         }
        ]
       },
@@ -84,8 +84,14 @@
        "name": "Yosemite Path Light",
        "watts": "G4 LED bulb, 2–3 W",
        "blurb": "Tall 18 inch solid brass or copper path light. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-br.webp",
+       "photo": "assets/lights/bri-yos-bk.webp",
        "options": [
+        {
+         "id": "bri-yos-bk",
+         "label": "Black",
+         "price": 1332,
+         "photo": "assets/lights/bri-yos-bk.webp"
+        },
         {
          "id": "bri-yos-br",
          "label": "Brass",
@@ -97,12 +103,6 @@
          "label": "Copper",
          "price": 1332,
          "photo": "assets/lights/bri-yos-cu.webp"
-        },
-        {
-         "id": "bri-yos-bk",
-         "label": "Black",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-bk.webp"
         }
        ]
       }
@@ -139,19 +139,19 @@
        "name": "Black Diamond Wall Wash",
        "watts": "3 W LED",
        "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-ww-br.webp",
+       "photo": "assets/lights/bri-bd-ww-bk.webp",
        "options": [
-        {
-         "id": "bri-bd-ww-br",
-         "label": "Brass",
-         "price": 255,
-         "photo": "assets/lights/bri-bd-ww-br.webp"
-        },
         {
          "id": "bri-bd-ww-bk",
          "label": "Black",
          "price": 255,
          "photo": "assets/lights/bri-bd-ww-bk.webp"
+        },
+        {
+         "id": "bri-bd-ww-br",
+         "label": "Brass",
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-br.webp"
         }
        ]
       },
@@ -161,8 +161,14 @@
        "name": "Denali Spotlight",
        "watts": "MR16 LED bulb, 4–7 W",
        "blurb": "Solid brass or copper spotlight for trees and walls. Tap a color to see it.",
-       "photo": "assets/lights/bri-denali-br.webp",
+       "photo": "assets/lights/bri-denali-bk.webp",
        "options": [
+        {
+         "id": "bri-denali-bk",
+         "label": "Black",
+         "price": 1169,
+         "photo": "assets/lights/bri-denali-bk.webp"
+        },
         {
          "id": "bri-denali-br",
          "label": "Brass",
@@ -174,12 +180,6 @@
          "label": "Copper",
          "price": 1169,
          "photo": "assets/lights/bri-denali-cu.webp"
-        },
-        {
-         "id": "bri-denali-bk",
-         "label": "Black",
-         "price": 1169,
-         "photo": "assets/lights/bri-denali-bk.webp"
         }
        ]
       },
@@ -189,8 +189,14 @@
        "name": "Grand Canyon Spotlight",
        "watts": "PAR36 LED bulb, 7–15 W",
        "blurb": "Big, bright spotlight for tall trees and the house front. Tap a color to see it.",
-       "photo": "assets/lights/bri-gc-br.webp",
+       "photo": "assets/lights/bri-gc-bk.webp",
        "options": [
+        {
+         "id": "bri-gc-bk",
+         "label": "Black",
+         "price": 1286,
+         "photo": "assets/lights/bri-gc-bk.webp"
+        },
         {
          "id": "bri-gc-br",
          "label": "Brass",
@@ -202,12 +208,6 @@
          "label": "Copper",
          "price": 1286,
          "photo": "assets/lights/bri-gc-cu.webp"
-        },
-        {
-         "id": "bri-gc-bk",
-         "label": "Black",
-         "price": 1286,
-         "photo": "assets/lights/bri-gc-bk.webp"
         }
        ]
       },
@@ -470,15 +470,6 @@
        "photo": "assets/lights/sol-psh055.webp"
       },
       {
-       "id": "sol-pdo083-tz",
-       "type": "path",
-       "name": "Dome Path Light · Bronze",
-       "watts": "2.5 W LED",
-       "blurb": "Round dome path light in bronze.",
-       "price": 230,
-       "photo": "assets/lights/sol-pdo083-tz.webp"
-      },
-      {
        "id": "sol-pdo083-tb",
        "type": "path",
        "name": "Dome Path Light · Black",
@@ -486,6 +477,15 @@
        "blurb": "Round dome path light in black.",
        "price": 230,
        "photo": "assets/lights/sol-pdo083-tb.webp"
+      },
+      {
+       "id": "sol-pdo083-tz",
+       "type": "path",
+       "name": "Dome Path Light · Bronze",
+       "watts": "2.5 W LED",
+       "blurb": "Round dome path light in bronze.",
+       "price": 230,
+       "photo": "assets/lights/sol-pdo083-tz.webp"
       },
       {
        "id": "sol-pth040-ab",
@@ -538,15 +538,6 @@
      "title": "Bollards",
      "items": [
       {
-       "id": "sol-pbl-ab",
-       "type": "path",
-       "name": "Bollard Light · Brass",
-       "watts": "Built-in LED",
-       "blurb": "16 inch post light that glows all the way around.",
-       "price": 390,
-       "photo": "assets/lights/sol-pbl-ab.webp"
-      },
-      {
        "id": "sol-pbl-tb",
        "type": "path",
        "name": "Bollard Light · Black",
@@ -563,6 +554,15 @@
        "blurb": "16 inch post light in bronze.",
        "price": 390,
        "photo": "assets/lights/sol-pbl-tz.webp"
+      },
+      {
+       "id": "sol-pbl-ab",
+       "type": "path",
+       "name": "Bollard Light · Brass",
+       "watts": "Built-in LED",
+       "blurb": "16 inch post light that glows all the way around.",
+       "price": 390,
+       "photo": "assets/lights/sol-pbl-ab.webp"
       }
      ]
     },
