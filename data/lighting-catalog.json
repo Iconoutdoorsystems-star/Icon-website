@@ -10,95 +10,6 @@
    "tagline": "Solid brass and copper, built to last a lifetime.",
    "lines": [
     {
-     "title": "Design package 1",
-     "items": [
-      {
-       "id": "bri-yos",
-       "type": "path",
-       "name": "Yosemite Path Light",
-       "watts": "G4 LED bulb, 2–3 W",
-       "blurb": "Tall 18 inch solid brass or copper path light. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-bk.webp",
-       "options": [
-        {
-         "id": "bri-yos-bk",
-         "label": "Black",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-bk.webp"
-        },
-        {
-         "id": "bri-yos-br",
-         "label": "Brass",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-br.webp"
-        },
-        {
-         "id": "bri-yos-cu",
-         "label": "Copper",
-         "price": 1332,
-         "photo": "assets/lights/bri-yos-cu.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-denali",
-       "type": "spot",
-       "name": "Denali Spotlight",
-       "watts": "MR16 LED bulb, 4–7 W",
-       "blurb": "Solid brass or copper spotlight for trees and walls. Tap a color to see it.",
-       "photo": "assets/lights/bri-denali-bk.webp",
-       "options": [
-        {
-         "id": "bri-denali-bk",
-         "label": "Black",
-         "price": 1169,
-         "photo": "assets/lights/bri-denali-bk.webp"
-        },
-        {
-         "id": "bri-denali-br",
-         "label": "Brass",
-         "price": 1169,
-         "photo": "assets/lights/bri-denali-br.webp"
-        },
-        {
-         "id": "bri-denali-cu",
-         "label": "Copper",
-         "price": 1169,
-         "photo": "assets/lights/bri-denali-cu.webp"
-        }
-       ]
-      },
-      {
-       "id": "bri-gc",
-       "type": "spot",
-       "name": "Grand Canyon Spotlight",
-       "watts": "PAR36 LED bulb, 7–15 W",
-       "blurb": "Big, bright spotlight for tall trees and the house front. Tap a color to see it.",
-       "photo": "assets/lights/bri-gc-bk.webp",
-       "options": [
-        {
-         "id": "bri-gc-bk",
-         "label": "Black",
-         "price": 1286,
-         "photo": "assets/lights/bri-gc-bk.webp"
-        },
-        {
-         "id": "bri-gc-br",
-         "label": "Brass",
-         "price": 1286,
-         "photo": "assets/lights/bri-gc-br.webp"
-        },
-        {
-         "id": "bri-gc-cu",
-         "label": "Copper",
-         "price": 1286,
-         "photo": "assets/lights/bri-gc-cu.webp"
-        }
-       ]
-      }
-     ]
-    },
-    {
      "title": "Design package 2",
      "items": [
       {
@@ -687,74 +598,25 @@
      "title": "",
      "items": [
       {
-       "id": "bri-tr-x",
+       "id": "sv-tr-x",
        "type": "transformer",
-       "name": "Brilliance Transformer",
-       "photo": "assets/lights/bri-tr-150.webp",
+       "name": "Sunvie Transformer",
+       "photo": "assets/lights/sunvie-transformer.webp",
        "options": [
         {
-         "id": "bri-tr-150",
-         "label": "150 W · about 30 lights",
-         "price": 835,
-         "photo": "assets/lights/bri-tr-150.webp"
+         "id": "sv-tr-200",
+         "label": "200 W · about 40 lights",
+         "price": 420
         },
         {
-         "id": "bri-tr-300",
+         "id": "sv-tr-300",
          "label": "300 W · about 60 lights",
-         "price": 1102,
-         "photo": "assets/lights/bri-tr-300.webp"
+         "price": 600
         },
         {
-         "id": "bri-tr-600",
+         "id": "sv-tr-600",
          "label": "600 W · about 120 lights",
-         "price": 1903,
-         "photo": "assets/lights/bri-tr-600.webp"
-        }
-       ]
-      },
-      {
-       "id": "sol-tr-x",
-       "type": "transformer",
-       "name": "Sollos Transformer",
-       "photo": "assets/lights/sol-tr-150i.webp",
-       "options": [
-        {
-         "id": "sol-tr-150i",
-         "label": "150 W · about 30 lights",
-         "price": 601,
-         "photo": "assets/lights/sol-tr-150i.webp"
-        },
-        {
-         "id": "sol-tr-300",
-         "label": "300 W · about 60 lights",
-         "price": 837,
-         "photo": "assets/lights/sol-tr-300.webp"
-        },
-        {
-         "id": "sol-tr-600",
-         "label": "600 W · about 120 lights",
-         "price": 1566,
-         "photo": "assets/lights/sol-tr-600.webp"
-        }
-       ]
-      },
-      {
-       "id": "lp-tr-x",
-       "type": "transformer",
-       "name": "Landscape Products Transformer",
-       "photo": "assets/lights/lp-tr-150.webp",
-       "options": [
-        {
-         "id": "lp-tr-150",
-         "label": "150 W · about 30 lights",
-         "price": 531,
-         "photo": "assets/lights/lp-tr-150.webp"
-        },
-        {
-         "id": "lp-tr-300",
-         "label": "300 W · about 60 lights",
-         "price": 731,
-         "photo": "assets/lights/lp-tr-300.webp"
+         "price": 960
         }
        ]
       }
@@ -1012,19 +874,10 @@
     "wall"
    ],
    "brands": {
-    "Brilliance": {
-     "bri-tr-150": 150,
-     "bri-tr-300": 300,
-     "bri-tr-600": 600
-    },
-    "Sollos": {
-     "sol-tr-150i": 150,
-     "sol-tr-300": 300,
-     "sol-tr-600": 600
-    },
-    "Landscape Products": {
-     "lp-tr-150": 150,
-     "lp-tr-300": 300
+    "Sunvie": {
+     "sv-tr-200": 200,
+     "sv-tr-300": 300,
+     "sv-tr-600": 600
     }
    },
    "message": "Your {lights} light{s} use about {watts} watts. A transformer should only be filled to 80%, so you need at least {min} watts of transformer. We added {need} watts for you. You can add more if you like."
