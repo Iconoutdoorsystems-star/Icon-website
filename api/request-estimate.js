@@ -16,9 +16,12 @@ const { upsertContact, createDeal } = require('./_lib/hubspot');
 const { sendEmail, wrapEmail, detailsTable, escapeHtml } = require('./_lib/email');
 const { SERVICE_NAMES, TYPE_NAMES } = require('./_lib/catalog');
 const { sendLeadWebhook } = require('./_lib/webhook');
+const { ipOf, allow } = require('./_lib/ratelimit');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
+  // 5 sends per 10 minutes from one visitor is plenty for a real customer.
+  if (!allow('form:' + ipOf(req), 5, 10 * 60 * 1000)) { res.setHeader('Retry-After', '600'); res.status(429).json({ error: 'Too many requests. Please wait a few minutes or call us.' }); return; }
   const body = req.body || {};
   if (isBot(body)) { res.status(200).json({ success: true }); return; }
 

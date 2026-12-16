@@ -19,6 +19,7 @@
 //      email to the customer, and a heads-up email to Icon
 // Steps in 4 can fail without undoing the booking.
 const { findPackage, findWindow } = require('./_lib/catalog');
+const { ipOf, allow } = require('./_lib/ratelimit');
 const { isWindowOpen, windowTimes } = require('./_lib/availability');
 const { createCalendarEvent } = require('./_lib/google');
 const { saveLead, readContact, isBot } = require('./_lib/leads');
@@ -31,6 +32,8 @@ const ACCENTS = { lighting: '#f28c28', irrigation: '#1aa7ec', drainage: '#19c3b4
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
+  // 5 sends per 10 minutes from one visitor is plenty for a real customer.
+  if (!allow('form:' + ipOf(req), 5, 10 * 60 * 1000)) { res.setHeader('Retry-After', '600'); res.status(429).json({ error: 'Too many requests. Please wait a few minutes or call us.' }); return; }
   const body = req.body || {};
 
   if (isBot(body)) { res.status(200).json({ success: true }); return; }
