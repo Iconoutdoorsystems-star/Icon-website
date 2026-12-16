@@ -775,7 +775,9 @@
   "includes": [
    "Your custom lighting design",
    "The lights and parts you picked",
-   "Pro install by our own crew",
+   "Sales tax included",
+   "Labor and pro install by our own crew",
+   "Delivery included",
    "Full clean-up when we're done",
    "Backed by a 2-year limited warranty"
   ]
@@ -802,7 +804,7 @@
   }
  ],
  "autoIncluded": {
-  "_readme": "Shown in the package and checkout from the light count. upTo = only up to that many lights; from = only at that many lights or more; perLight = one per light. price 0 = shown as Included.",
+  "_readme": "Shown in the package and checkout from the light count. per = one qty for every that many lights (26-50 lights = 2); upTo/from = only up to / from that many lights; perLight = one per light. price 0 = shown as Included. Wire and nut price = ceil(material cost x 1.09 x 3.70).",
   "countTypes": [
    "spot",
    "path",
@@ -813,19 +815,14 @@
   "items": [
    {
     "name": "500 ft roll of 10/2 main wire",
-    "upTo": 25,
+    "per": 25,
     "qty": 1,
     "price": 0
    },
    {
     "name": "Pack of 75 wire nuts",
-    "upTo": 25,
+    "per": 25,
     "qty": 1,
-    "price": 0
-   },
-   {
-    "name": "10/2 main wire and wire nuts, measured on site for your yard",
-    "from": 26,
     "price": 0
    },
    {

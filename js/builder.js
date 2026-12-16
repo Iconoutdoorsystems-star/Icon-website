@@ -355,7 +355,7 @@
       const lightsN = Object.keys(qty).reduce((s, id) => s + ((all[id] && ai.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
       if (lightsN) ai.items.forEach((x) => {
         if ((x.upTo && lightsN > x.upTo) || (x.from && lightsN < x.from)) return;
-        const n = x.perLight ? lightsN * x.perLight : (x.qty || 0);
+        const n = x.perLight ? lightsN * x.perLight : x.per ? Math.ceil(lightsN / x.per) * (x.qty || 1) : (x.qty || 0);
         total += n * (x.price || 0);
         lines.push({ id: 'incl-' + x.name, group: '', name: x.name, qty: n, price: x.price || 0, incl: true });
       });
