@@ -63,7 +63,7 @@
   // Photo gallery: hover (or swipe / tap on a phone) to see more photos of one product.
   const hasGal = (it) => Array.isArray(it.gallery) && it.gallery.length > 0; // gallery = extra photos after the main one
   const galAttr = (it) => (hasGal(it) ? ` has-gal" data-gal="${esc(it.gallery.join('|'))}` : '');
-  const galDots = (it) => (hasGal(it) ? `<span class="gal-dots" aria-hidden="true">${[0, ...it.gallery].map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><span class="gal-hint">${it.gallery.length + 1} photos</span>` : '');
+  const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${it.gallery.length + 1} photos</span>` : '');
   const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
   const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
   const swatchCard = (it, group) => {
@@ -430,34 +430,47 @@
   });
 })();
 
-// Gallery viewer for cards with more than one photo. Photo 0 is the main photo (it follows the picked finish).
+// Photos: hover a card photo to see it in a yard; click (or tap) any photo to open it big and flip through them all.
 (() => {
-  const list = (a) => { const img = a.querySelector('img'); if (!Number(a.dataset.gi || 0)) a.dataset.base = img.getAttribute('src'); return [a.dataset.base, ...a.dataset.gal.split('|')]; };
-  const show = (a, i) => {
-    const g = list(a); i = (i + g.length) % g.length;
-    if (Number(a.dataset.gi || 0) === i) return; a.dataset.gi = i;
-    const img = a.querySelector('img'); img.src = g[i]; img.classList.toggle('gal-cover', i > 0);
-    a.querySelectorAll('.gal-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+  let box = null, list = [], at = 0, sx = null;
+  const build = () => {
+    box = document.createElement('div');
+    box.className = 'lb'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Photos');
+    box.innerHTML = '<button type="button" class="lb-x" aria-label="Close">&times;</button><button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button><figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure><button type="button" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button><div class="lb-thumbs"></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('.lb-x') || e.target === box) return close();
+      if (e.target.closest('.lb-prev')) return go(at - 1);
+      if (e.target.closest('.lb-next')) return go(at + 1);
+      const t = e.target.closest('.lb-thumbs button'); if (t) go(Number(t.dataset.i));
+    });
+    box.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1)); });
   };
-  const at = (e) => e.target.closest && e.target.closest('.bld-art.has-gal');
-  document.addEventListener('pointerover', (e) => { const a = at(e); if (a && !a.dataset.pre) { a.dataset.pre = 1; a.dataset.gal.split('|').forEach((u) => { new Image().src = u; }); } });
-  document.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return; const a = at(e); if (!a) return;
-    const n = a.dataset.gal.split('|').length + 1; const r = a.getBoundingClientRect();
-    show(a, Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * n))));
-  });
-  document.addEventListener('pointerout', (e) => { const a = at(e); if (a && e.pointerType === 'mouse' && !a.contains(e.relatedTarget)) show(a, 0); });
-  // Picking a finish swaps the main photo: go back to photo 0 so the new finish shows.
+  const go = (i) => {
+    at = (i + list.length) % list.length;
+    const img = box.querySelector('.lb-img'); img.src = list[at];
+    box.querySelector('.lb-cap').textContent = list.length > 1 ? `${at + 1} / ${list.length}` : '';
+    box.querySelectorAll('.lb-thumbs button').forEach((t, k) => t.classList.toggle('on', k === at));
+  };
+  const open = (art) => {
+    if (!box) build();
+    const main = art.querySelector('img:not(.gal-hover)'); if (!main) return;
+    list = [main.getAttribute('src'), ...(art.dataset.gal ? art.dataset.gal.split('|') : [])];
+    box.querySelector('.lb-img').alt = main.alt || '';
+    box.querySelector('.lb-thumbs').innerHTML = list.length > 1 ? list.map((u, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${u}" alt=""></button>`).join('') : '';
+    box.classList.toggle('lb-one', list.length < 2);
+    box.hidden = false; document.documentElement.classList.add('lb-open');
+    go(art.dataset.gal && art.matches(':hover') && matchMedia('(hover:hover)').matches ? 1 : 0);
+    box.querySelector('.lb-x').focus();
+  };
+  const close = () => { box.hidden = true; document.documentElement.classList.remove('lb-open'); };
   document.addEventListener('click', (e) => {
-    const sw = e.target.closest && e.target.closest('.sw'); if (!sw) return;
-    const a = sw.closest('.bld-item') && sw.closest('.bld-item').querySelector('.bld-art.has-gal'); if (!a) return;
-    a.dataset.gi = 0; a.querySelector('img').classList.remove('gal-cover');
-    a.querySelectorAll('.gal-dots i').forEach((d, k) => d.classList.toggle('on', k === 0));
-  }, true);
-  let sx = null;
-  document.addEventListener('touchstart', (e) => { sx = at(e) ? e.touches[0].clientX : null; }, { passive: true });
-  document.addEventListener('touchend', (e) => {
-    const a = at(e); if (!a || sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
-    show(a, Number(a.dataset.gi || 0) + (dx > 30 ? -1 : 1));
+    const art = e.target.closest && e.target.closest('.bld-art.has-photo'); if (art) open(art);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!box || box.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(at + 1); else if (e.key === 'ArrowLeft') go(at - 1);
   });
 })();
