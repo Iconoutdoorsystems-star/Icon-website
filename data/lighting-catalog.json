@@ -835,7 +835,7 @@
       1
      ],
      [
-      "Small pack of wire nuts",
+      "25 pack of wire nuts",
       2
      ]
     ]
@@ -856,7 +856,7 @@
    },
    {
     "upTo": 35,
-    "allowance": 3351,
+    "allowance": 3122,
     "parts": [
      [
       "500 ft roll of 10/2 wire",
@@ -868,13 +868,17 @@
      ],
      [
       "100 pack of wire nuts",
-      2
+      1
+     ],
+     [
+      "25 pack of wire nuts",
+      1
      ]
     ]
    },
    {
     "upTo": 45,
-    "allowance": 4004,
+    "allowance": 3862,
     "parts": [
      [
       "500 ft roll of 10/2 wire",
@@ -886,6 +890,10 @@
      ],
      [
       "100 pack of wire nuts",
+      1
+     ],
+     [
+      "25 pack of wire nuts",
       2
      ]
     ]
