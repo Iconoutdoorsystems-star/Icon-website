@@ -349,22 +349,34 @@
       total += n * it.price; items += n;
       lines.push({ id, group: it.group, name: it.name, qty: n, price: it.price });
     });
-    // Auto-included parts (wire, wire nuts, bulbs, stakes) from the light count.
+    // Wire + wire nuts: one job allowance picked by the total light count, already
+    // taxed and marked up. It is spread over the lights (floor(A/N) each, +$1 to the
+    // first A mod N lights in list order), so each light line shows its installed cost.
     const ai = cat.autoIncluded;
     if (ai) {
-      const lightsN = Object.keys(qty).reduce((s, id) => s + ((all[id] && ai.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
-      if (lightsN) ai.items.forEach((x) => {
-        if ((x.upTo && lightsN > x.upTo) || (x.from && lightsN < x.from)) return;
-        const n = x.perLight ? lightsN * x.perLight : x.per ? Math.ceil(lightsN / x.per) * (x.qty || 1) : (x.qty || 0);
-        total += n * (x.price || 0);
-        lines.push({ id: 'incl-' + x.name, group: '', name: x.name, qty: n, price: x.price || 0, incl: true });
-      });
+      const isLight = (id) => all[id] && ai.countTypes.includes(all[id].type);
+      const lightsN = lines.reduce((s, l) => s + (isLight(l.id) ? l.qty : 0), 0);
+      const tier = lightsN && lightsN <= (ai.customOver || Infinity) ? (ai.wireTiers || []).find((t) => lightsN <= t.upTo) : null;
+      if (tier) {
+        const q = Math.floor(tier.allowance / lightsN); const r = tier.allowance % lightsN; let i = 0;
+        lines.forEach((l) => {
+          if (!isLight(l.id)) return;
+          const extra = Math.max(0, Math.min(l.qty, r - i));
+          l.lineTotal = l.qty * (l.price + q) + extra; l.price = l.lineTotal / l.qty; i += l.qty;
+        });
+        total += tier.allowance;
+      }
+      const inc = [];
+      if (tier) tier.parts.forEach(([name, n]) => inc.push({ name, qty: n }));
+      else if (lightsN) inc.push({ name: ai.customText || 'Wire and wire nuts, priced on site', qty: 0, tag: 'On site' });
+      if (lightsN) (ai.items || []).forEach((x) => inc.push({ name: x.name, qty: x.perLight ? lightsN * x.perLight : (x.qty || 0) }));
+      inc.forEach((x) => lines.push({ id: 'incl-' + x.name, group: '', name: x.name, qty: x.qty, price: 0, incl: true, tag: x.tag }));
     }
     const was = wasOf(total);
     bar.total.textContent = money(total);
     bar.was.textContent = items ? money(was) : '';
     $('myPkg').hidden = !items;
-    const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.incl && !l.price ? 'Included' : money(l.qty * l.price)}</span></li>`;
+    const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
     $('myPkgItems').innerHTML = lines.filter((l) => !l.incl).map(lineHtml).join('') +
       (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');

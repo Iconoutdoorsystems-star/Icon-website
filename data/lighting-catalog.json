@@ -804,7 +804,7 @@
   }
  ],
  "autoIncluded": {
-  "_readme": "Shown in the package and checkout from the light count. per = one qty for every that many lights (26-50 lights = 2); upTo/from = only up to / from that many lights; perLight = one per light. price 0 = shown as Included. Wire and nut price = ceil(material cost x 1.09 x 3.70).",
+  "_readme": "Wire and wire nuts: one job allowance picked by total light count N (all brands, transformers not counted). Allowance is already taxed (9%), marked up (x3.70) and rounded. It is split over the lights: floor(A/N) each, +$1 to the first A mod N lights. Over 'customOver' lights = priced on site. Listed parts show as Included. items: perLight = one per light, price 0 = Included.",
   "countTypes": [
    "spot",
    "path",
@@ -813,18 +813,6 @@
    "wall"
   ],
   "items": [
-   {
-    "name": "500 ft roll of 10/2 main wire",
-    "per": 25,
-    "qty": 1,
-    "price": 0
-   },
-   {
-    "name": "Pack of 75 wire nuts",
-    "per": 25,
-    "qty": 1,
-    "price": 0
-   },
    {
     "name": "Bulb and lens",
     "perLight": 1,
@@ -835,6 +823,102 @@
     "perLight": 1,
     "price": 0
    }
-  ]
+  ],
+  "customOver": 75,
+  "wireTiers": [
+   {
+    "upTo": 10,
+    "allowance": 1481,
+    "parts": [
+     [
+      "500 ft roll of 12/2 wire",
+      1
+     ],
+     [
+      "Small pack of wire nuts",
+      2
+     ]
+    ]
+   },
+   {
+    "upTo": 25,
+    "allowance": 2382,
+    "parts": [
+     [
+      "500 ft roll of 10/2 wire",
+      1
+     ],
+     [
+      "100 pack of wire nuts",
+      1
+     ]
+    ]
+   },
+   {
+    "upTo": 35,
+    "allowance": 3351,
+    "parts": [
+     [
+      "500 ft roll of 10/2 wire",
+      1
+     ],
+     [
+      "250 ft roll of 12/2 wire",
+      1
+     ],
+     [
+      "100 pack of wire nuts",
+      2
+     ]
+    ]
+   },
+   {
+    "upTo": 45,
+    "allowance": 4004,
+    "parts": [
+     [
+      "500 ft roll of 10/2 wire",
+      1
+     ],
+     [
+      "500 ft roll of 12/2 wire",
+      1
+     ],
+     [
+      "100 pack of wire nuts",
+      2
+     ]
+    ]
+   },
+   {
+    "upTo": 50,
+    "allowance": 4763,
+    "parts": [
+     [
+      "500 ft roll of 10/2 wire",
+      2
+     ],
+     [
+      "100 pack of wire nuts",
+      2
+     ]
+    ]
+   },
+   {
+    "upTo": 75,
+    "allowance": 7144,
+    "parts": [
+     [
+      "500 ft roll of 10/2 wire",
+      3
+     ],
+     [
+      "100 pack of wire nuts",
+      3
+     ]
+    ]
+   }
+  ],
+  "customText": "Wire and wire nuts for over 75 lights, priced on site"
  }
 }
