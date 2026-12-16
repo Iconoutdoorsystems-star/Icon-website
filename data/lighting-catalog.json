@@ -804,7 +804,7 @@
   }
  ],
  "autoIncluded": {
-  "_readme": "Wire and wire nuts: flat $792 per job for 1-30 lights (10/2 500 ft spool $707 = $511 + 9% tax + $150, rounded up; 100-pack wire nuts $85). Light count = all brands, transformers not counted. Spread over the lights: floor(A/N) each, +$1 to the first A mod N lights. Over customOver (31+) lights: no automatic price, show customText.",
+  "_readme": "Wire and wire nuts: one allowance per job by light count N (all brands, transformers not counted): 1-7 = $195 (100 ft 12/2 $150 + 25-pack $45), 8-15 = $390 (250 ft 12/2 $325 + 50-pack $65), 16-30 = $792 (500 ft 10/2 $707 + 100-pack $85). Final prices, no more tax or markup. Spread over the lights: floor(A/N) each, +$1 to the first A mod N lights. 31+ lights: no automatic price, show customText.",
   "countTypes": [
    "spot",
    "path",
@@ -826,6 +826,34 @@
   ],
   "customOver": 30,
   "wireTiers": [
+   {
+    "upTo": 7,
+    "allowance": 195,
+    "parts": [
+     [
+      "100 ft roll of 12/2 wire · Direct Burial UF, 100% copper (CU), weather rated IP65",
+      1
+     ],
+     [
+      "25 pack of wire nuts · Weatherproof R3 gel-filled UF nuts",
+      1
+     ]
+    ]
+   },
+   {
+    "upTo": 15,
+    "allowance": 390,
+    "parts": [
+     [
+      "250 ft roll of 12/2 wire · Direct Burial UF, 100% copper (CU), weather rated IP65",
+      1
+     ],
+     [
+      "50 pack of wire nuts · Weatherproof R3 gel-filled UF nuts",
+      1
+     ]
+    ]
+   },
    {
     "upTo": 30,
     "allowance": 792,
