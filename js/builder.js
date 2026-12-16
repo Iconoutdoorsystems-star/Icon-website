@@ -352,12 +352,19 @@
     t.querySelector('.bld-toast-ok').focus({ preventScroll: true });
   }
 
+  // "Use my current transformer": the client keeps the one they have, so every
+  // transformer line comes off the price. The crossed-out price stays the same.
+  const ownKey = 'iconOwnTr-' + service;
+  let ownTr = sessionStorage.getItem(ownKey) === '1';
   function update() {
-    let custom = false; let special = false; let total = 0; let items = 0; const lines = [];
+    let custom = false; let special = false; let total = 0; let items = 0; let trOff = 0; const lines = [];
     Object.keys(qty).forEach((id) => {
       const n = qty[id]; const it = all[id];
       if (!n || !it) return;
-      total += n * it.price; items += n; if (it.special) special = true;
+      total += n * it.price; if (it.special) special = true;
+      if (it.type === 'transformer') trOff += n * it.price;
+      if (ownTr && it.type === 'transformer') return;
+      items += n;
       lines.push({ id, group: it.group, name: it.name, qty: n, price: it.price });
     });
     // Wire + wire nuts: one job allowance picked by the total light count, already
@@ -386,10 +393,18 @@
     if (special) custom = true;
     total = Math.round(total * 100) / 100;
     const was = custom ? 0 : wasOf(total);
+    if (ownTr && items) {
+      total = Math.round((total - trOff) * 100) / 100;
+      lines.push({ id: 'own-tr', group: '', name: 'Your current transformer', qty: 0, price: 0, incl: true, tag: 'You keep it' });
+    }
+    const ownBtn = $('ownTr');
+    if (ownBtn) { ownBtn.classList.toggle('is-on', ownTr); ownBtn.setAttribute('aria-pressed', String(ownTr)); ownBtn.textContent = ownTr ? '✓ Using my current transformer' : 'Use my current transformer'; }
+    sessionStorage.setItem(ownKey, ownTr ? '1' : '0');
     const callMsg = (ai && ai.customText) || 'Call to confirm custom pricing';
     if (custom) lines.forEach((l) => { l.noPrice = true; });
     bar.total.textContent = custom ? callMsg : money(total); bar.total.classList.toggle('is-call', custom);
     bar.was.textContent = items && !custom ? money(was) : '';
+    $('buildOffer').hidden = !(items && !custom); $('myPkgOffer').hidden = custom;
     $('myPkg').hidden = !items;
     const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.noPrice ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
@@ -403,7 +418,7 @@
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
     bar.see.classList.toggle('is-off', !items);
     sessionStorage.setItem(qtyKey, JSON.stringify(qty));
-    sessionStorage.setItem('iconBuild', JSON.stringify({ service, lines, total: custom ? null : total, was, custom, message: custom ? callMsg : '' }));
+    sessionStorage.setItem('iconBuild', JSON.stringify({ service, lines, total: custom ? null : total, was, custom, ownTransformer: ownTr, message: custom ? callMsg : '' }));
   }
 
   root.addEventListener('click', (e) => {
@@ -457,6 +472,7 @@
     root.querySelectorAll('.bld-size.has-qty').forEach((b) => b.classList.remove('has-qty'));
     update();
   });
+  $('ownTr').addEventListener('click', () => { ownTr = !ownTr; update(); });
   bar.see.addEventListener('click', () => {
     if (bar.see.getAttribute('aria-disabled') === 'true') return;
     $('myPkg').scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219d">
+<link rel="stylesheet" href="css/style.css?v=20261219e">
 <script src="js/site.js" defer></script>
-<script src="js/builder.js?v=20261219d" defer></script>
+<script src="js/builder.js?v=20261219e" defer></script>
 <script src="js/terms-modal.js" defer></script>
 </head>
 <body data-page="builder" data-service="lighting">
@@ -50,8 +50,10 @@
           <ul class="my-pkg-list checks" id="myPkgIncludes"></ul>
         </div>
       </div>
+      <p class="my-pkg-offer" id="myPkgOffer">Limited time offer</p>
       <p class="my-pkg-price"><s class="pkg-was" id="myPkgWas"></s> <strong id="myPkgNow"></strong></p>
       <p class="my-pkg-save" id="myPkgSave"></p>
+      <p class="my-pkg-own"><button class="own-tr-btn" type="button" id="ownTr" aria-pressed="false">Use my current transformer</button></p>
       <a class="btn btn-solid my-pkg-btn" id="buildBook" href="schedule.html?service=lighting&amp;type=install&amp;package=build" data-terms="Lighting · New installation · Custom lighting package">Select package</a>
     </section>
     <p class="center note" id="builderNote" style="margin-top:28px;"></p>
@@ -63,7 +65,7 @@
   <div class="wrap build-bar-in">
     <div>
       <p class="build-count" id="buildCount">Nothing picked yet</p>
-      <p class="build-total"><span>Your estimate</span> <s class="build-was" id="buildWas"></s> <strong id="buildTotal">$0</strong></p>
+      <p class="build-total"><span>Your estimate</span> <em class="build-offer" id="buildOffer" hidden>Limited time offer</em> <s class="build-was" id="buildWas"></s> <strong id="buildTotal">$0</strong></p>
     </div>
     <div class="build-actions">
       <button class="btn btn-quiet" type="button" id="buildClear">Clear</button>

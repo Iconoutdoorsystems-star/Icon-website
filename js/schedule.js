@@ -172,7 +172,7 @@
     if (b) {
       el.innerHTML = b.lines.map((l) => `<div><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? `<small>${esc(l.group)}</small>` : ''}</span><span>${b.custom ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></div>`).join('') +
         (b.custom ? `<div class="cart-total"><span>${esc(b.message || 'Call to confirm custom pricing')}</span><span></span></div><a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>` : '') +
-        (b.custom ? '' : (b.was > b.total ? `<div class="cart-was"><span>Original price</span><s>${money(b.was)}</s></div>` : '') +
+        (b.custom ? '' : (b.was > b.total ? `<div class="cart-was"><span>Limited time offer</span><s>${money(b.was)}</s></div>` : '') +
         `<div class="cart-total"><span>Your price</span><span>${money(b.total)}</span></div>` +
         `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`);
       el.hidden = false; return;
