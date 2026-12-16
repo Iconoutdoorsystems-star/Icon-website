@@ -63,7 +63,11 @@
   // Photo gallery: hover (or swipe / tap on a phone) to see more photos of one product.
   const hasGal = (it) => Array.isArray(it.gallery) && it.gallery.length > 0; // gallery = extra photos after the main one
   const galAttr = (it) => (hasGal(it) ? ` has-gal" data-gal="${esc(it.gallery.join('|'))}` : '');
-  const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${it.gallery.length + 1} photos</span>` : '');
+  // Every color and size photo of one product, so the photo viewer can click through all colors.
+  const colorPics = (it) => [...new Set([it.photo, ...it.options.flatMap((o) => [o.photo, ...(Array.isArray(o.sizes) ? o.sizes.map((z) => z.photo) : [])])].filter(Boolean))];
+  const picsAttr = (it) => { const l = colorPics(it); return l.length > 1 ? ` data-pics="${esc(l.join('|'))}"` : ''; };
+  const photoCount = (it) => new Set([...colorPics(it), ...(it.gallery || [])]).size;
+  const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${photoCount(it)} photos</span>` : '');
   const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
   const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
   const swatchCard = (it, group) => {
@@ -81,7 +85,7 @@
     const pic = cur.photo || it.photo;
     const n = qty[cur.id] || 0;
     return `<article class="bld-item bld-item-opts bld-item-sw${any ? ' on' : ''}" data-item="${esc(it.id)}">
-      <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}</div>
+      <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}</div>
       <p class="bld-name">${esc(it.name)}</p>
       <div class="bld-sws" role="radiogroup" aria-label="Pick a finish">${list.map((x, i) => { const q = has(x); return `<button type="button" class="sw ${x.finish ? 'sw-' + x.finish : 'sw-txt'}${i === oi ? ' is-on' : ''}" role="radio" aria-checked="${i === oi}" data-sw="${i}" data-ids="${x.choices.map((z) => z.id).join(' ')}" title="${esc(x.label)}" aria-label="${esc(x.label)}">${x.finish ? '' : esc(x.label)}<b class="sw-q"${q ? '' : ' hidden'}>${q}</b></button>`; }).join('')}</div>
       <div class="bld-opt bld-pick${n ? ' on' : ''}${oi < 0 ? ' is-off' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${oi < 0 ? '' : sizesHtml(o, cur)}<span class="bld-opt-p">${money(cur.price)}</span>${stepper(it.name, n)}${(it.included ?? cat.included) ? `<span class="bld-incl">${esc(it.included ?? cat.included)}</span>` : ''}</div>
@@ -139,7 +143,7 @@
       .reduce((a, o) => a || (o.photo && o.q ? o : null), null) || (() => { const o = it.options.find((x) => x.photo || x.sizes); return o && (o.sizes ? { id: o.sizes[0].id, photo: o.sizes[0].photo || o.photo } : o); })();
     const pic = shown ? shown.photo : it.photo;
     const out = `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
-      <div class="bld-art${pic ? ' has-photo' : ''}">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
+      <div class="bld-art${pic ? ' has-photo' : ''}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}</div>
       <p class="bld-name">${esc(it.name)}</p>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
@@ -457,12 +461,13 @@
   const open = (art) => {
     if (!box) build();
     const main = art.querySelector('img:not(.gal-hover)'); if (!main) return;
-    list = [main.getAttribute('src'), ...(art.dataset.gal ? art.dataset.gal.split('|') : [])];
+    const gal = art.dataset.gal ? art.dataset.gal.split('|') : [];
+    list = [...new Set([main.getAttribute('src'), ...(art.dataset.pics ? art.dataset.pics.split('|') : []), ...gal])];
     box.querySelector('.lb-img').alt = main.alt || '';
     box.querySelector('.lb-thumbs').innerHTML = list.length > 1 ? list.map((u, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${u}" alt=""></button>`).join('') : '';
     box.classList.toggle('lb-one', list.length < 2);
     box.hidden = false; document.documentElement.classList.add('lb-open');
-    go(art.dataset.gal && art.matches(':hover') && matchMedia('(hover:hover)').matches ? 1 : 0);
+    go(gal.length && art.matches(':hover') && matchMedia('(hover:hover)').matches ? Math.max(0, list.indexOf(gal[0])) : 0);
     box.querySelector('.lb-x').focus();
   };
   const close = () => { box.hidden = true; document.documentElement.classList.remove('lb-open'); };
