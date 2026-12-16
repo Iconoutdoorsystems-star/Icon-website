@@ -665,28 +665,23 @@
        "photo": "assets/lights/svt2-main.webp",
        "options": [
         {
-         "id": "sv-tr-100",
-         "label": "100 W · about 20 lights",
-         "price": 337.19
-        },
-        {
          "id": "sv-tr-120",
-         "label": "120 W · about 24 lights",
+         "label": "120 W · single zone · about 24 lights",
          "price": 358.99
         },
         {
          "id": "sv-tr-200",
-         "label": "200 W · 3-zone controller · about 40 lights",
+         "label": "200 W · 3-zone · about 40 lights",
          "price": 467.99
         },
         {
          "id": "sv-tr-300",
-         "label": "300 W · about 60 lights",
+         "label": "300 W · 3-zone · about 60 lights",
          "price": 522.49
         },
         {
          "id": "sv-tr-600",
-         "label": "600 W · about 120 lights",
+         "label": "600 W · 3-zone · about 120 lights",
          "price": 706.71
         }
        ],
@@ -695,8 +690,7 @@
         "assets/lights/svt2-wall.webp",
         "assets/lights/svt2-rain.webp",
         "assets/lights/svt2-app.webp",
-        "assets/lights/svt3-small.webp",
-        "assets/lights/svt3-digital.webp"
+        "assets/lights/svt4-120-1zone.webp"
        ]
       },
       {
@@ -793,7 +787,6 @@
    ],
    "brands": {
     "ICON": {
-     "sv-tr-100": 100,
      "sv-tr-120": 120,
      "sv-tr-200": 200,
      "sv-tr-300": 300,
