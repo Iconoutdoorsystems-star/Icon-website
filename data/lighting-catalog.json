@@ -36,7 +36,8 @@
        "gallery": [
         "assets/lights/bri-bd-pl-scene1.webp",
         "assets/lights/bri-bd-pl-scene2.webp",
-        "assets/lights/bri-bd-pl-scene3.webp"
+        "assets/lights/bri-bd-pl-scene3.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       },
       {
@@ -61,7 +62,8 @@
         }
        ],
        "gallery": [
-        "assets/lights/bri-bd-dl-scene.webp"
+        "assets/lights/bri-bd-dl-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       },
       {
@@ -89,7 +91,8 @@
         "assets/lights/well-yard1.webp",
         "assets/lights/bri-yos-wella-scene.webp",
         "assets/lights/well-yard2.webp",
-        "assets/lights/bri-yos-well-scene.webp"
+        "assets/lights/bri-yos-well-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       }
      ]
@@ -120,7 +123,8 @@
        ],
        "gallery": [
         "assets/lights/bri-bd-mpl-scene1.webp",
-        "assets/lights/bri-bd-mpl-scene2.webp"
+        "assets/lights/bri-bd-mpl-scene2.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       },
       {
@@ -145,7 +149,8 @@
         }
        ],
        "gallery": [
-        "assets/lights/bri-bd-ww-scene.webp"
+        "assets/lights/bri-bd-ww-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       },
       {
@@ -172,7 +177,8 @@
        "gallery": [
         "assets/lights/well-yard1.webp",
         "assets/lights/well-yard2.webp",
-        "assets/lights/bri-yos-well-scene.webp"
+        "assets/lights/bri-yos-well-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       }
      ]
@@ -205,7 +211,8 @@
         "assets/lights/bri-tiki-g3.webp",
         "assets/lights/bri-tiki-g4.webp",
         "assets/lights/bri-tiki-g1.webp",
-        "assets/lights/bri-tiki-g2.webp"
+        "assets/lights/bri-tiki-g2.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       },
       {
@@ -224,7 +231,8 @@
         }
        ],
        "gallery": [
-        "assets/lights/bri-bd-down-scene.webp"
+        "assets/lights/bri-bd-down-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       },
       {
@@ -252,7 +260,8 @@
         "assets/lights/well-yard1.webp",
         "assets/lights/bri-yos-wellg-scene.webp",
         "assets/lights/well-yard2.webp",
-        "assets/lights/bri-yos-well-scene.webp"
+        "assets/lights/bri-yos-well-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
        ]
       }
      ]
