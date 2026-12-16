@@ -321,12 +321,6 @@
          "label": "Copper",
          "price": 330,
          "photo": "assets/lights/sol-up-cu.webp"
-        },
-        {
-         "id": "sol-bcb067-ss",
-         "label": "Stainless",
-         "price": 336,
-         "photo": "assets/lights/sol-up-ss.webp"
         }
        ],
        "gallery": [
@@ -337,9 +331,7 @@
         "assets/lights/sol-up-ab-dusk.webp",
         "assets/lights/sol-up-ab-day.webp",
         "assets/lights/sol-up-cu-dusk.webp",
-        "assets/lights/sol-up-cu-day.webp",
-        "assets/lights/sol-up-ss-dusk.webp",
-        "assets/lights/sol-up-ss-day.webp"
+        "assets/lights/sol-up-cu-day.webp"
        ]
       },
       {
@@ -373,12 +365,6 @@
          "label": "Copper",
          "price": 345,
          "photo": "assets/lights/sol-tp-cu.webp"
-        },
-        {
-         "id": "sol-trad-ss",
-         "label": "Stainless",
-         "price": 300,
-         "photo": "assets/lights/sol-tp-ss.webp"
         }
        ],
        "gallery": [
@@ -389,9 +375,7 @@
         "assets/lights/sol-tp-ab-dusk.webp",
         "assets/lights/sol-tp-ab-day.webp",
         "assets/lights/sol-tp-cu-dusk.webp",
-        "assets/lights/sol-tp-cu-day.webp",
-        "assets/lights/sol-tp-ss-dusk.webp",
-        "assets/lights/sol-tp-ss-day.webp"
+        "assets/lights/sol-tp-cu-day.webp"
        ]
       },
       {
