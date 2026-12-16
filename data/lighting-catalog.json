@@ -54,6 +54,9 @@
          "price": 314,
          "photo": "assets/lights/bri-bd-dl-bz.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-bd-dl-scene.webp"
        ]
       },
       {
@@ -190,6 +193,9 @@
          "price": 447,
          "photo": "assets/lights/bri-bd-down.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-bd-down-scene.webp"
        ]
       },
       {
@@ -674,7 +680,6 @@
       }
      ],
      "gallery": [
-      "assets/lights/kings-bistro-1.webp",
       "assets/lights/kings-bistro-2.webp",
       "assets/lights/kings-bistro-3.webp",
       "assets/lights/kings-bistro-4.webp",

@@ -61,9 +61,9 @@
   const FINISHES = ['black', 'bronze', 'brass', 'copper', 'stainless', 'nickel', 'gray', 'white'];
   const finishOf = (label) => { const f = String(label).toLowerCase().split(/[ ,]/)[0]; return FINISHES.includes(f) ? f : ''; };
   // Photo gallery: hover (or swipe / tap on a phone) to see more photos of one product.
-  const hasGal = (it) => Array.isArray(it.gallery) && it.gallery.length > 1;
+  const hasGal = (it) => Array.isArray(it.gallery) && it.gallery.length > 0; // gallery = extra photos after the main one
   const galAttr = (it) => (hasGal(it) ? ` has-gal" data-gal="${esc(it.gallery.join('|'))}` : '');
-  const galDots = (it) => (hasGal(it) ? `<span class="gal-dots" aria-hidden="true">${it.gallery.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><span class="gal-hint">${it.gallery.length} photos</span>` : '');
+  const galDots = (it) => (hasGal(it) ? `<span class="gal-dots" aria-hidden="true">${[0, ...it.gallery].map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><span class="gal-hint">${it.gallery.length + 1} photos</span>` : '');
   const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
   const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
   const swatchCard = (it, group) => {
@@ -430,22 +430,30 @@
   });
 })();
 
-// Gallery viewer for cards with more than one photo.
+// Gallery viewer for cards with more than one photo. Photo 0 is the main photo (it follows the picked finish).
 (() => {
-  const list = (a) => a.dataset.gal.split('|');
+  const list = (a) => { const img = a.querySelector('img'); if (!Number(a.dataset.gi || 0)) a.dataset.base = img.getAttribute('src'); return [a.dataset.base, ...a.dataset.gal.split('|')]; };
   const show = (a, i) => {
     const g = list(a); i = (i + g.length) % g.length;
-    if (a.dataset.gi == i) return; a.dataset.gi = i;
+    if (Number(a.dataset.gi || 0) === i) return; a.dataset.gi = i;
     const img = a.querySelector('img'); img.src = g[i]; img.classList.toggle('gal-cover', i > 0);
     a.querySelectorAll('.gal-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
   };
   const at = (e) => e.target.closest && e.target.closest('.bld-art.has-gal');
-  document.addEventListener('pointerover', (e) => { const a = at(e); if (a && !a.dataset.pre) { a.dataset.pre = 1; list(a).forEach((u) => { new Image().src = u; }); } });
+  document.addEventListener('pointerover', (e) => { const a = at(e); if (a && !a.dataset.pre) { a.dataset.pre = 1; a.dataset.gal.split('|').forEach((u) => { new Image().src = u; }); } });
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return; const a = at(e); if (!a) return;
-    const r = a.getBoundingClientRect(); show(a, Math.min(list(a).length - 1, Math.floor(((e.clientX - r.left) / r.width) * list(a).length)));
+    const n = a.dataset.gal.split('|').length + 1; const r = a.getBoundingClientRect();
+    show(a, Math.min(n - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * n))));
   });
   document.addEventListener('pointerout', (e) => { const a = at(e); if (a && e.pointerType === 'mouse' && !a.contains(e.relatedTarget)) show(a, 0); });
+  // Picking a finish swaps the main photo: go back to photo 0 so the new finish shows.
+  document.addEventListener('click', (e) => {
+    const sw = e.target.closest && e.target.closest('.sw'); if (!sw) return;
+    const a = sw.closest('.bld-item') && sw.closest('.bld-item').querySelector('.bld-art.has-gal'); if (!a) return;
+    a.dataset.gi = 0; a.querySelector('img').classList.remove('gal-cover');
+    a.querySelectorAll('.gal-dots i').forEach((d, k) => d.classList.toggle('on', k === 0));
+  }, true);
   let sx = null;
   document.addEventListener('touchstart', (e) => { sx = at(e) ? e.touches[0].clientX : null; }, { passive: true });
   document.addEventListener('touchend', (e) => {
