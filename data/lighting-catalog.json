@@ -370,13 +370,13 @@
         {
          "id": "sol-trad-cu-x",
          "label": "Copper",
-         "photo": "assets/lights/sol-trad-cu-sm.webp",
+         "photo": "assets/lights/sol-trad-cu-sm2.webp",
          "sizes": [
           {
            "id": "sol-trad-cu-sm",
            "label": "Small",
            "price": 345,
-           "photo": "assets/lights/sol-trad-cu-sm.webp"
+           "photo": "assets/lights/sol-trad-cu-sm2.webp"
           },
           {
            "id": "sol-trad-cu",
