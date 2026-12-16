@@ -333,50 +333,50 @@
        "name": "Traditional Path Light",
        "watts": "2.5 W LED",
        "blurb": "Path light. Pick a color. Tap one to see it.",
-       "photo": "assets/lights/sol-trad-bk-sm2.webp",
+       "photo": "assets/lights/sol-tp-bl.webp",
        "options": [
         {
          "id": "sol-trad-bk-sm",
          "label": "Black",
          "price": 197,
-         "photo": "assets/lights/sol-trad-bk-sm2.webp"
+         "photo": "assets/lights/sol-tp-bl.webp"
         },
         {
          "id": "sol-psh040",
          "label": "Bronze",
          "price": 197,
-         "photo": "assets/lights/sol-psh040b.webp"
+         "photo": "assets/lights/sol-tp-br.webp"
         },
         {
          "id": "sol-pth040-ab",
          "label": "Brass",
          "price": 300,
-         "photo": "assets/lights/sol-pth040-ab2.webp"
+         "photo": "assets/lights/sol-tp-br.webp"
         },
         {
          "id": "sol-trad-cu-sm",
          "label": "Copper",
          "price": 345,
-         "photo": "assets/lights/sol-trad-cu-sm2.webp"
+         "photo": "assets/lights/sol-tp-co.webp"
         },
         {
          "id": "sol-trad-ss",
          "label": "Stainless",
          "price": 300,
-         "photo": "assets/lights/sol-trad-ss2.webp"
+         "photo": "assets/lights/sol-tp-st.webp"
         }
        ],
        "gallery": [
-        "assets/lights/sol-trad-bk-dusk.webp",
-        "assets/lights/sol-trad-bk-day.webp",
-        "assets/lights/sol-path-bz-dusk.webp",
-        "assets/lights/sol-path-bz-day.webp",
-        "assets/lights/sol-path-ab-dusk.webp",
-        "assets/lights/sol-path-ab-day.webp",
-        "assets/lights/sol-path-cu-dusk.webp",
-        "assets/lights/sol-path-cu-day.webp",
-        "assets/lights/sol-path-ss-dusk.webp",
-        "assets/lights/sol-path-ss-day.webp"
+        "assets/lights/sol-tp-bl-dusk.webp",
+        "assets/lights/sol-tp-bl-day.webp",
+        "assets/lights/sol-tp-br-dusk.webp",
+        "assets/lights/sol-tp-br-day.webp",
+        "assets/lights/sol-tp-br-dusk.webp",
+        "assets/lights/sol-tp-br-day.webp",
+        "assets/lights/sol-tp-co-dusk.webp",
+        "assets/lights/sol-tp-co-day.webp",
+        "assets/lights/sol-tp-st-dusk.webp",
+        "assets/lights/sol-tp-st-day.webp"
        ]
       }
      ]
