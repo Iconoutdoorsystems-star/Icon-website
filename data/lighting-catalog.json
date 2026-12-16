@@ -281,38 +281,50 @@
        "name": "Traditional Up Light",
        "watts": "4.5 W LED",
        "blurb": "Spotlight for trees and walls. Tap a color to see it.",
-       "photo": "assets/lights/sol-bsb060-tb.webp",
+       "photo": "assets/lights/sol-up-bk.webp",
        "options": [
         {
          "id": "sol-bsb060-tb",
          "label": "Black",
          "price": 197,
-         "photo": "assets/lights/sol-bsb060-tb.webp"
+         "photo": "assets/lights/sol-up-bk.webp"
         },
         {
          "id": "sol-bsb060-tz",
          "label": "Bronze",
          "price": 197,
-         "photo": "assets/lights/sol-bsb060-tz.webp"
+         "photo": "assets/lights/sol-up-tz.webp"
         },
         {
          "id": "sol-bsb-ab",
          "label": "Brass",
          "price": 210,
-         "photo": "assets/lights/sol-bsb-ab.webp"
+         "photo": "assets/lights/sol-up-ab.webp"
         },
         {
          "id": "sol-bsb-cu",
          "label": "Copper",
          "price": 330,
-         "photo": "assets/lights/sol-bsb-cu.webp"
+         "photo": "assets/lights/sol-up-cu.webp"
         },
         {
          "id": "sol-bcb067-ss",
          "label": "Stainless",
          "price": 336,
-         "photo": "assets/lights/sol-bcb067-ss.webp"
+         "photo": "assets/lights/sol-up-ss.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/sol-up-bk-dusk.webp",
+        "assets/lights/sol-up-bk-day.webp",
+        "assets/lights/sol-up-tz-dusk.webp",
+        "assets/lights/sol-up-tz-day.webp",
+        "assets/lights/sol-up-ab-dusk.webp",
+        "assets/lights/sol-up-ab-day.webp",
+        "assets/lights/sol-up-cu-dusk.webp",
+        "assets/lights/sol-up-cu-day.webp",
+        "assets/lights/sol-up-ss-dusk.webp",
+        "assets/lights/sol-up-ss-day.webp"
        ]
       },
       {
