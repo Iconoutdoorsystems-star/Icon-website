@@ -909,3 +909,7 @@ body[data-service="lighting"] .bld-pick.is-off{visibility:hidden;}
 .sw:not(.sw-txt).is-on,.sw:not(.sw-txt):focus-visible{outline:2px solid #fff;outline-offset:4px;}
 .sw:not(.sw-txt) .sw-q{transform:skewX(22deg);top:-9px;right:-12px;}
 .sw.sw-txt{border-radius:3px;}
+/* Price tag stays in the photo's bottom right in the big photo viewer too. */
+.lb-wrap{position:relative;display:inline-flex;max-width:min(1100px,100%);min-height:0;}
+.lb-ptag{right:14px;bottom:14px;font-size:1.05rem;padding:6px 14px;}
+.lb-ptag[hidden]{display:none;}

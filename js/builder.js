@@ -74,7 +74,14 @@
     add(it.photo);
     return [...new Set([...out, ...gal])];
   };
-  const picsAttr = (it) => { const l = colorPics(it); return l.length > 0 ? ` data-pics="${esc(l.join('|'))}"` : ''; };
+  // Price for each viewer photo: the color it belongs to ('' = use the card's price).
+  const picPrices = (it) => {
+    const gal = it.gallery || []; const map = {};
+    const put = (ph, x) => { if (!ph) return; const t = priceTxt(x); const stem = ph.replace(/\.[a-z]+$/i, '') + '-'; [ph, ...gal.filter((g) => g.startsWith(stem))].forEach((u) => { if (!(u in map)) map[u] = t; }); };
+    it.options.forEach((o) => { if (Array.isArray(o.sizes)) o.sizes.forEach((z) => put(z.photo || o.photo, z)); else put(o.photo, o); });
+    return colorPics(it).map((u) => map[u] || '');
+  };
+  const picsAttr = (it) => { const l = colorPics(it); return l.length > 0 ? ` data-pics="${esc(l.join('|'))}" data-pp="${esc(picPrices(it).join('|'))}"` : ''; };
   const photoCount = (it) => colorPics(it).length;
   const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${photoCount(it)} photos</span>` : '');
   const priceTxt = (x) => (x && x.special ? 'Special order · Call for pricing' : money(x.price));
@@ -481,12 +488,12 @@
 
 // Photos: hover a card photo to see it in a yard; click (or tap) any photo to open it big and flip through them all.
 (() => {
-  let box = null, list = [], at = 0, sx = null;
+  let box = null, list = [], at = 0, sx = null, prices = {}, fallbackPrice = "";
   const build = () => {
     box = document.createElement('div');
     box.className = 'lb'; box.hidden = true;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Photos');
-    box.innerHTML = '<button type="button" class="lb-x" aria-label="Close">&times;</button><button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button><figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure><button type="button" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button><div class="lb-thumbs"></div>';
+    box.innerHTML = '<button type="button" class="lb-x" aria-label="Close">&times;</button><button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button><figure class="lb-fig"><span class="lb-wrap"><img class="lb-img" alt=""><span class="bld-ptag lb-ptag"></span></span><figcaption class="lb-cap"></figcaption></figure><button type="button" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button><div class="lb-thumbs"></div>';
     document.body.appendChild(box);
     box.addEventListener('click', (e) => {
       if (e.target.closest('.lb-x') || e.target === box) return close();
@@ -500,6 +507,7 @@
   const go = (i) => {
     at = (i + list.length) % list.length;
     const img = box.querySelector('.lb-img'); img.src = list[at];
+    const pt = box.querySelector('.lb-ptag'); const tx = prices[list[at]] || fallbackPrice; pt.textContent = tx; pt.hidden = !tx;
     box.querySelector('.lb-cap').textContent = list.length > 1 ? `${at + 1} / ${list.length}` : '';
     box.querySelectorAll('.lb-thumbs button').forEach((t, k) => t.classList.toggle('on', k === at));
   };
@@ -509,6 +517,9 @@
     const gal = art.dataset.gal ? art.dataset.gal.split('|') : [];
     const cur = main.getAttribute('src');
     list = [...new Set([...(art.dataset.pics ? art.dataset.pics.split('|') : []), cur, ...gal])];
+    prices = {}; const pl = art.dataset.pics ? art.dataset.pics.split('|') : []; const pp = art.dataset.pp ? art.dataset.pp.split('|') : [];
+    pl.forEach((u, i) => { if (pp[i]) prices[u] = pp[i]; });
+    const ct = art.querySelector('.bld-ptag'); fallbackPrice = ct ? ct.textContent : '';
     box.querySelector('.lb-img').alt = main.alt || '';
     box.querySelector('.lb-thumbs').innerHTML = list.length > 1 ? list.map((u, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${u}" alt=""></button>`).join('') : '';
     box.classList.toggle('lb-one', list.length < 2);
