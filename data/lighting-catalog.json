@@ -86,6 +86,9 @@
         }
        ],
        "gallery": [
+        "assets/lights/well-yard1.webp",
+        "assets/lights/bri-yos-wella-scene.webp",
+        "assets/lights/well-yard2.webp",
         "assets/lights/bri-yos-well-scene.webp"
        ]
       }
@@ -167,6 +170,8 @@
         }
        ],
        "gallery": [
+        "assets/lights/well-yard1.webp",
+        "assets/lights/well-yard2.webp",
         "assets/lights/bri-yos-well-scene.webp"
        ]
       }
@@ -244,7 +249,9 @@
         }
        ],
        "gallery": [
+        "assets/lights/well-yard1.webp",
         "assets/lights/bri-yos-wellg-scene.webp",
+        "assets/lights/well-yard2.webp",
         "assets/lights/bri-yos-well-scene.webp"
        ]
       }
