@@ -645,6 +645,11 @@
          "label": "600 W · about 120 lights",
          "price": 960
         }
+       ],
+       "gallery": [
+        "assets/lights/sunvie-transformer-1.webp",
+        "assets/lights/sunvie-transformer-2.webp",
+        "assets/lights/sunvie-transformer-3.webp"
        ]
       },
       {
