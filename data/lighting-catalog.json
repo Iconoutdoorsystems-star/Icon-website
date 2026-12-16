@@ -320,46 +320,20 @@
        "type": "path",
        "name": "Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Path light. Pick a color and size. Tap one to see it.",
+       "blurb": "Path light. Pick a color. Tap one to see it.",
        "photo": "assets/lights/sol-trad-bk-sm2.webp",
        "options": [
         {
-         "id": "sol-trad-bk",
+         "id": "sol-trad-bk-sm",
          "label": "Black",
-         "photo": "assets/lights/sol-trad-bk-sm2.webp",
-         "sizes": [
-          {
-           "id": "sol-trad-bk-sm",
-           "label": "Small",
-           "price": 197,
-           "photo": "assets/lights/sol-trad-bk-sm2.webp"
-          },
-          {
-           "id": "sol-trad-bk-lg",
-           "label": "Large",
-           "price": 282,
-           "photo": "assets/lights/sol-trad-bk-sm2.webp"
-          }
-         ]
+         "price": 197,
+         "photo": "assets/lights/sol-trad-bk-sm2.webp"
         },
         {
-         "id": "sol-psh-bz",
+         "id": "sol-psh040",
          "label": "Bronze",
-         "photo": "assets/lights/sol-psh040b.webp",
-         "sizes": [
-          {
-           "id": "sol-psh040",
-           "label": "Small",
-           "price": 197,
-           "photo": "assets/lights/sol-psh040b.webp"
-          },
-          {
-           "id": "sol-psh055",
-           "label": "Large",
-           "price": 282,
-           "photo": "assets/lights/sol-psh040b.webp"
-          }
-         ]
+         "price": 197,
+         "photo": "assets/lights/sol-psh040b.webp"
         },
         {
          "id": "sol-pth040-ab",
@@ -368,42 +342,16 @@
          "photo": "assets/lights/sol-pth040-ab2.webp"
         },
         {
-         "id": "sol-trad-cu-x",
+         "id": "sol-trad-cu-sm",
          "label": "Copper",
-         "photo": "assets/lights/sol-trad-cu-sm2.webp",
-         "sizes": [
-          {
-           "id": "sol-trad-cu-sm",
-           "label": "Small",
-           "price": 345,
-           "photo": "assets/lights/sol-trad-cu-sm2.webp"
-          },
-          {
-           "id": "sol-trad-cu",
-           "label": "Large",
-           "price": 345,
-           "photo": "assets/lights/sol-trad-cu-sm2.webp"
-          }
-         ]
+         "price": 345,
+         "photo": "assets/lights/sol-trad-cu-sm2.webp"
         },
         {
-         "id": "sol-trad-ss-x",
+         "id": "sol-trad-ss",
          "label": "Stainless",
-         "photo": "assets/lights/sol-trad-ss2.webp",
-         "sizes": [
-          {
-           "id": "sol-trad-ss",
-           "label": "Small",
-           "price": 300,
-           "photo": "assets/lights/sol-trad-ss2.webp"
-          },
-          {
-           "id": "sol-trad-ss-lg",
-           "label": "Large",
-           "price": 300,
-           "photo": "assets/lights/sol-trad-ss2.webp"
-          }
-         ]
+         "price": 300,
+         "photo": "assets/lights/sol-trad-ss2.webp"
         }
        ],
        "gallery": [
