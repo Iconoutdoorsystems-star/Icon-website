@@ -675,7 +675,7 @@
       {
        "id": "sv-tr-x",
        "type": "transformer",
-       "name": "Sunvie Transformer",
+       "name": "ICON Transformer",
        "photo": "assets/lights/svt2-main.webp",
        "options": [
         {
@@ -794,7 +794,7 @@
     "wall"
    ],
    "brands": {
-    "Sunvie": {
+    "ICON": {
      "sv-tr-200": 200,
      "sv-tr-300": 300,
      "sv-tr-600": 600
