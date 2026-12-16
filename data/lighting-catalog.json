@@ -21,16 +21,16 @@
        "photo": "assets/lights/bd2-pl-bk.webp",
        "options": [
         {
-         "id": "bri-bd-pl-bk",
-         "label": "Black",
-         "price": 314,
-         "photo": "assets/lights/bd2-pl-bk.webp"
-        },
-        {
          "id": "bri-bd-pl-bz",
          "label": "Brass",
          "price": 314,
          "photo": "assets/lights/bd2-pl-ab.webp"
+        },
+        {
+         "id": "bri-bd-pl-bk",
+         "label": "Black",
+         "price": 314,
+         "photo": "assets/lights/bd2-pl-bk.webp"
         }
        ],
        "gallery": [
@@ -50,16 +50,16 @@
        "photo": "assets/lights/bd2-dl-bk.webp",
        "options": [
         {
-         "id": "bri-bd-dl-bk",
-         "label": "Black",
-         "price": 314,
-         "photo": "assets/lights/bd2-dl-bk.webp"
-        },
-        {
          "id": "bri-bd-dl-bz",
          "label": "Brass",
          "price": 314,
          "photo": "assets/lights/bd2-dl-ab.webp"
+        },
+        {
+         "id": "bri-bd-dl-bk",
+         "label": "Black",
+         "price": 314,
+         "photo": "assets/lights/bd2-dl-bk.webp"
         }
        ],
        "gallery": [
@@ -79,16 +79,16 @@
        "photo": "assets/lights/bd2-wella-bk.webp",
        "options": [
         {
-         "id": "bri-yos-wella-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bd2-wella-bk.webp"
-        },
-        {
          "id": "bri-yos-wella-bz",
          "label": "Brass",
          "price": 598,
          "photo": "assets/lights/bd2-wella-ab.webp"
+        },
+        {
+         "id": "bri-yos-wella-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bd2-wella-bk.webp"
         }
        ],
        "gallery": [
@@ -114,16 +114,16 @@
        "photo": "assets/lights/bd2-mpl-bk.webp",
        "options": [
         {
-         "id": "bri-bd-mpl-bk",
-         "label": "Black",
-         "price": 397,
-         "photo": "assets/lights/bd2-mpl-bk.webp"
-        },
-        {
          "id": "bri-bd-mpl-bz",
          "label": "Brass",
          "price": 397,
          "photo": "assets/lights/bd2-mpl-ab.webp"
+        },
+        {
+         "id": "bri-bd-mpl-bk",
+         "label": "Black",
+         "price": 397,
+         "photo": "assets/lights/bd2-mpl-bk.webp"
         }
        ],
        "gallery": [
@@ -143,16 +143,16 @@
        "photo": "assets/lights/bri-bd-ww-bk.webp",
        "options": [
         {
-         "id": "bri-bd-ww-bk",
-         "label": "Black",
-         "price": 255,
-         "photo": "assets/lights/bri-bd-ww-bk.webp"
-        },
-        {
          "id": "bri-bd-ww-br",
          "label": "Brass",
          "price": 255,
          "photo": "assets/lights/bri-bd-ww-br.webp"
+        },
+        {
+         "id": "bri-bd-ww-bk",
+         "label": "Black",
+         "price": 255,
+         "photo": "assets/lights/bri-bd-ww-bk.webp"
         }
        ],
        "gallery": [
@@ -169,16 +169,16 @@
        "photo": "assets/lights/bd2-wellf-bk.webp",
        "options": [
         {
-         "id": "bri-yos-well-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bd2-wellf-bk.webp"
-        },
-        {
          "id": "bri-yos-well-bz",
          "label": "Brass",
          "price": 598,
          "photo": "assets/lights/bd2-wellf-ab.webp"
+        },
+        {
+         "id": "bri-yos-well-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bd2-wellf-bk.webp"
         }
        ],
        "gallery": [
@@ -204,16 +204,16 @@
        "photo": "assets/lights/bd2-tiki-bk.webp",
        "options": [
         {
-         "id": "bri-tiki-bk",
-         "label": "Black",
-         "price": 897,
-         "photo": "assets/lights/bd2-tiki-bk.webp"
-        },
-        {
          "id": "bri-tiki-ab",
          "label": "Brass",
          "price": 897,
          "photo": "assets/lights/bd2-tiki-ab.webp"
+        },
+        {
+         "id": "bri-tiki-bk",
+         "label": "Black",
+         "price": 897,
+         "photo": "assets/lights/bd2-tiki-bk.webp"
         }
        ],
        "gallery": [
@@ -256,16 +256,16 @@
        "photo": "assets/lights/bd2-wellg-bk.webp",
        "options": [
         {
-         "id": "bri-yos-wellg-bk",
-         "label": "Black",
-         "price": 598,
-         "photo": "assets/lights/bd2-wellg-bk.webp"
-        },
-        {
          "id": "bri-yos-wellg-bz",
          "label": "Brass",
          "price": 598,
          "photo": "assets/lights/bd2-wellg-ab.webp"
+        },
+        {
+         "id": "bri-yos-wellg-bk",
+         "label": "Black",
+         "price": 598,
+         "photo": "assets/lights/bd2-wellg-bk.webp"
         }
        ],
        "gallery": [
@@ -299,6 +299,19 @@
        "photo": "assets/lights/sol-up-bk.webp",
        "options": [
         {
+         "id": "sol-bsb-cu",
+         "label": "Copper",
+         "price": 0,
+         "photo": "assets/lights/sol-up-cu.webp",
+         "special": true
+        },
+        {
+         "id": "sol-bsb-ab",
+         "label": "Brass",
+         "price": 264,
+         "photo": "assets/lights/sol-up-ab.webp"
+        },
+        {
          "id": "sol-bsb060-tb",
          "label": "Black",
          "price": 202,
@@ -309,19 +322,6 @@
          "label": "Bronze",
          "price": 199,
          "photo": "assets/lights/sol-up-tz.webp"
-        },
-        {
-         "id": "sol-bsb-ab",
-         "label": "Brass",
-         "price": 264,
-         "photo": "assets/lights/sol-up-ab.webp"
-        },
-        {
-         "id": "sol-bsb-cu",
-         "label": "Copper",
-         "price": 0,
-         "photo": "assets/lights/sol-up-cu.webp",
-         "special": true
         }
        ],
        "gallery": [
@@ -344,6 +344,19 @@
        "photo": "assets/lights/sol-tp-bk.webp",
        "options": [
         {
+         "id": "sol-trad-cu-sm",
+         "label": "Copper",
+         "price": 0,
+         "photo": "assets/lights/sol-tp-cu.webp",
+         "special": true
+        },
+        {
+         "id": "sol-pth040-ab",
+         "label": "Brass",
+         "price": 261,
+         "photo": "assets/lights/sol-tp-ab.webp"
+        },
+        {
          "id": "sol-trad-bk-sm",
          "label": "Black",
          "price": 200,
@@ -354,19 +367,6 @@
          "label": "Bronze",
          "price": 196,
          "photo": "assets/lights/sol-tp-bz.webp"
-        },
-        {
-         "id": "sol-pth040-ab",
-         "label": "Brass",
-         "price": 261,
-         "photo": "assets/lights/sol-tp-ab.webp"
-        },
-        {
-         "id": "sol-trad-cu-sm",
-         "label": "Copper",
-         "price": 0,
-         "photo": "assets/lights/sol-tp-cu.webp",
-         "special": true
         }
        ],
        "gallery": [
@@ -389,16 +389,17 @@
        "photo": "assets/lights/sol-tpl2-bk.webp",
        "options": [
         {
+         "id": "sol-tpl-cu",
+         "label": "Copper",
+         "price": 0,
+         "special": true,
+         "photo": "assets/lights/sol-tpl2-cu.webp"
+        },
+        {
          "id": "sol-trad-bk-lg",
          "label": "Black",
          "price": 246,
          "photo": "assets/lights/sol-tpl2-bk.webp"
-        },
-        {
-         "id": "sol-psh055",
-         "label": "Bronze",
-         "price": 218,
-         "photo": "assets/lights/sol-tpl2-bz.webp"
         },
         {
          "id": "sol-pth055-ab",
@@ -407,11 +408,10 @@
          "photo": "assets/lights/sol-tpl2-ab.webp"
         },
         {
-         "id": "sol-tpl-cu",
-         "label": "Copper",
-         "price": 0,
-         "special": true,
-         "photo": "assets/lights/sol-tpl2-cu.webp"
+         "id": "sol-psh055",
+         "label": "Bronze",
+         "price": 218,
+         "photo": "assets/lights/sol-tpl2-bz.webp"
         }
        ],
        "gallery": [
@@ -447,10 +447,10 @@
        "photo": "assets/lights/lp2-cp-bk.webp",
        "options": [
         {
-         "id": "lp-pl1-bk",
-         "label": "Black",
-         "photo": "assets/lights/lp2-cp-bk.webp",
-         "price": 200
+         "id": "lp-pl1-ab",
+         "label": "Brass",
+         "photo": "assets/lights/lp2-cp-ab.webp",
+         "price": 265
         },
         {
          "id": "lp-pl1-bz",
@@ -459,10 +459,10 @@
          "price": 200
         },
         {
-         "id": "lp-pl1-ab",
-         "label": "Brass",
-         "photo": "assets/lights/lp2-cp-ab.webp",
-         "price": 265
+         "id": "lp-pl1-bk",
+         "label": "Black",
+         "photo": "assets/lights/lp2-cp-bk.webp",
+         "price": 200
         }
        ],
        "gallery": [
@@ -483,10 +483,10 @@
        "photo": "assets/lights/lp2-wp-bk.webp",
        "options": [
         {
-         "id": "lp-pl2-bk",
-         "label": "Black",
-         "price": 222,
-         "photo": "assets/lights/lp2-wp-bk.webp"
+         "id": "lp-pl2-ab",
+         "label": "Brass",
+         "price": 353,
+         "photo": "assets/lights/lp2-wp-ab.webp"
         },
         {
          "id": "lp-pl2-bz",
@@ -495,10 +495,10 @@
          "photo": "assets/lights/lp2-wp-bz.webp"
         },
         {
-         "id": "lp-pl2-ab",
-         "label": "Brass",
-         "price": 353,
-         "photo": "assets/lights/lp2-wp-ab.webp"
+         "id": "lp-pl2-bk",
+         "label": "Black",
+         "price": 222,
+         "photo": "assets/lights/lp2-wp-bk.webp"
         }
        ],
        "gallery": [
@@ -519,10 +519,10 @@
        "photo": "assets/lights/lp2-up-bk.webp",
        "options": [
         {
-         "id": "lp-bul1-bk",
-         "label": "Black",
-         "price": 189,
-         "photo": "assets/lights/lp2-up-bk.webp"
+         "id": "lp-bul1-ab",
+         "label": "Brass",
+         "price": 252,
+         "photo": "assets/lights/lp2-up-ab.webp"
         },
         {
          "id": "lp-bul1-bz",
@@ -531,10 +531,10 @@
          "photo": "assets/lights/lp2-up-bz.webp"
         },
         {
-         "id": "lp-bul1-ab",
-         "label": "Brass",
-         "price": 252,
-         "photo": "assets/lights/lp2-up-ab.webp"
+         "id": "lp-bul1-bk",
+         "label": "Black",
+         "price": 189,
+         "photo": "assets/lights/lp2-up-bk.webp"
         }
        ],
        "gallery": [
@@ -555,10 +555,10 @@
        "photo": "assets/lights/lp2-ww-bk.webp",
        "options": [
         {
-         "id": "lp-ww-bk",
-         "label": "Black",
-         "price": 198,
-         "photo": "assets/lights/lp2-ww-bk.webp"
+         "id": "lp-ww-ab",
+         "label": "Brass",
+         "price": 263,
+         "photo": "assets/lights/lp2-ww-ab.webp"
         },
         {
          "id": "lp-ww-bz",
@@ -567,10 +567,10 @@
          "photo": "assets/lights/lp2-ww-bz.webp"
         },
         {
-         "id": "lp-ww-ab",
-         "label": "Brass",
-         "price": 263,
-         "photo": "assets/lights/lp2-ww-ab.webp"
+         "id": "lp-ww-bk",
+         "label": "Black",
+         "price": 198,
+         "photo": "assets/lights/lp2-ww-bk.webp"
         }
        ],
        "gallery": [
@@ -591,10 +591,10 @@
        "photo": "assets/lights/lp2-mp-bk.webp",
        "options": [
         {
-         "id": "lp-mp1-bk",
-         "label": "Black",
-         "price": 231,
-         "photo": "assets/lights/lp2-mp-bk.webp"
+         "id": "lp-mp1-ab",
+         "label": "Brass",
+         "price": 309,
+         "photo": "assets/lights/lp3-mp-ab.webp"
         },
         {
          "id": "lp-mp1-bz",
@@ -603,10 +603,10 @@
          "photo": "assets/lights/lp3-mp-bz.webp"
         },
         {
-         "id": "lp-mp1-ab",
-         "label": "Brass",
-         "price": 309,
-         "photo": "assets/lights/lp3-mp-ab.webp"
+         "id": "lp-mp1-bk",
+         "label": "Black",
+         "price": 231,
+         "photo": "assets/lights/lp2-mp-bk.webp"
         }
        ],
        "gallery": [
@@ -627,10 +627,10 @@
        "photo": "assets/lights/lp2-dl-bk.webp",
        "options": [
         {
-         "id": "lp-dl1-bk",
-         "label": "Black",
-         "price": 251,
-         "photo": "assets/lights/lp2-dl-bk.webp"
+         "id": "lp-dl1-ab",
+         "label": "Brass",
+         "price": 308,
+         "photo": "assets/lights/lp2-dl-ab.webp"
         },
         {
          "id": "lp-dl1-bz",
@@ -639,10 +639,10 @@
          "photo": "assets/lights/lp2-dl-bz.webp"
         },
         {
-         "id": "lp-dl1-ab",
-         "label": "Brass",
-         "price": 308,
-         "photo": "assets/lights/lp2-dl-ab.webp"
+         "id": "lp-dl1-bk",
+         "label": "Black",
+         "price": 251,
+         "photo": "assets/lights/lp2-dl-bk.webp"
         }
        ],
        "gallery": [

@@ -77,7 +77,7 @@
   const picsAttr = (it) => { const l = colorPics(it); return l.length > 0 ? ` data-pics="${esc(l.join('|'))}"` : ''; };
   const photoCount = (it) => colorPics(it).length;
   const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${photoCount(it)} photos</span>` : '');
-  const priceTxt = (x) => (x && x.special ? 'Special order · call for pricing' : money(x.price));
+  const priceTxt = (x) => (x && x.special ? 'Special order · Call for pricing' : money(x.price));
   const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
   const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
   const swatchCard = (it, group) => {
