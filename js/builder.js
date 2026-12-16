@@ -64,9 +64,18 @@
   const hasGal = (it) => Array.isArray(it.gallery) && it.gallery.length > 0; // gallery = extra photos after the main one
   const galAttr = (it) => (hasGal(it) ? ` has-gal" data-gal="${esc(it.gallery.join('|'))}` : '');
   // Every color and size photo of one product, so the photo viewer can click through all colors.
-  const colorPics = (it) => [...new Set([it.photo, ...it.options.flatMap((o) => [o.photo, ...(Array.isArray(o.sizes) ? o.sizes.map((z) => z.photo) : [])])].filter(Boolean))];
-  const picsAttr = (it) => { const l = colorPics(it); return l.length > 1 ? ` data-pics="${esc(l.join('|'))}"` : ''; };
-  const photoCount = (it) => new Set([...colorPics(it), ...(it.gallery || [])]).size;
+  // Photo viewer order: each color left to right, its product photo(s) first, then that color's yard photos
+  // (gallery files named like the product photo plus "-something"), then any other gallery photos.
+  const colorPics = (it) => {
+    const gal = it.gallery || [];
+    const out = [];
+    const add = (p) => { if (!p) return; out.push(p); const stem = p.replace(/\.[a-z]+$/i, '') + '-'; gal.forEach((g) => { if (g.startsWith(stem)) out.push(g); }); };
+    it.options.forEach((o) => { add(o.photo); (Array.isArray(o.sizes) ? o.sizes : []).forEach((z) => add(z.photo)); });
+    add(it.photo);
+    return [...new Set([...out, ...gal])];
+  };
+  const picsAttr = (it) => { const l = colorPics(it); return l.length > 0 ? ` data-pics="${esc(l.join('|'))}"` : ''; };
+  const photoCount = (it) => colorPics(it).length;
   const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${photoCount(it)} photos</span>` : '');
   const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
   const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
@@ -462,12 +471,13 @@
     if (!box) build();
     const main = art.querySelector('img:not(.gal-hover)'); if (!main) return;
     const gal = art.dataset.gal ? art.dataset.gal.split('|') : [];
-    list = [...new Set([main.getAttribute('src'), ...(art.dataset.pics ? art.dataset.pics.split('|') : []), ...gal])];
+    const cur = main.getAttribute('src');
+    list = [...new Set([...(art.dataset.pics ? art.dataset.pics.split('|') : []), cur, ...gal])];
     box.querySelector('.lb-img').alt = main.alt || '';
     box.querySelector('.lb-thumbs').innerHTML = list.length > 1 ? list.map((u, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${u}" alt=""></button>`).join('') : '';
     box.classList.toggle('lb-one', list.length < 2);
     box.hidden = false; document.documentElement.classList.add('lb-open');
-    go(gal.length && art.matches(':hover') && matchMedia('(hover:hover)').matches ? Math.max(0, list.indexOf(gal[0])) : 0);
+    go(Math.max(0, list.indexOf(cur))); // start on the color the user picked
     box.querySelector('.lb-x').focus();
   };
   const close = () => { box.hidden = true; document.documentElement.classList.remove('lb-open'); };

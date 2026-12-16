@@ -563,22 +563,22 @@
          "id": "lp-mp1-bz",
          "label": "Bronze",
          "price": 237,
-         "photo": "assets/lights/lp2-mp-bz.webp"
+         "photo": "assets/lights/lp3-mp-bz.webp"
         },
         {
          "id": "lp-mp1-ab",
          "label": "Brass",
          "price": 237,
-         "photo": "assets/lights/lp2-mp-ab.webp"
+         "photo": "assets/lights/lp3-mp-ab.webp"
         }
        ],
        "gallery": [
         "assets/lights/lp2-mp-bk-dusk.webp",
         "assets/lights/lp2-mp-bk-day.webp",
-        "assets/lights/lp2-mp-bz-dusk.webp",
-        "assets/lights/lp2-mp-bz-day.webp",
-        "assets/lights/lp2-mp-ab-dusk.webp",
-        "assets/lights/lp2-mp-ab-day.webp"
+        "assets/lights/lp3-mp-bz-dusk.webp",
+        "assets/lights/lp3-mp-bz-day.webp",
+        "assets/lights/lp3-mp-ab-dusk.webp",
+        "assets/lights/lp3-mp-ab-day.webp"
        ]
       },
       {
