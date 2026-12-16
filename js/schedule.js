@@ -63,7 +63,7 @@
     const p = t.packages.find((x) => x.id === state.packageId); if (!p) return null;
     return { s, t, p };
   };
-  const money = (n) => { const c = Math.round(n * 100) / 100; return '$' + c.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(c) ? 0 : 2, maximumFractionDigits: 2 }); };
+  const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const addonsOf = () => { const i = pkg(); const l = i && Array.isArray(i.t.addons) ? i.t.addons.filter((x) => !x.hidden) : []; return l.length ? l : null; };
   const pickedAddons = () => (addonsOf() || []).filter((a) => (state.addons || []).includes(a.id));
   // Cart: the package plus the add-on (if they took it). Fixed-price

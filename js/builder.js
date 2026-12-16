@@ -4,7 +4,7 @@
    ("iconBuild") so the booking page can show it and send it with the booking. */
 (async function () {
   const root = document.getElementById('builder');
-  const money = (n) => { const c = Math.round(n * 100) / 100; return '$' + c.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(c) ? 0 : 2, maximumFractionDigits: 2 }); };
+  const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   let cat;
@@ -95,8 +95,8 @@
     const pic = it.keepCover && oi < 0 ? it.photo : (cur.photo || it.photo);
     const n = qty[cur.id] || 0;
     return `<article class="bld-item bld-item-opts bld-item-sw${any ? ' on' : ''}" data-item="${esc(it.id)}">
-      <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}</div>
       <p class="bld-name">${esc(it.name)}</p>
+      <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}<span class="bld-ptag">${priceTxt(cur)}</span></div>
       <div class="bld-sws" role="radiogroup" aria-label="Pick a finish">${list.map((x, i) => { const q = has(x); return `<button type="button" class="sw ${x.finish ? 'sw-' + x.finish : 'sw-txt'}${i === oi ? ' is-on' : ''}" role="radio" aria-checked="${i === oi}" data-sw="${i}" data-ids="${x.choices.map((z) => z.id).join(' ')}" title="${esc(x.label)}" aria-label="${esc(x.label)}">${x.finish ? '' : esc(x.label)}<b class="sw-q"${q ? '' : ' hidden'}>${q}</b></button>`; }).join('')}</div>
       <div class="bld-opt bld-pick${n ? ' on' : ''}${oi < 0 ? ' is-off' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${oi < 0 ? '' : sizesHtml(o, cur)}<span class="bld-opt-p">${priceTxt(cur)}</span>${stepper(it.name, n)}${it.note ? `<span class="bld-note">${esc(it.note)}</span>` : ''}${(it.included ?? cat.included) ? `<span class="bld-incl">${esc(it.included ?? cat.included)}</span>` : ''}</div>
     </article>`;
@@ -109,6 +109,7 @@
     row.querySelectorAll('.bld-sizes').forEach((e) => e.remove());
     row.insertAdjacentHTML('afterbegin', sizesHtml(o, cur));
     row.querySelector('.bld-opt-p').textContent = priceTxt(cur);
+    const tag = art.querySelector('.bld-ptag'); if (tag) tag.textContent = priceTxt(cur);
     row.querySelector('[data-qty]').textContent = qty[cur.id] || 0;
     row.classList.toggle('on', !!qty[cur.id]);
     row.classList.remove('is-off');
@@ -152,9 +153,10 @@
     const shown = it.options.map((o) => (Array.isArray(o.sizes) ? (() => { const c = o.sizes.find((z) => qty[z.id]) || o.sizes[0]; return { id: c.id, photo: c.photo || o.photo, q: o.sizes.some((z) => qty[z.id]) }; })() : { id: o.id, photo: o.photo, q: qty[o.id] }))
       .reduce((a, o) => a || (o.photo && o.q ? o : null), null) || (() => { const o = it.options.find((x) => x.photo || x.sizes); return o && (o.sizes ? { id: o.sizes[0].id, photo: o.sizes[0].photo || o.photo } : o); })();
     const pic = it.keepCover && !(shown && shown.q) ? it.photo : shown ? shown.photo : it.photo;
+    const tagOpt = (shown && all[shown.id]) || all[(it.options[0].sizes ? it.options[0].sizes[0] : it.options[0]).id];
     const out = `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
-      <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}</div>
       <p class="bld-name">${esc(it.name)}</p>
+      <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}${tagOpt ? `<span class="bld-ptag">${priceTxt(tagOpt)}</span>` : ''}</div>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       <div class="bld-opts">${rows}</div>
@@ -168,6 +170,7 @@
     const art = row.closest('.bld-item').querySelector('.bld-art img');
     if (!art || !row.dataset.photo) return;
     art.src = row.dataset.photo;
+    const tg = row.closest('.bld-item').querySelector('.bld-ptag'); const rp = row.querySelector('.bld-opt-p'); if (tg && rp) tg.textContent = rp.textContent;
     row.parentElement.querySelectorAll('[data-seen]').forEach((r) => r.removeAttribute('data-seen'));
     row.setAttribute('data-seen', '');
   };
@@ -176,8 +179,8 @@
     all[it.id] = { name: it.name, price: it.price, group, type: it.type, w: wattsOf(it) };
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
-      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}</div>
       <p class="bld-name">${esc(it.name)}</p>
+      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${money(it.price)}</span></div>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -409,6 +412,7 @@
       row.dataset.id = sb.dataset.size;
       if (sb.dataset.photo) row.dataset.photo = sb.dataset.photo;
       row.querySelector('.bld-opt-p').textContent = money(Number(sb.dataset.price));
+      const tg = row.closest('.bld-item').querySelector('.bld-ptag'); if (tg) tg.textContent = money(Number(sb.dataset.price));
       row.querySelector('[data-qty]').textContent = qty[sb.dataset.size] || 0;
       row.querySelectorAll('[data-size]').forEach((x) => x.classList.toggle('is-on', x === sb));
       row.classList.toggle('on', !!qty[sb.dataset.size] || [...row.querySelectorAll('[data-size]')].some((x) => qty[x.dataset.size]));
