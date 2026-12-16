@@ -408,7 +408,15 @@
        ],
        "gallery": [
         "assets/lights/sol-trad-bk-dusk.webp",
-        "assets/lights/sol-trad-bk-day.webp"
+        "assets/lights/sol-trad-bk-day.webp",
+        "assets/lights/sol-path-bz-dusk.webp",
+        "assets/lights/sol-path-bz-day.webp",
+        "assets/lights/sol-path-ab-dusk.webp",
+        "assets/lights/sol-path-ab-day.webp",
+        "assets/lights/sol-path-cu-dusk.webp",
+        "assets/lights/sol-path-cu-day.webp",
+        "assets/lights/sol-path-ss-dusk.webp",
+        "assets/lights/sol-path-ss-day.webp"
        ]
       }
      ]
