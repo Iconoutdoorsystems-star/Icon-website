@@ -660,6 +660,39 @@
        "photo": "assets/lights/dauer-300.webp"
       }
      ]
+    },
+    {
+     "id": "kings-bistro",
+     "type": "upgrade",
+     "name": "Kings 12V Bistro String Lights",
+     "photo": "assets/lights/kings-bistro.webp",
+     "options": [
+      {
+       "id": "kings-bistro-48",
+       "label": "48 ft",
+       "price": 504
+      },
+      {
+       "id": "kings-bistro-96",
+       "label": "96 ft",
+       "price": 1008
+      },
+      {
+       "id": "kings-bistro-144",
+       "label": "144 ft",
+       "price": 1512
+      },
+      {
+       "id": "kings-bistro-192",
+       "label": "192 ft",
+       "price": 2016
+      },
+      {
+       "id": "kings-bistro-240",
+       "label": "240 ft",
+       "price": 2520
+      }
+     ]
     }
    ]
   },
