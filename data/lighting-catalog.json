@@ -675,22 +675,6 @@
      ]
     }
    ]
-  },
-  {
-   "title": "Old light removal",
-   "items": [
-    {
-     "id": "rm-old",
-     "type": "remove",
-     "name": "Remove an old light",
-     "watts": "Per light",
-     "blurb": "We pull out your old light and haul it away. Pick how many.",
-     "price": 25,
-     "included": "Haul-away included",
-     "iconOnly": true
-    }
-   ],
-   "tagline": "Have old lights? We take them out for you."
   }
  ],
  "package": {
