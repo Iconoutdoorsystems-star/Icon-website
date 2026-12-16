@@ -92,7 +92,7 @@
     const o = list[Math.max(0, oi)];
     const cur = o.choices.find((z) => qty[z.id]) || o.choices[0];
     const any = list.some(has);
-    const pic = cur.photo || it.photo;
+    const pic = it.keepCover && oi < 0 ? it.photo : (cur.photo || it.photo);
     const n = qty[cur.id] || 0;
     return `<article class="bld-item bld-item-opts bld-item-sw${any ? ' on' : ''}" data-item="${esc(it.id)}">
       <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}</div>
@@ -151,7 +151,7 @@
     }).join('');
     const shown = it.options.map((o) => (Array.isArray(o.sizes) ? (() => { const c = o.sizes.find((z) => qty[z.id]) || o.sizes[0]; return { id: c.id, photo: c.photo || o.photo, q: o.sizes.some((z) => qty[z.id]) }; })() : { id: o.id, photo: o.photo, q: qty[o.id] }))
       .reduce((a, o) => a || (o.photo && o.q ? o : null), null) || (() => { const o = it.options.find((x) => x.photo || x.sizes); return o && (o.sizes ? { id: o.sizes[0].id, photo: o.sizes[0].photo || o.photo } : o); })();
-    const pic = shown ? shown.photo : it.photo;
+    const pic = it.keepCover && !(shown && shown.q) ? it.photo : shown ? shown.photo : it.photo;
     const out = `<article class="bld-item bld-item-opts${any ? ' on' : ''}">
       <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}</div>
       <p class="bld-name">${esc(it.name)}</p>

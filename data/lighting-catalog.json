@@ -667,31 +667,35 @@
         {
          "id": "sv-tr-120",
          "label": "120 W · single zone · about 24 lights",
-         "price": 358.99
+         "price": 358.99,
+         "photo": "assets/lights/svt4-120-1zone.webp"
         },
         {
          "id": "sv-tr-200",
          "label": "200 W · 3-zone · about 40 lights",
-         "price": 467.99
+         "price": 467.99,
+         "photo": "assets/lights/svt2-main.webp"
         },
         {
          "id": "sv-tr-300",
          "label": "300 W · 3-zone · about 60 lights",
-         "price": 522.49
+         "price": 522.49,
+         "photo": "assets/lights/svt2-main.webp"
         },
         {
          "id": "sv-tr-600",
          "label": "600 W · 3-zone · about 120 lights",
-         "price": 706.71
+         "price": 706.71,
+         "photo": "assets/lights/svt2-main.webp"
         }
        ],
        "gallery": [
         "assets/lights/svt2-panel.webp",
         "assets/lights/svt2-wall.webp",
         "assets/lights/svt2-rain.webp",
-        "assets/lights/svt2-app.webp",
-        "assets/lights/svt4-120-1zone.webp"
-       ]
+        "assets/lights/svt2-app.webp"
+       ],
+       "keepCover": true
       },
       {
        "id": "smart-outlet",
