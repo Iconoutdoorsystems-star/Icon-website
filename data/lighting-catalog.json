@@ -667,14 +667,12 @@
         {
          "id": "sv-tr-100",
          "label": "100 W · about 20 lights",
-         "price": 337.19,
-         "photo": "assets/lights/svt3-small.webp"
+         "price": 337.19
         },
         {
          "id": "sv-tr-120",
          "label": "120 W · about 24 lights",
-         "price": 358.99,
-         "photo": "assets/lights/svt3-small.webp"
+         "price": 358.99
         },
         {
          "id": "sv-tr-200",
@@ -684,8 +682,7 @@
         {
          "id": "sv-tr-300",
          "label": "300 W · about 60 lights",
-         "price": 522.49,
-         "photo": "assets/lights/svt3-digital.webp"
+         "price": 522.49
         },
         {
          "id": "sv-tr-600",
