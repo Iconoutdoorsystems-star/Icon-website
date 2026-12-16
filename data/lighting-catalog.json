@@ -638,44 +638,6 @@
    ]
   },
   {
-   "title": "Misc",
-   "tagline": "Wire, wire nuts and upgrades.",
-   "lines": [
-    {
-     "title": "",
-     "items": [
-      {
-       "id": "bri-dimmer",
-       "type": "upgrade",
-       "name": "Light Dimmer Switch",
-       "photo": "assets/lights/bri-dimmer.webp",
-       "options": [
-        {
-         "id": "bri-dimmer-1",
-         "label": "Dims the whole system",
-         "price": 464
-        }
-       ]
-      },
-      {
-       "id": "bri-sector",
-       "type": "upgrade",
-       "name": "Sector Selector Smart Controller from iPhone or Android",
-       "photo": "assets/lights/bri-sector.webp",
-       "options": [
-        {
-         "id": "bri-sector-1",
-         "label": "4 zones, 800 W",
-         "price": 1486
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "full": true
-  },
-  {
    "title": "Patio string lights",
    "tagline": "Warm café-style lights over your patio.",
    "items": [
