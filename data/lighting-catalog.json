@@ -619,72 +619,6 @@
          "price": 960
         }
        ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Misc",
-   "tagline": "Wire, wire nuts and upgrades.",
-   "lines": [
-    {
-     "title": "",
-     "items": [
-      {
-       "id": "w",
-       "type": "wire",
-       "name": "Low-voltage wire",
-       "watts": "Heavy-duty, buried out of sight",
-       "blurb": "Pick a spool size and how many. We add the minimum your lights need for you.",
-       "photo": "assets/lights/wire.webp",
-       "options": [
-        {
-         "id": "w-100",
-         "label": "100 ft",
-         "price": 173
-        },
-        {
-         "id": "w-250",
-         "label": "250 ft",
-         "price": 95
-        },
-        {
-         "id": "w-500",
-         "label": "500 ft",
-         "price": 175
-        }
-       ]
-      },
-      {
-       "id": "wn",
-       "type": "wire",
-       "name": "Wire nuts",
-       "watts": "Waterproof, gel-filled",
-       "blurb": "Pick a pack size and how many. We add the minimum your lights need for you.",
-       "photo": "assets/lights/connectors.webp",
-       "options": [
-        {
-         "id": "wn-10",
-         "label": "10 count",
-         "price": 42
-        },
-        {
-         "id": "wn-25",
-         "label": "25 count",
-         "price": 62
-        },
-        {
-         "id": "wn-50",
-         "label": "50 count",
-         "price": 122
-        },
-        {
-         "id": "wn-150",
-         "label": "150 count",
-         "price": 232
-        }
-       ]
       },
       {
        "id": "smart-outlet",
@@ -698,7 +632,18 @@
         }
        ],
        "photo": "assets/lights/smart-outlet.webp"
-      },
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Misc",
+   "tagline": "Wire, wire nuts and upgrades.",
+   "lines": [
+    {
+     "title": "",
+     "items": [
       {
        "id": "bri-dimmer",
        "type": "upgrade",
@@ -785,84 +730,6 @@
   ]
  },
  "minRules": [
-  {
-   "kind": "tiers",
-   "countTypes": [
-    "spot",
-    "path",
-    "well",
-    "down",
-    "wall"
-   ],
-   "packs": {
-    "w-100": 100,
-    "w-250": 250,
-    "w-500": 500
-   },
-   "tiers": [
-    {
-     "max": 10,
-     "mix": {
-      "w-250": 1
-     }
-    },
-    {
-     "max": 15,
-     "mix": {
-      "w-250": 1,
-      "w-100": 1
-     }
-    },
-    {
-     "max": 35,
-     "mix": {
-      "w-500": 1
-     }
-    },
-    {
-     "max": 50,
-     "mix": {
-      "w-500": 1,
-      "w-250": 1
-     }
-    },
-    {
-     "max": 70,
-     "mix": {
-      "w-500": 2
-     }
-    },
-    {
-     "max": 100,
-     "mix": {
-      "w-500": 3
-     }
-    }
-   ],
-   "message": "Your {lights} light{s} need at least {need} ft of wire, so we added the wire you need. You can add more if you like."
-  },
-  {
-   "perItem": 2,
-   "countTypes": [
-    "spot",
-    "path",
-    "well",
-    "down",
-    "wall"
-   ],
-   "packs": {
-    "wn-10": 10,
-    "wn-25": 25,
-    "wn-50": 50,
-    "wn-150": 150
-   },
-   "message": "Your lights need at least {need} wire nuts, so we added the packs you need.",
-   "kind": "units",
-   "flat": {
-    "prefix": "lp-",
-    "units": 25
-   }
-  },
   {
    "kind": "watts",
    "load": 0.8,
