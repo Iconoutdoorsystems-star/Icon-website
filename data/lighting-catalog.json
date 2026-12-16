@@ -709,8 +709,8 @@
        "options": [
         {
          "id": "smart-outlet-1",
-         "label": "Wi-Fi outlet",
-         "price": 112
+         "label": "ICON Wi-Fi outlet with weather guard",
+         "price": 375
         }
        ],
        "photo": "assets/lights/lev-outlet-main.webp",
