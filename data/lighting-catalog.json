@@ -1,5 +1,5 @@
 {
- "_readme": "Lighting builder catalog. Price shown = supplier price x 3 (installed).",
+ "_readme": "Lighting builder catalog. Installed price. Sollos and Landscape Products: ceil(material cost x 1.09 tax x 3.70). Other brands: supplier price x 3.",
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "included": "Delivery & installation included",
  "tiers": [
@@ -301,19 +301,19 @@
         {
          "id": "sol-bsb060-tb",
          "label": "Black",
-         "price": 197,
+         "price": 202,
          "photo": "assets/lights/sol-up-bk.webp"
         },
         {
          "id": "sol-bsb060-tz",
          "label": "Bronze",
-         "price": 197,
+         "price": 199,
          "photo": "assets/lights/sol-up-tz.webp"
         },
         {
          "id": "sol-bsb-ab",
          "label": "Brass",
-         "price": 210,
+         "price": 264,
          "photo": "assets/lights/sol-up-ab.webp"
         },
         {
@@ -353,19 +353,19 @@
         {
          "id": "sol-trad-bk-sm",
          "label": "Black",
-         "price": 197,
+         "price": 200,
          "photo": "assets/lights/sol-tp-bk.webp"
         },
         {
          "id": "sol-psh040",
          "label": "Bronze",
-         "price": 197,
+         "price": 196,
          "photo": "assets/lights/sol-tp-bz.webp"
         },
         {
          "id": "sol-pth040-ab",
          "label": "Brass",
-         "price": 300,
+         "price": 261,
          "photo": "assets/lights/sol-tp-ab.webp"
         },
         {
@@ -405,19 +405,19 @@
         {
          "id": "sol-trad-bk-lg",
          "label": "Black",
-         "price": 282,
+         "price": 246,
          "photo": "assets/lights/sol-tpl-bk.webp"
         },
         {
          "id": "sol-psh055",
          "label": "Bronze",
-         "price": 282,
+         "price": 218,
          "photo": "assets/lights/sol-tpl-bz.webp"
         },
         {
          "id": "sol-pth055-ab",
          "label": "Brass",
-         "price": 300,
+         "price": 218,
          "photo": "assets/lights/sol-tpl-ab.webp"
         }
        ],
@@ -455,19 +455,19 @@
          "id": "lp-pl1-bk",
          "label": "Black",
          "photo": "assets/lights/lp2-cp-bk.webp",
-         "price": 187
+         "price": 200
         },
         {
          "id": "lp-pl1-bz",
          "label": "Bronze",
          "photo": "assets/lights/lp2-cp-bz.webp",
-         "price": 187
+         "price": 200
         },
         {
          "id": "lp-pl1-ab",
          "label": "Brass",
          "photo": "assets/lights/lp2-cp-ab.webp",
-         "price": 247
+         "price": 265
         }
        ],
        "gallery": [
@@ -490,19 +490,19 @@
         {
          "id": "lp-pl2-bk",
          "label": "Black",
-         "price": 217,
+         "price": 222,
          "photo": "assets/lights/lp2-wp-bk.webp"
         },
         {
          "id": "lp-pl2-bz",
          "label": "Bronze",
-         "price": 217,
+         "price": 232,
          "photo": "assets/lights/lp2-wp-bz.webp"
         },
         {
          "id": "lp-pl2-ab",
          "label": "Brass",
-         "price": 327,
+         "price": 353,
          "photo": "assets/lights/lp2-wp-ab.webp"
         }
        ],
@@ -526,19 +526,19 @@
         {
          "id": "lp-bul1-bk",
          "label": "Black",
-         "price": 187,
+         "price": 189,
          "photo": "assets/lights/lp2-up-bk.webp"
         },
         {
          "id": "lp-bul1-bz",
          "label": "Bronze",
-         "price": 187,
+         "price": 189,
          "photo": "assets/lights/lp2-up-bz.webp"
         },
         {
          "id": "lp-bul1-ab",
          "label": "Brass",
-         "price": 240,
+         "price": 252,
          "photo": "assets/lights/lp2-up-ab.webp"
         }
        ],
@@ -562,19 +562,19 @@
         {
          "id": "lp-ww-bk",
          "label": "Black",
-         "price": 187,
+         "price": 198,
          "photo": "assets/lights/lp2-ww-bk.webp"
         },
         {
          "id": "lp-ww-bz",
          "label": "Bronze",
-         "price": 187,
+         "price": 198,
          "photo": "assets/lights/lp2-ww-bz.webp"
         },
         {
          "id": "lp-ww-ab",
          "label": "Brass",
-         "price": 240,
+         "price": 263,
          "photo": "assets/lights/lp2-ww-ab.webp"
         }
        ],
@@ -598,19 +598,19 @@
         {
          "id": "lp-mp1-bk",
          "label": "Black",
-         "price": 237,
+         "price": 231,
          "photo": "assets/lights/lp2-mp-bk.webp"
         },
         {
          "id": "lp-mp1-bz",
          "label": "Bronze",
-         "price": 237,
+         "price": 231,
          "photo": "assets/lights/lp3-mp-bz.webp"
         },
         {
          "id": "lp-mp1-ab",
          "label": "Brass",
-         "price": 237,
+         "price": 309,
          "photo": "assets/lights/lp3-mp-ab.webp"
         }
        ],
@@ -634,19 +634,19 @@
         {
          "id": "lp-dl1-bk",
          "label": "Black",
-         "price": 234,
+         "price": 251,
          "photo": "assets/lights/lp2-dl-bk.webp"
         },
         {
          "id": "lp-dl1-bz",
          "label": "Bronze",
-         "price": 234,
+         "price": 251,
          "photo": "assets/lights/lp2-dl-bz.webp"
         },
         {
          "id": "lp-dl1-ab",
          "label": "Brass",
-         "price": 290,
+         "price": 308,
          "photo": "assets/lights/lp2-dl-ab.webp"
         }
        ],
