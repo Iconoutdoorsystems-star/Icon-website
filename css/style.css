@@ -864,5 +864,5 @@ body[data-service="lighting"] .bld-name{display:flex;align-items:center;justify-
 .sw.sw-brass{background:url(../assets/swatches/brass.webp?v=2) center/cover no-repeat;}
 .sw.sw-copper{background:url(../assets/swatches/copper.webp?v=2) center/cover no-repeat;}
 .sw.sw-stainless{background:url(../assets/swatches/stainless.webp?v=2) center/cover no-repeat;}
-/* Well lights: black body with bronze top, so show the two-tone circle */
-[data-item^="bri-yos-well"] .sw.sw-bronze{background:url(../assets/swatches/bronze-dual.webp?v=2) center/cover no-repeat;}
+/* Well lights: black body with brass top, so show the two-tone circle */
+[data-item^="bri-yos-well"] .sw.sw-brass{background:url(../assets/swatches/bronze-dual.webp?v=2) center/cover no-repeat;}

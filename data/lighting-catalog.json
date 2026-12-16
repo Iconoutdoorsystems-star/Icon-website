@@ -28,7 +28,7 @@
         },
         {
          "id": "bri-bd-pl-bz",
-         "label": "Bronze",
+         "label": "Brass",
          "price": 314,
          "photo": "assets/lights/bri-bd-pl-bz.webp"
         }
@@ -50,7 +50,7 @@
         },
         {
          "id": "bri-bd-dl-bz",
-         "label": "Bronze",
+         "label": "Brass",
          "price": 314,
          "photo": "assets/lights/bri-bd-dl-bz.webp"
         }
@@ -72,7 +72,7 @@
         },
         {
          "id": "bri-yos-wella-bz",
-         "label": "Bronze",
+         "label": "Brass",
          "price": 598,
          "photo": "assets/lights/bri-yos-wella-bz.webp"
         }
@@ -99,7 +99,7 @@
         },
         {
          "id": "bri-bd-mpl-bz",
-         "label": "Bronze",
+         "label": "Brass",
          "price": 397,
          "photo": "assets/lights/bri-bd-mpl-bz.webp"
         }
@@ -143,7 +143,7 @@
         },
         {
          "id": "bri-yos-well-bz",
-         "label": "Bronze",
+         "label": "Brass",
          "price": 598,
          "photo": "assets/lights/bri-yos-well-bz.webp"
         }
@@ -186,7 +186,7 @@
        "options": [
         {
          "id": "bri-bd-down-bz",
-         "label": "Bronze",
+         "label": "Brass",
          "price": 447,
          "photo": "assets/lights/bri-bd-down.webp"
         }
@@ -208,7 +208,7 @@
         },
         {
          "id": "bri-yos-wellg-bz",
-         "label": "Bronze",
+         "label": "Brass",
          "price": 598,
          "photo": "assets/lights/bri-yos-wellg-bz.webp"
         }
