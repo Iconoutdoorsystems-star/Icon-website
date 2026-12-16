@@ -687,19 +687,6 @@
        ]
       },
       {
-       "id": "bri-socket",
-       "type": "upgrade",
-       "name": "Wi-Fi Smart Socket linked to iPhone or Android",
-       "photo": "assets/lights/bri-socket.webp",
-       "options": [
-        {
-         "id": "bri-socket-1",
-         "label": "Phone app control",
-         "price": 174
-        }
-       ]
-      },
-      {
        "id": "smart-outlet",
        "type": "plug",
        "name": "Smart Wi-Fi Outdoor Outlet linked to iPhone or Android",
