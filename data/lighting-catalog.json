@@ -195,6 +195,12 @@
          "price": 897,
          "photo": "assets/lights/bri-tiki-ab.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-tiki-g1.webp",
+        "assets/lights/bri-tiki-g2.webp",
+        "assets/lights/bri-tiki-g3.webp",
+        "assets/lights/bri-tiki-g4.webp"
        ]
       },
       {
