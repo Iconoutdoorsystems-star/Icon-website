@@ -353,10 +353,9 @@
     const ai = cat.autoIncluded;
     if (ai) {
       const lightsN = Object.keys(qty).reduce((s, id) => s + ((all[id] && ai.countTypes.includes(all[id].type)) ? qty[id] : 0), 0);
-      const blocks = Math.ceil(lightsN / (ai.per || 25));
       if (lightsN) ai.items.forEach((x) => {
-        const n = x.perLight ? lightsN * x.perLight : blocks * (x.perBlock || 1);
-        if (!n) return;
+        if ((x.upTo && lightsN > x.upTo) || (x.from && lightsN < x.from)) return;
+        const n = x.perLight ? lightsN * x.perLight : (x.qty || 0);
         total += n * (x.price || 0);
         lines.push({ id: 'incl-' + x.name, group: '', name: x.name, qty: n, price: x.price || 0, incl: true });
       });
@@ -365,7 +364,7 @@
     bar.total.textContent = money(total);
     bar.was.textContent = items ? money(was) : '';
     $('myPkg').hidden = !items;
-    const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty} × ${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.incl && !l.price ? 'Included' : money(l.qty * l.price)}</span></li>`;
+    const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.incl && !l.price ? 'Included' : money(l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
     $('myPkgItems').innerHTML = lines.filter((l) => !l.incl).map(lineHtml).join('') +
       (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');

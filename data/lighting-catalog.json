@@ -278,7 +278,7 @@
       {
        "id": "sol-bsb",
        "type": "spot",
-       "name": "Traditional Up Light",
+       "name": "Traditional Up Lights",
        "watts": "4.5 W LED",
        "blurb": "Spotlight for trees and walls. Tap a color to see it.",
        "photo": "assets/lights/sol-up-bk.webp",
@@ -401,61 +401,22 @@
        "photo": "assets/lights/lp2-cp-bk.webp",
        "options": [
         {
-         "id": "lp-pl-bk",
+         "id": "lp-pl1-bk",
          "label": "Black",
          "photo": "assets/lights/lp2-cp-bk.webp",
-         "sizes": [
-          {
-           "id": "lp-pl1-bk",
-           "label": "Small",
-           "price": 187,
-           "photo": "assets/lights/lp2-cp-bk.webp"
-          },
-          {
-           "id": "lp-pl2-bk",
-           "label": "Large",
-           "price": 217,
-           "photo": "assets/lights/lp2-wp-bk.webp"
-          }
-         ]
+         "price": 187
         },
         {
-         "id": "lp-pl-bz",
+         "id": "lp-pl1-bz",
          "label": "Bronze",
          "photo": "assets/lights/lp2-cp-bz.webp",
-         "sizes": [
-          {
-           "id": "lp-pl1-bz",
-           "label": "Small",
-           "price": 187,
-           "photo": "assets/lights/lp2-cp-bz.webp"
-          },
-          {
-           "id": "lp-pl2-bz",
-           "label": "Large",
-           "price": 217,
-           "photo": "assets/lights/lp2-wp-bz.webp"
-          }
-         ]
+         "price": 187
         },
         {
-         "id": "lp-pl-ab",
+         "id": "lp-pl1-ab",
          "label": "Brass",
          "photo": "assets/lights/lp2-cp-ab.webp",
-         "sizes": [
-          {
-           "id": "lp-pl1-ab",
-           "label": "Small",
-           "price": 247,
-           "photo": "assets/lights/lp2-cp-ab.webp"
-          },
-          {
-           "id": "lp-pl2-ab",
-           "label": "Large",
-           "price": 327,
-           "photo": "assets/lights/lp2-wp-ab.webp"
-          }
-         ]
+         "price": 247
         }
        ],
        "gallery": [
@@ -464,13 +425,7 @@
         "assets/lights/lp2-cp-bz-dusk.webp",
         "assets/lights/lp2-cp-bz-day.webp",
         "assets/lights/lp2-cp-ab-dusk.webp",
-        "assets/lights/lp2-cp-ab-day.webp",
-        "assets/lights/lp2-wp-bk-dusk.webp",
-        "assets/lights/lp2-wp-bk-day.webp",
-        "assets/lights/lp2-wp-bz-dusk.webp",
-        "assets/lights/lp2-wp-bz-day.webp",
-        "assets/lights/lp2-wp-ab-dusk.webp",
-        "assets/lights/lp2-wp-ab-day.webp"
+        "assets/lights/lp2-cp-ab-day.webp"
        ]
       },
       {
@@ -760,7 +715,7 @@
   }
  ],
  "autoIncluded": {
-  "_readme": "Added to every lighting package from the light count. One 'block' per 25 lights (1-25 = 1, 26-50 = 2, and so on). price 0 = shown as Included.",
+  "_readme": "Shown in the package and checkout from the light count. upTo = only up to that many lights; from = only at that many lights or more; perLight = one per light. price 0 = shown as Included.",
   "countTypes": [
    "spot",
    "path",
@@ -768,17 +723,22 @@
    "down",
    "wall"
   ],
-  "per": 25,
-  "group": "Included",
   "items": [
    {
-    "name": "500 ft roll of 10/2 wire",
-    "perBlock": 1,
+    "name": "500 ft roll of 10/2 main wire",
+    "upTo": 25,
+    "qty": 1,
     "price": 0
    },
    {
     "name": "Pack of 50 wire nuts",
-    "perBlock": 1,
+    "upTo": 25,
+    "qty": 1,
+    "price": 0
+   },
+   {
+    "name": "10/2 main wire and wire nuts, measured on site for your yard",
+    "from": 26,
     "price": 0
    },
    {
