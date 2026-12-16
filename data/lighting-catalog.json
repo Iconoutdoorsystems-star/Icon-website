@@ -752,5 +752,39 @@
    },
    "message": "Your {lights} light{s} use about {watts} watts. A transformer should only be filled to 80%, so you need at least {min} watts of transformer. We added {need} watts for you. You can add more if you like."
   }
- ]
+ ],
+ "autoIncluded": {
+  "_readme": "Added to every lighting package from the light count. One 'block' per 25 lights (1-25 = 1, 26-50 = 2, and so on). price 0 = shown as Included.",
+  "countTypes": [
+   "spot",
+   "path",
+   "well",
+   "down",
+   "wall"
+  ],
+  "per": 25,
+  "group": "Included",
+  "items": [
+   {
+    "name": "500 ft roll of 10/2 wire",
+    "perBlock": 1,
+    "price": 0
+   },
+   {
+    "name": "Pack of 50 wire nuts",
+    "perBlock": 1,
+    "price": 0
+   },
+   {
+    "name": "Bulb and lens",
+    "perLight": 1,
+    "price": 0
+   },
+   {
+    "name": "Stake",
+    "perLight": 1,
+    "price": 0
+   }
+  ]
+ }
 }

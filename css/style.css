@@ -604,6 +604,8 @@ body[data-service="lighting"] .bld-tier.tier-3{--tier:var(--accent);border-color
 .my-pkg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.95rem;}
 .my-pkg-list li{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line);}
 .my-pkg-list small{display:block;color:var(--muted);font-size:.75rem;}
+.my-pkg-list .my-pkg-sub{display:block;border-bottom:0;padding:10px 0 0;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);}
+.my-pkg-list .is-incl span:last-child{color:var(--accent);font-weight:600;}
 .my-pkg-list.checks li{justify-content:flex-start;}
 .my-pkg-list.checks li::before{content:"✓";color:var(--accent);font-weight:700;}
 .my-pkg-price{margin:34px 0 0;font-size:clamp(1.9rem,2.8vw,2.4rem);font-weight:300;letter-spacing:.04em;color:var(--text);}
