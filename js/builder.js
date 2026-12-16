@@ -4,7 +4,7 @@
    ("iconBuild") so the booking page can show it and send it with the booking. */
 (async function () {
   const root = document.getElementById('builder');
-  const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const money = (n) => { const c = Math.round(n * 100) / 100; return '$' + c.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(c) ? 0 : 2, maximumFractionDigits: 2 }); };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   let cat;
@@ -372,6 +372,7 @@
       if (lightsN) (ai.items || []).forEach((x) => inc.push({ name: x.name, qty: x.perLight ? lightsN * x.perLight : (x.qty || 0) }));
       inc.forEach((x) => lines.push({ id: 'incl-' + x.name, group: '', name: x.name, qty: x.qty, price: 0, incl: true, tag: x.tag }));
     }
+    total = Math.round(total * 100) / 100;
     const was = custom ? 0 : wasOf(total);
     const callMsg = (ai && ai.customText) || 'Call to confirm custom pricing';
     if (custom) lines.forEach((l) => { l.noPrice = true; });

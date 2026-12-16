@@ -1,5 +1,5 @@
 {
- "_readme": "Lighting builder catalog. Installed price. Sollos and Landscape Products: ceil(material cost x 1.09 tax x 3.70). Other brands: supplier price x 3.",
+ "_readme": "Lighting builder catalog. Lights: ceil(material cost x 1.09 x 3.70). Transformers/controllers: price + 9% tax (to the cent) + $250 install, listed separately, cents kept. Wire: see autoIncluded.",
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "included": "Delivery & installation included",
  "tiers": [
@@ -679,26 +679,41 @@
        "photo": "assets/lights/svt2-main.webp",
        "options": [
         {
+         "id": "sv-tr-100",
+         "label": "100 W · about 20 lights",
+         "price": 337.19,
+         "photo": "assets/lights/svt3-small.webp"
+        },
+        {
+         "id": "sv-tr-120",
+         "label": "120 W · about 24 lights",
+         "price": 358.99,
+         "photo": "assets/lights/svt3-small.webp"
+        },
+        {
          "id": "sv-tr-200",
-         "label": "200 W · about 40 lights",
-         "price": 420
+         "label": "200 W · 3-zone controller · about 40 lights",
+         "price": 467.99
         },
         {
          "id": "sv-tr-300",
          "label": "300 W · about 60 lights",
-         "price": 600
+         "price": 522.49,
+         "photo": "assets/lights/svt3-digital.webp"
         },
         {
          "id": "sv-tr-600",
          "label": "600 W · about 120 lights",
-         "price": 960
+         "price": 706.71
         }
        ],
        "gallery": [
         "assets/lights/svt2-panel.webp",
         "assets/lights/svt2-wall.webp",
         "assets/lights/svt2-rain.webp",
-        "assets/lights/svt2-app.webp"
+        "assets/lights/svt2-app.webp",
+        "assets/lights/svt3-small.webp",
+        "assets/lights/svt3-digital.webp"
        ]
       },
       {
@@ -795,6 +810,8 @@
    ],
    "brands": {
     "ICON": {
+     "sv-tr-100": 100,
+     "sv-tr-120": 120,
      "sv-tr-200": 200,
      "sv-tr-300": 300,
      "sv-tr-600": 600
