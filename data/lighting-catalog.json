@@ -398,65 +398,79 @@
        "name": "Path Light",
        "watts": "2.1 W LED",
        "blurb": "Short path light for flower beds and edges. Tap a color to see it.",
-       "photo": "assets/lights/lp-pl1-bk.webp",
+       "photo": "assets/lights/lp2-cp-bk.webp",
        "options": [
         {
          "id": "lp-pl-bk",
          "label": "Black",
-         "photo": "assets/lights/lp-pl1-bk.webp",
+         "photo": "assets/lights/lp2-cp-bk.webp",
          "sizes": [
           {
            "id": "lp-pl1-bk",
            "label": "Small",
            "price": 187,
-           "photo": "assets/lights/lp-pl1-bk.webp"
+           "photo": "assets/lights/lp2-cp-bk.webp"
           },
           {
            "id": "lp-pl2-bk",
            "label": "Large",
            "price": 217,
-           "photo": "assets/lights/lp-pl2-bk.webp"
+           "photo": "assets/lights/lp2-wp-bk.webp"
           }
          ]
         },
         {
          "id": "lp-pl-bz",
          "label": "Bronze",
-         "photo": "assets/lights/lp-pl1-bz.webp",
+         "photo": "assets/lights/lp2-cp-bz.webp",
          "sizes": [
           {
            "id": "lp-pl1-bz",
            "label": "Small",
            "price": 187,
-           "photo": "assets/lights/lp-pl1-bz.webp"
+           "photo": "assets/lights/lp2-cp-bz.webp"
           },
           {
            "id": "lp-pl2-bz",
            "label": "Large",
            "price": 217,
-           "photo": "assets/lights/lp-pl2-bz.webp"
+           "photo": "assets/lights/lp2-wp-bz.webp"
           }
          ]
         },
         {
          "id": "lp-pl-ab",
          "label": "Brass",
-         "photo": "assets/lights/lp-pl1-ab.webp",
+         "photo": "assets/lights/lp2-cp-ab.webp",
          "sizes": [
           {
            "id": "lp-pl1-ab",
            "label": "Small",
            "price": 247,
-           "photo": "assets/lights/lp-pl1-ab.webp"
+           "photo": "assets/lights/lp2-cp-ab.webp"
           },
           {
            "id": "lp-pl2-ab",
            "label": "Large",
            "price": 327,
-           "photo": "assets/lights/lp-pl2-ab.webp"
+           "photo": "assets/lights/lp2-wp-ab.webp"
           }
          ]
         }
+       ],
+       "gallery": [
+        "assets/lights/lp2-cp-bk-dusk.webp",
+        "assets/lights/lp2-cp-bk-day.webp",
+        "assets/lights/lp2-cp-bz-dusk.webp",
+        "assets/lights/lp2-cp-bz-day.webp",
+        "assets/lights/lp2-cp-ab-dusk.webp",
+        "assets/lights/lp2-cp-ab-day.webp",
+        "assets/lights/lp2-wp-bk-dusk.webp",
+        "assets/lights/lp2-wp-bk-day.webp",
+        "assets/lights/lp2-wp-bz-dusk.webp",
+        "assets/lights/lp2-wp-bz-day.webp",
+        "assets/lights/lp2-wp-ab-dusk.webp",
+        "assets/lights/lp2-wp-ab-day.webp"
        ]
       },
       {
@@ -465,26 +479,34 @@
        "name": "Spotlight",
        "watts": "4 W LED",
        "blurb": "Spotlight for trees and walls. Tap a color to see it.",
-       "photo": "assets/lights/lp-bul1-bk.webp",
+       "photo": "assets/lights/lp2-up-bk.webp",
        "options": [
         {
          "id": "lp-bul1-bk",
          "label": "Black",
          "price": 187,
-         "photo": "assets/lights/lp-bul1-bk.webp"
+         "photo": "assets/lights/lp2-up-bk.webp"
         },
         {
          "id": "lp-bul1-bz",
          "label": "Bronze",
          "price": 187,
-         "photo": "assets/lights/lp-bul1-bz.webp"
+         "photo": "assets/lights/lp2-up-bz.webp"
         },
         {
          "id": "lp-bul1-ab",
          "label": "Brass",
          "price": 240,
-         "photo": "assets/lights/lp-bul1-ab.webp"
+         "photo": "assets/lights/lp2-up-ab.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/lp2-up-bk-dusk.webp",
+        "assets/lights/lp2-up-bk-day.webp",
+        "assets/lights/lp2-up-bz-dusk.webp",
+        "assets/lights/lp2-up-bz-day.webp",
+        "assets/lights/lp2-up-ab-dusk.webp",
+        "assets/lights/lp2-up-ab-day.webp"
        ]
       },
       {
@@ -493,26 +515,34 @@
        "name": "Flood Light",
        "watts": "4 W LED",
        "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
-       "photo": "assets/lights/lp-ww-bk.webp",
+       "photo": "assets/lights/lp2-ww-bk.webp",
        "options": [
         {
          "id": "lp-ww-bk",
          "label": "Black",
          "price": 187,
-         "photo": "assets/lights/lp-ww-bk.webp"
+         "photo": "assets/lights/lp2-ww-bk.webp"
         },
         {
          "id": "lp-ww-bz",
          "label": "Bronze",
          "price": 187,
-         "photo": "assets/lights/lp-ww-bz.webp"
+         "photo": "assets/lights/lp2-ww-bz.webp"
         },
         {
          "id": "lp-ww-ab",
          "label": "Brass",
          "price": 240,
-         "photo": "assets/lights/lp-ww-ab.webp"
+         "photo": "assets/lights/lp2-ww-ab.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/lp2-ww-bk-dusk.webp",
+        "assets/lights/lp2-ww-bk-day.webp",
+        "assets/lights/lp2-ww-bz-dusk.webp",
+        "assets/lights/lp2-ww-bz-day.webp",
+        "assets/lights/lp2-ww-ab-dusk.webp",
+        "assets/lights/lp2-ww-ab-day.webp"
        ]
       },
       {
@@ -521,26 +551,34 @@
        "name": "Modern Path Light",
        "watts": "3 W LED",
        "blurb": "Clean, modern path light. Tap a color to see it.",
-       "photo": "assets/lights/lp-mp1-bk.webp",
+       "photo": "assets/lights/lp2-mp-bk.webp",
        "options": [
         {
          "id": "lp-mp1-bk",
          "label": "Black",
          "price": 237,
-         "photo": "assets/lights/lp-mp1-bk.webp"
+         "photo": "assets/lights/lp2-mp-bk.webp"
         },
         {
          "id": "lp-mp1-bz",
          "label": "Bronze",
          "price": 237,
-         "photo": "assets/lights/lp-mp1-bz.webp"
+         "photo": "assets/lights/lp2-mp-bz.webp"
         },
         {
          "id": "lp-mp1-ab",
          "label": "Brass",
          "price": 237,
-         "photo": "assets/lights/lp-mp1-ab.webp"
+         "photo": "assets/lights/lp2-mp-ab.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/lp2-mp-bk-dusk.webp",
+        "assets/lights/lp2-mp-bk-day.webp",
+        "assets/lights/lp2-mp-bz-dusk.webp",
+        "assets/lights/lp2-mp-bz-day.webp",
+        "assets/lights/lp2-mp-ab-dusk.webp",
+        "assets/lights/lp2-mp-ab-day.webp"
        ]
       },
       {
@@ -549,26 +587,34 @@
        "name": "Down Light",
        "watts": "4 W LED",
        "blurb": "Mounts in a tree or wall and shines down. Tap a color to see it.",
-       "photo": "assets/lights/lp-dl1-bk.webp",
+       "photo": "assets/lights/lp2-dl-bk.webp",
        "options": [
         {
          "id": "lp-dl1-bk",
          "label": "Black",
          "price": 234,
-         "photo": "assets/lights/lp-dl1-bk.webp"
+         "photo": "assets/lights/lp2-dl-bk.webp"
         },
         {
          "id": "lp-dl1-bz",
          "label": "Bronze",
          "price": 234,
-         "photo": "assets/lights/lp-dl1-bz.webp"
+         "photo": "assets/lights/lp2-dl-bz.webp"
         },
         {
          "id": "lp-dl1-ab",
          "label": "Brass",
          "price": 290,
-         "photo": "assets/lights/lp-dl1-ab.webp"
+         "photo": "assets/lights/lp2-dl-ab.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/lp2-dl-bk-dusk.webp",
+        "assets/lights/lp2-dl-bk-day.webp",
+        "assets/lights/lp2-dl-bz-dusk.webp",
+        "assets/lights/lp2-dl-bz-day.webp",
+        "assets/lights/lp2-dl-ab-dusk.webp",
+        "assets/lights/lp2-dl-ab-day.webp"
        ]
       }
      ]
