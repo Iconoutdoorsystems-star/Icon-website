@@ -858,3 +858,9 @@ body[data-service="lighting"] .bld-name{display:flex;align-items:center;justify-
 .gal-dots i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.25);box-shadow:0 0 0 1px rgba(255,255,255,.7);transition:background .15s;}
 .gal-dots i.on{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45);}
 .gal-hint{position:absolute;top:10px;right:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none;}
+/* Finish circles use real swatch images */
+.sw.sw-black{background:url(../assets/swatches/black.webp) center/cover no-repeat;}
+.sw.sw-bronze{background:url(../assets/swatches/bronze.webp) center/cover no-repeat;}
+.sw.sw-brass{background:url(../assets/swatches/brass.webp) center/cover no-repeat;}
+.sw.sw-copper{background:url(../assets/swatches/copper.webp) center/cover no-repeat;}
+.sw.sw-stainless{background:url(../assets/swatches/stainless.webp) center/cover no-repeat;}
