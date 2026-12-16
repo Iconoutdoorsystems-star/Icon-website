@@ -106,6 +106,10 @@
          "price": 397,
          "photo": "assets/lights/bri-bd-mpl-bz.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-bd-mpl-scene1.webp",
+        "assets/lights/bri-bd-mpl-scene2.webp"
        ]
       },
       {
