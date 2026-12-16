@@ -316,11 +316,11 @@
        ]
       },
       {
-       "id": "sol-psh-bk",
+       "id": "sol-psh",
        "type": "path",
-       "name": "Black Path Light",
+       "name": "Path Light",
        "watts": "2.5 W LED",
-       "blurb": "Black path light. Pick a size. Tap one to see it.",
+       "blurb": "Path light. Pick a color and size. Tap one to see it.",
        "photo": "assets/lights/sol-trad-bk-sm2.webp",
        "options": [
         {
@@ -341,21 +341,7 @@
            "photo": "assets/lights/sol-trad-bk-lg.webp"
           }
          ]
-        }
-       ],
-       "gallery": [
-        "assets/lights/sol-trad-bk-dusk.webp",
-        "assets/lights/sol-trad-bk-day.webp"
-       ]
-      },
-      {
-       "id": "sol-psh",
-       "type": "path",
-       "name": "Path Light",
-       "watts": "2.5 W LED",
-       "blurb": "Path light. Pick a color and size. Tap one to see it.",
-       "photo": "assets/lights/sol-psh040b.webp",
-       "options": [
+        },
         {
          "id": "sol-psh-bz",
          "label": "Bronze",
@@ -419,6 +405,10 @@
           }
          ]
         }
+       ],
+       "gallery": [
+        "assets/lights/sol-trad-bk-dusk.webp",
+        "assets/lights/sol-trad-bk-day.webp"
        ]
       }
      ]
