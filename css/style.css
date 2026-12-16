@@ -789,10 +789,11 @@ body[data-service="irrigation"] .bld-art svg{width:40%;}
 /* No row labels (Design package 1, Transformers...) */
 body[data-service="lighting"] .bld-line-title{display:none;}
 
-/* Lighting builder: use the full screen, 5 cards per row on big screens */
+/* Lighting builder: use the full screen */
 body[data-service="lighting"] .builder-main > .wrap{max-width:none;padding-left:clamp(10px,2vw,32px);padding-right:clamp(10px,2vw,32px);}
 @media (min-width:1000px){body[data-service="lighting"] .bld-line .bld-item,body[data-service="lighting"] .bld-line .bld-item-opts{flex:0 0 calc((100% - 3*14px)/4);width:auto;max-width:none;}}
-@media (min-width:1280px){body[data-service="lighting"] .bld-line .bld-item,body[data-service="lighting"] .bld-line .bld-item-opts{flex:0 0 calc((100% - 4*14px)/5);}}
+/* Bigger photos on computers: 4 per row (like big shop sites), up to about 360px each */
+@media (min-width:1000px){body[data-service="lighting"] .bld-line .bld-grid{max-width:1560px;margin:0 auto;gap:22px;}body[data-service="lighting"] .bld-line .bld-item,body[data-service="lighting"] .bld-line .bld-item-opts{flex:0 0 calc((100% - 3*22px)/4);}}
 /* Wiring, string lights and old light removal sit side by side */
 @media (min-width:1000px){
   .bld-extras{display:flex;gap:18px;align-items:stretch;margin-top:56px;}
