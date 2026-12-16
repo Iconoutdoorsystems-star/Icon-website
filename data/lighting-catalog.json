@@ -670,7 +670,11 @@
          "price": 112
         }
        ],
-       "photo": "assets/lights/smart-outlet.webp"
+       "photo": "assets/lights/lev-outlet-main.webp",
+       "gallery": [
+        "assets/lights/lev-outlet-cover.webp",
+        "assets/lights/lev-outlet-app.webp"
+       ]
       }
      ]
     }
