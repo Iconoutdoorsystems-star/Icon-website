@@ -405,6 +405,13 @@
          "label": "Brass",
          "price": 218,
          "photo": "assets/lights/sol-tpl2-ab.webp"
+        },
+        {
+         "id": "sol-tpl-cu",
+         "label": "Copper",
+         "price": 0,
+         "special": true,
+         "photo": "assets/lights/sol-tpl2-cu.webp"
         }
        ],
        "gallery": [
@@ -413,7 +420,9 @@
         "assets/lights/sol-tpl2-bz-dusk.webp",
         "assets/lights/sol-tpl2-bz-day.webp",
         "assets/lights/sol-tpl2-ab-dusk.webp",
-        "assets/lights/sol-tpl2-ab-day.webp"
+        "assets/lights/sol-tpl2-ab-day.webp",
+        "assets/lights/sol-tpl2-cu-dusk.webp",
+        "assets/lights/sol-tpl2-cu-day.webp"
        ]
       }
      ]
