@@ -634,7 +634,7 @@
        "id": "sv-tr-x",
        "type": "transformer",
        "name": "Sunvie Transformer",
-       "photo": "assets/lights/sunvie-transformer.webp",
+       "photo": "assets/lights/svt2-main.webp",
        "options": [
         {
          "id": "sv-tr-200",
@@ -653,9 +653,10 @@
         }
        ],
        "gallery": [
-        "assets/lights/sunvie-transformer-1.webp",
-        "assets/lights/sunvie-transformer-2.webp",
-        "assets/lights/sunvie-transformer-3.webp"
+        "assets/lights/svt2-panel.webp",
+        "assets/lights/svt2-wall.webp",
+        "assets/lights/svt2-rain.webp",
+        "assets/lights/svt2-app.webp"
        ]
       },
       {
