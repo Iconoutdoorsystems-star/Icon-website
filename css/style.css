@@ -905,7 +905,7 @@ body[data-service="lighting"] .bld-item > .bld-price{display:none;}
 body[data-service="lighting"] .bld-pick.is-off{visibility:hidden;}
 /* Slash swatches */
 .bld-sws{gap:14px;}
-.sw:not(.sw-txt){width:16px;height:40px;border-radius:2px;transform:skewX(-22deg);border:1px solid rgba(255,255,255,.7);}
-.sw:not(.sw-txt).is-on,.sw:not(.sw-txt):focus-visible{outline:1px solid rgba(255,255,255,.9);outline-offset:4px;}
+.sw:not(.sw-txt){width:16px;height:40px;border-radius:2px;transform:skewX(-22deg);border:1.5px solid rgba(255,255,255,.95);}
+.sw:not(.sw-txt).is-on,.sw:not(.sw-txt):focus-visible{outline:2px solid #fff;outline-offset:4px;}
 .sw:not(.sw-txt) .sw-q{transform:skewX(22deg);top:-9px;right:-12px;}
 .sw.sw-txt{border-radius:3px;}
