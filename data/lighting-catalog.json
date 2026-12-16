@@ -338,7 +338,7 @@
            "id": "sol-trad-bk-lg",
            "label": "Large",
            "price": 282,
-           "photo": "assets/lights/sol-trad-bk-lg.webp"
+           "photo": "assets/lights/sol-trad-bk-sm2.webp"
           }
          ]
         },
@@ -357,7 +357,7 @@
            "id": "sol-psh055",
            "label": "Large",
            "price": 282,
-           "photo": "assets/lights/sol-psh055.webp"
+           "photo": "assets/lights/sol-psh040b.webp"
           }
          ]
         },
@@ -382,7 +382,7 @@
            "id": "sol-trad-cu",
            "label": "Large",
            "price": 345,
-           "photo": "assets/lights/sol-trad-cu.webp"
+           "photo": "assets/lights/sol-trad-cu-sm2.webp"
           }
          ]
         },
