@@ -444,6 +444,42 @@
        ]
       },
       {
+       "id": "lp-wpl",
+       "type": "path",
+       "name": "Large Path Light",
+       "watts": "2.1 W LED",
+       "blurb": "Taller path light with a wide top. Tap a color to see it.",
+       "photo": "assets/lights/lp2-wp-bk.webp",
+       "options": [
+        {
+         "id": "lp-pl2-bk",
+         "label": "Black",
+         "price": 217,
+         "photo": "assets/lights/lp2-wp-bk.webp"
+        },
+        {
+         "id": "lp-pl2-bz",
+         "label": "Bronze",
+         "price": 217,
+         "photo": "assets/lights/lp2-wp-bz.webp"
+        },
+        {
+         "id": "lp-pl2-ab",
+         "label": "Brass",
+         "price": 327,
+         "photo": "assets/lights/lp2-wp-ab.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/lp2-wp-bk-dusk.webp",
+        "assets/lights/lp2-wp-bk-day.webp",
+        "assets/lights/lp2-wp-bz-dusk.webp",
+        "assets/lights/lp2-wp-bz-day.webp",
+        "assets/lights/lp2-wp-ab-dusk.webp",
+        "assets/lights/lp2-wp-ab-day.webp"
+       ]
+      },
+      {
        "id": "lp-bul1",
        "type": "spot",
        "name": "Spotlight",
