@@ -700,6 +700,19 @@
        ]
       },
       {
+       "id": "smart-outlet",
+       "type": "plug",
+       "name": "Smart Wi-Fi Outdoor Outlet linked to iPhone or Android",
+       "options": [
+        {
+         "id": "smart-outlet-1",
+         "label": "Weatherproof cover",
+         "price": 112
+        }
+       ],
+       "photo": "assets/lights/smart-outlet.webp"
+      },
+      {
        "id": "bri-dimmer",
        "type": "upgrade",
        "name": "Light Dimmer Switch",
