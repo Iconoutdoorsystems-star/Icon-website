@@ -389,19 +389,19 @@
         {
          "id": "sol-trad-ss-x",
          "label": "Stainless",
-         "photo": "assets/lights/sol-trad-ss.webp",
+         "photo": "assets/lights/sol-trad-ss2.webp",
          "sizes": [
           {
            "id": "sol-trad-ss",
            "label": "Small",
            "price": 300,
-           "photo": "assets/lights/sol-trad-ss.webp"
+           "photo": "assets/lights/sol-trad-ss2.webp"
           },
           {
            "id": "sol-trad-ss-lg",
            "label": "Large",
            "price": 300,
-           "photo": "assets/lights/sol-trad-ss.webp"
+           "photo": "assets/lights/sol-trad-ss2.webp"
           }
          ]
         }
