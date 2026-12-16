@@ -278,7 +278,7 @@
       {
        "id": "sol-bsb",
        "type": "spot",
-       "name": "Bullet Spotlight",
+       "name": "Traditional Up Light",
        "watts": "4.5 W LED",
        "blurb": "Spotlight for trees and walls. Tap a color to see it.",
        "photo": "assets/lights/sol-bsb060-tb.webp",
@@ -318,7 +318,7 @@
       {
        "id": "sol-psh",
        "type": "path",
-       "name": "Path Light",
+       "name": "Traditional Path Light",
        "watts": "2.5 W LED",
        "blurb": "Path light. Pick a color. Tap one to see it.",
        "photo": "assets/lights/sol-trad-bk-sm2.webp",
