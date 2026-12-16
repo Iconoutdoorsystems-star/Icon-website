@@ -642,30 +642,10 @@
    "tagline": "Warm café-style lights over your patio.",
    "items": [
     {
-     "id": "dauer",
-     "type": "upgrade",
-     "name": "Dauer Bistro String Lights",
-     "photo": "assets/lights/dauer-50.webp",
-     "options": [
-      {
-       "id": "dauer-50",
-       "label": "50 ft",
-       "price": 966,
-       "photo": "assets/lights/dauer-50.webp"
-      },
-      {
-       "id": "dauer-300",
-       "label": "300 ft",
-       "price": 2697,
-       "photo": "assets/lights/dauer-300.webp"
-      }
-     ]
-    },
-    {
      "id": "kings-bistro",
      "type": "upgrade",
      "name": "Kings 12V Bistro String Lights",
-     "photo": "assets/lights/kings-bistro.webp",
+     "photo": "assets/lights/dauer-50.webp",
      "options": [
       {
        "id": "kings-bistro-48",
