@@ -18,25 +18,26 @@
        "name": "Black Diamond Path Light",
        "watts": "3 W LED",
        "blurb": "18 inch brass path light for walkways. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-pl-bk.webp",
+       "photo": "assets/lights/bd2-pl-bk.webp",
        "options": [
         {
          "id": "bri-bd-pl-bk",
          "label": "Black",
          "price": 314,
-         "photo": "assets/lights/bri-bd-pl-bk.webp"
+         "photo": "assets/lights/bd2-pl-bk.webp"
         },
         {
          "id": "bri-bd-pl-bz",
          "label": "Brass",
          "price": 314,
-         "photo": "assets/lights/bri-bd-pl-bz.webp"
+         "photo": "assets/lights/bd2-pl-ab.webp"
         }
        ],
        "gallery": [
-        "assets/lights/bri-bd-pl-scene3.webp",
-        "assets/lights/bri-bd-pl-scene1.webp",
-        "assets/lights/bri-bd-pl-scene2.webp",
+        "assets/lights/bd2-pl-bk-dusk.webp",
+        "assets/lights/bd2-pl-bk-day.webp",
+        "assets/lights/bd2-pl-ab-dusk.webp",
+        "assets/lights/bd2-pl-ab-day.webp",
         "assets/lights/black-diamond-specs.webp"
        ]
       },
@@ -46,23 +47,26 @@
        "name": "Black Diamond Spotlight",
        "watts": "4 W LED",
        "blurb": "Solid brass spotlight. Our most popular pick. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-dl-bk.webp",
+       "photo": "assets/lights/bd2-dl-bk.webp",
        "options": [
         {
          "id": "bri-bd-dl-bk",
          "label": "Black",
          "price": 314,
-         "photo": "assets/lights/bri-bd-dl-bk.webp"
+         "photo": "assets/lights/bd2-dl-bk.webp"
         },
         {
          "id": "bri-bd-dl-bz",
          "label": "Brass",
          "price": 314,
-         "photo": "assets/lights/bri-bd-dl-bz.webp"
+         "photo": "assets/lights/bd2-dl-ab.webp"
         }
        ],
        "gallery": [
-        "assets/lights/bri-bd-dl-scene.webp",
+        "assets/lights/bd3-dl-bk-dusk.webp",
+        "assets/lights/bd2-dl-bk-day.webp",
+        "assets/lights/bd2-dl-ab-dusk.webp",
+        "assets/lights/bd2-dl-ab-day.webp",
         "assets/lights/black-diamond-specs.webp"
        ]
       },
@@ -72,22 +76,26 @@
        "name": "Black Diamond Well Light · Angled Top",
        "watts": "7 W LED",
        "blurb": "Tilted top aims light at walls and tall trees. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-wella-bk.webp",
+       "photo": "assets/lights/bd2-wella-bk.webp",
        "options": [
         {
          "id": "bri-yos-wella-bk",
          "label": "Black",
          "price": 598,
-         "photo": "assets/lights/bri-yos-wella-bk.webp"
+         "photo": "assets/lights/bd2-wella-bk.webp"
         },
         {
          "id": "bri-yos-wella-bz",
          "label": "Brass",
          "price": 598,
-         "photo": "assets/lights/bri-yos-wella-bz.webp"
+         "photo": "assets/lights/bd2-wella-ab.webp"
         }
        ],
        "gallery": [
+        "assets/lights/bd2-wella-bk-dusk.webp",
+        "assets/lights/bd2-wella-bk-day.webp",
+        "assets/lights/bd2-wella-ab-dusk.webp",
+        "assets/lights/bd2-wella-ab-day.webp",
         "assets/lights/bri-yos-wella-scene.webp",
         "assets/lights/well-yard1.webp",
         "assets/lights/well-yard2.webp",
@@ -105,24 +113,26 @@
        "name": "Black Diamond Modern Path Light",
        "watts": "3 W LED",
        "blurb": "20 inch modern, clean-lined brass path light. Tap a color to see it.",
-       "photo": "assets/lights/bri-bd-mpl-bk.webp",
+       "photo": "assets/lights/bd2-mpl-bk.webp",
        "options": [
         {
          "id": "bri-bd-mpl-bk",
          "label": "Black",
          "price": 397,
-         "photo": "assets/lights/bri-bd-mpl-bk.webp"
+         "photo": "assets/lights/bd2-mpl-bk.webp"
         },
         {
          "id": "bri-bd-mpl-bz",
          "label": "Brass",
          "price": 397,
-         "photo": "assets/lights/bri-bd-mpl-bz.webp"
+         "photo": "assets/lights/bd2-mpl-ab.webp"
         }
        ],
        "gallery": [
-        "assets/lights/bri-bd-mpl-scene2.webp",
-        "assets/lights/bri-bd-mpl-scene1.webp",
+        "assets/lights/bd2-mpl-bk-dusk.webp",
+        "assets/lights/bd2-mpl-bk-day.webp",
+        "assets/lights/bd2-mpl-ab-dusk.webp",
+        "assets/lights/bd2-mpl-ab-day.webp",
         "assets/lights/black-diamond-specs.webp"
        ]
       },
@@ -158,22 +168,26 @@
        "name": "Black Diamond Well Light · Flat Top",
        "watts": "7 W LED",
        "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-well-bk.webp",
+       "photo": "assets/lights/bd2-wellf-bk.webp",
        "options": [
         {
          "id": "bri-yos-well-bk",
          "label": "Black",
          "price": 598,
-         "photo": "assets/lights/bri-yos-well-bk.webp"
+         "photo": "assets/lights/bd2-wellf-bk.webp"
         },
         {
          "id": "bri-yos-well-bz",
          "label": "Brass",
          "price": 598,
-         "photo": "assets/lights/bri-yos-well-bz.webp"
+         "photo": "assets/lights/bd2-wellf-ab.webp"
         }
        ],
        "gallery": [
+        "assets/lights/bd2-wellf-bk-dusk.webp",
+        "assets/lights/bd2-wellf-bk-day.webp",
+        "assets/lights/bd2-wellf-ab-dusk.webp",
+        "assets/lights/bd2-wellf-ab-day.webp",
         "assets/lights/bri-yos-well-scene.webp",
         "assets/lights/bri-yos-well-yard1.webp",
         "assets/lights/bri-yos-well-yard2.webp",
@@ -191,26 +205,26 @@
        "name": "Black Diamond Tiki Light",
        "watts": "G4 LED bulb, 2–3 W",
        "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
-       "photo": "assets/lights/bri-tiki-bk.webp",
+       "photo": "assets/lights/bd2-tiki-bk.webp",
        "options": [
         {
          "id": "bri-tiki-bk",
          "label": "Black",
          "price": 897,
-         "photo": "assets/lights/bri-tiki-bk.webp"
+         "photo": "assets/lights/bd2-tiki-bk.webp"
         },
         {
          "id": "bri-tiki-ab",
          "label": "Brass",
          "price": 897,
-         "photo": "assets/lights/bri-tiki-ab.webp"
+         "photo": "assets/lights/bd2-tiki-ab.webp"
         }
        ],
        "gallery": [
-        "assets/lights/bri-tiki-g3.webp",
-        "assets/lights/bri-tiki-g4.webp",
-        "assets/lights/bri-tiki-g1.webp",
-        "assets/lights/bri-tiki-g2.webp",
+        "assets/lights/bd2-tiki-bk-dusk.webp",
+        "assets/lights/bd2-tiki-bk-day.webp",
+        "assets/lights/bd2-tiki-ab-dusk.webp",
+        "assets/lights/bd2-tiki-ab-day.webp",
         "assets/lights/black-diamond-specs.webp"
        ]
       },
@@ -220,17 +234,18 @@
        "name": "Black Diamond Down Light",
        "watts": "4 W LED",
        "blurb": "Mounts in a tree and shines down like moonlight. Comes in bronze.",
-       "photo": "assets/lights/bri-bd-down.webp",
+       "photo": "assets/lights/bd2-down-ab.webp",
        "options": [
         {
          "id": "bri-bd-down-bz",
          "label": "Brass",
          "price": 447,
-         "photo": "assets/lights/bri-bd-down.webp"
+         "photo": "assets/lights/bd2-down-ab.webp"
         }
        ],
        "gallery": [
-        "assets/lights/bri-bd-down-scene.webp",
+        "assets/lights/bd2-down-ab-dusk.webp",
+        "assets/lights/bd2-down-ab-day.webp",
         "assets/lights/black-diamond-specs.webp"
        ]
       },
@@ -240,22 +255,26 @@
        "name": "Black Diamond Well Light · Grate Top",
        "watts": "7 W LED",
        "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
-       "photo": "assets/lights/bri-yos-wellg-bk.webp",
+       "photo": "assets/lights/bd2-wellg-bk.webp",
        "options": [
         {
          "id": "bri-yos-wellg-bk",
          "label": "Black",
          "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bk.webp"
+         "photo": "assets/lights/bd2-wellg-bk.webp"
         },
         {
          "id": "bri-yos-wellg-bz",
          "label": "Brass",
          "price": 598,
-         "photo": "assets/lights/bri-yos-wellg-bz.webp"
+         "photo": "assets/lights/bd2-wellg-ab.webp"
         }
        ],
        "gallery": [
+        "assets/lights/bd2-wellg-bk-dusk.webp",
+        "assets/lights/bd2-wellg-bk-day.webp",
+        "assets/lights/bd2-wellg-ab-dusk.webp",
+        "assets/lights/bd2-wellg-ab-day.webp",
         "assets/lights/bri-yos-wellg-scene.webp",
         "assets/lights/bri-yos-wellg-yard1.webp",
         "assets/lights/bri-yos-wellg-yard2.webp",
