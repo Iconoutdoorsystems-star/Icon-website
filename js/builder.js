@@ -342,7 +342,7 @@
   }
 
   function update() {
-    let total = 0; let items = 0; const lines = [];
+    let custom = false; let total = 0; let items = 0; const lines = [];
     Object.keys(qty).forEach((id) => {
       const n = qty[id]; const it = all[id];
       if (!n || !it) return;
@@ -368,27 +368,29 @@
       }
       const inc = [];
       if (tier) tier.parts.forEach(([name, n]) => inc.push({ name, qty: n }));
-      else if (lightsN) inc.push({ name: ai.customText || 'Wire and wire nuts, priced on site', qty: 0, tag: 'On site' });
+      else if (lightsN) custom = true;
       if (lightsN) (ai.items || []).forEach((x) => inc.push({ name: x.name, qty: x.perLight ? lightsN * x.perLight : (x.qty || 0) }));
       inc.forEach((x) => lines.push({ id: 'incl-' + x.name, group: '', name: x.name, qty: x.qty, price: 0, incl: true, tag: x.tag }));
     }
-    const was = wasOf(total);
-    bar.total.textContent = money(total);
-    bar.was.textContent = items ? money(was) : '';
+    const was = custom ? 0 : wasOf(total);
+    const callMsg = (ai && ai.customText) || 'Call to confirm custom pricing';
+    if (custom) lines.forEach((l) => { l.noPrice = true; });
+    bar.total.textContent = custom ? callMsg : money(total); bar.total.classList.toggle('is-call', custom);
+    bar.was.textContent = items && !custom ? money(was) : '';
     $('myPkg').hidden = !items;
-    const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
+    const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.noPrice ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
     $('myPkgItems').innerHTML = lines.filter((l) => !l.incl).map(lineHtml).join('') +
       (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');
-    $('myPkgWas').textContent = money(was);
-    $('myPkgNow').textContent = money(total);
-    $('myPkgSave').textContent = items ? `You save ${money(was - total)}` : '';
-    $('buildBook').textContent = `Select package · ${money(total)}`;
+    $('myPkgWas').textContent = custom ? '' : money(was);
+    $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
+    $('myPkgSave').textContent = items && !custom ? `You save ${money(was - total)}` : custom ? 'Over 30 lights: we build a custom project estimate for you.' : '';
+    $('buildBook').textContent = custom ? 'Request my estimate' : `Select package · ${money(total)}`;
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
     bar.see.classList.toggle('is-off', !items);
     sessionStorage.setItem(qtyKey, JSON.stringify(qty));
-    sessionStorage.setItem('iconBuild', JSON.stringify({ service, lines, total, was }));
+    sessionStorage.setItem('iconBuild', JSON.stringify({ service, lines, total: custom ? null : total, was, custom, message: custom ? callMsg : '' }));
   }
 
   root.addEventListener('click', (e) => {

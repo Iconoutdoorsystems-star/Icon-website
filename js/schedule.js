@@ -163,16 +163,18 @@
   };
   const buildText = () => {
     const b = buildOf(); if (!b) return undefined;
+    if (b.custom) return b.lines.map((l) => `${l.qty ? l.qty + ' x ' : ''}${l.group ? l.group + ' ' : ''}${l.name}`).join('\n') + `\n${b.message || 'Call to confirm custom pricing'} (over 30 lights)`;
     return b.lines.map((l) => (l.incl && !l.price ? `${l.qty ? l.qty + ' x ' : ''}${l.name} (${(l.tag || 'included').toLowerCase()})` : `${l.qty} x ${l.group} ${l.name} = ${money(l.lineTotal ?? l.qty * l.price)}`)).join('\n') + `\nEstimated total: ${money(b.total)}`;
   };
   function renderCart() {
     const c = cart(); const el = $('sideCart');
     const b = buildOf();
     if (b) {
-      el.innerHTML = b.lines.map((l) => `<div><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? `<small>${esc(l.group)}</small>` : ''}</span><span>${l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></div>`).join('') +
-        (b.was > b.total ? `<div class="cart-was"><span>Original price</span><s>${money(b.was)}</s></div>` : '') +
+      el.innerHTML = b.lines.map((l) => `<div><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? `<small>${esc(l.group)}</small>` : ''}</span><span>${b.custom ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></div>`).join('') +
+        (b.custom ? `<div class="cart-total"><span>${esc(b.message || 'Call to confirm custom pricing')}</span><span></span></div><a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>` : '') +
+        (b.custom ? '' : (b.was > b.total ? `<div class="cart-was"><span>Original price</span><s>${money(b.was)}</s></div>` : '') +
         `<div class="cart-total"><span>Your price</span><span>${money(b.total)}</span></div>` +
-        `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`;
+        `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`);
       el.hidden = false; return;
     }
     if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }
