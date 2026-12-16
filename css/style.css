@@ -866,3 +866,8 @@ body[data-service="lighting"] .bld-name{display:flex;align-items:center;justify-
 .sw.sw-stainless{background:url(../assets/swatches/stainless.webp?v=2) center/cover no-repeat;}
 /* Well lights: black body with brass top, so show the two-tone circle */
 [data-item^="bri-yos-well"] .sw.sw-brass{background:url(../assets/swatches/bronze-dual.webp?v=2) center/cover no-repeat;}
+/* Lighting: no card box behind each light; a picked light glows around its photo */
+body[data-service="lighting"] .bld-item,body[data-service="lighting"] .bld-item.on,body[data-service="lighting"] .bld-item.sort-flash{background:transparent;border-color:transparent;box-shadow:none;}
+body[data-service="lighting"] .bld-item .bld-art{transition:box-shadow .2s;}
+body[data-service="lighting"] .bld-item.on .bld-art{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 18px -4px rgba(255,255,255,.3);}
+body[data-service="lighting"] .bld-item.sort-flash .bld-art{box-shadow:0 0 0 2px rgba(255,255,255,.8),0 0 26px rgba(255,255,255,.45);}
