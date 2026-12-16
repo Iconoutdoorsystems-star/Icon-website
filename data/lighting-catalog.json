@@ -32,6 +32,11 @@
          "price": 314,
          "photo": "assets/lights/bri-bd-pl-bz.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-bd-pl-scene1.webp",
+        "assets/lights/bri-bd-pl-scene2.webp",
+        "assets/lights/bri-bd-pl-scene3.webp"
        ]
       },
       {
@@ -79,6 +84,9 @@
          "price": 598,
          "photo": "assets/lights/bri-yos-wella-bz.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-yos-well-scene.webp"
        ]
       }
      ]
@@ -132,6 +140,9 @@
          "price": 255,
          "photo": "assets/lights/bri-bd-ww-br.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-bd-ww-scene.webp"
        ]
       },
       {
@@ -154,6 +165,9 @@
          "price": 598,
          "photo": "assets/lights/bri-yos-well-bz.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-yos-well-scene.webp"
        ]
       }
      ]
@@ -222,6 +236,9 @@
          "price": 598,
          "photo": "assets/lights/bri-yos-wellg-bz.webp"
         }
+       ],
+       "gallery": [
+        "assets/lights/bri-yos-well-scene.webp"
        ]
       }
      ]
