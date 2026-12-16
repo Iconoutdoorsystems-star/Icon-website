@@ -345,13 +345,13 @@
         {
          "id": "sol-psh-bz",
          "label": "Bronze",
-         "photo": "assets/lights/sol-psh040.webp",
+         "photo": "assets/lights/sol-psh040b.webp",
          "sizes": [
           {
            "id": "sol-psh040",
            "label": "Small",
            "price": 197,
-           "photo": "assets/lights/sol-psh040.webp"
+           "photo": "assets/lights/sol-psh040b.webp"
           },
           {
            "id": "sol-psh055",
