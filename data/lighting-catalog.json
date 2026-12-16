@@ -319,8 +319,9 @@
         {
          "id": "sol-bsb-cu",
          "label": "Copper",
-         "price": 330,
-         "photo": "assets/lights/sol-up-cu.webp"
+         "price": 0,
+         "photo": "assets/lights/sol-up-cu.webp",
+         "special": true
         }
        ],
        "gallery": [
@@ -363,8 +364,9 @@
         {
          "id": "sol-trad-cu-sm",
          "label": "Copper",
-         "price": 345,
-         "photo": "assets/lights/sol-tp-cu.webp"
+         "price": 0,
+         "photo": "assets/lights/sol-tp-cu.webp",
+         "special": true
         }
        ],
        "gallery": [

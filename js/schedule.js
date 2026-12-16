@@ -163,7 +163,7 @@
   };
   const buildText = () => {
     const b = buildOf(); if (!b) return undefined;
-    if (b.custom) return b.lines.map((l) => `${l.qty ? l.qty + ' x ' : ''}${l.group ? l.group + ' ' : ''}${l.name}`).join('\n') + `\n${b.message || 'Call to confirm custom pricing'} (over 30 lights)`;
+    if (b.custom) return b.lines.map((l) => `${l.qty ? l.qty + ' x ' : ''}${l.group ? l.group + ' ' : ''}${l.name}`).join('\n') + `\n${b.message || 'Call to confirm custom pricing'}`;
     return b.lines.map((l) => (l.incl && !l.price ? `${l.qty ? l.qty + ' x ' : ''}${l.name} (${(l.tag || 'included').toLowerCase()})` : `${l.qty} x ${l.group} ${l.name} = ${money(l.lineTotal ?? l.qty * l.price)}`)).join('\n') + `\nEstimated total: ${money(b.total)}`;
   };
   function renderCart() {

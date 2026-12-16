@@ -77,12 +77,13 @@
   const picsAttr = (it) => { const l = colorPics(it); return l.length > 0 ? ` data-pics="${esc(l.join('|'))}"` : ''; };
   const photoCount = (it) => colorPics(it).length;
   const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${photoCount(it)} photos</span>` : '');
+  const priceTxt = (x) => (x && x.special ? 'Special order · call for pricing' : money(x.price));
   const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
   const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
   const swatchCard = (it, group) => {
     const list = it.options.map((o) => {
-      const choices = Array.isArray(o.sizes) ? o.sizes.map((z) => ({ ...z, photo: z.photo || o.photo })) : [{ id: o.id, label: '', price: o.price, photo: o.photo }];
-      choices.forEach((z) => { all[z.id] = { name: `${it.name} · ${o.label}${z.label ? ', ' + z.label : ''}`, price: z.price, group, type: it.type, w: wattsOf(it) }; });
+      const choices = Array.isArray(o.sizes) ? o.sizes.map((z) => ({ ...z, photo: z.photo || o.photo })) : [{ id: o.id, label: '', price: o.price, photo: o.photo, special: !!o.special }];
+      choices.forEach((z) => { all[z.id] = { name: `${it.name} · ${o.label}${z.label ? ', ' + z.label : ''}`, price: z.price, special: !!(z.special || o.special), group, type: it.type, w: wattsOf(it) }; });
       return { label: o.label, finish: finishOf(o.label), photo: o.photo, choices };
     });
     SW[it.id] = list;
@@ -97,7 +98,7 @@
       <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}</div>
       <p class="bld-name">${esc(it.name)}</p>
       <div class="bld-sws" role="radiogroup" aria-label="Pick a finish">${list.map((x, i) => { const q = has(x); return `<button type="button" class="sw ${x.finish ? 'sw-' + x.finish : 'sw-txt'}${i === oi ? ' is-on' : ''}" role="radio" aria-checked="${i === oi}" data-sw="${i}" data-ids="${x.choices.map((z) => z.id).join(' ')}" title="${esc(x.label)}" aria-label="${esc(x.label)}">${x.finish ? '' : esc(x.label)}<b class="sw-q"${q ? '' : ' hidden'}>${q}</b></button>`; }).join('')}</div>
-      <div class="bld-opt bld-pick${n ? ' on' : ''}${oi < 0 ? ' is-off' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${oi < 0 ? '' : sizesHtml(o, cur)}<span class="bld-opt-p">${money(cur.price)}</span>${stepper(it.name, n)}${it.note ? `<span class="bld-note">${esc(it.note)}</span>` : ''}${(it.included ?? cat.included) ? `<span class="bld-incl">${esc(it.included ?? cat.included)}</span>` : ''}</div>
+      <div class="bld-opt bld-pick${n ? ' on' : ''}${oi < 0 ? ' is-off' : ''}" data-id="${cur.id}"${cur.photo ? ` data-photo="${esc(cur.photo)}"` : ''}>${oi < 0 ? '' : sizesHtml(o, cur)}<span class="bld-opt-p">${priceTxt(cur)}</span>${stepper(it.name, n)}${it.note ? `<span class="bld-note">${esc(it.note)}</span>` : ''}${(it.included ?? cat.included) ? `<span class="bld-incl">${esc(it.included ?? cat.included)}</span>` : ''}</div>
     </article>`;
   };
   const pickFinish = (btn) => {
@@ -107,7 +108,7 @@
     row.dataset.id = cur.id; if (cur.photo) row.dataset.photo = cur.photo;
     row.querySelectorAll('.bld-sizes').forEach((e) => e.remove());
     row.insertAdjacentHTML('afterbegin', sizesHtml(o, cur));
-    row.querySelector('.bld-opt-p').textContent = money(cur.price);
+    row.querySelector('.bld-opt-p').textContent = priceTxt(cur);
     row.querySelector('[data-qty]').textContent = qty[cur.id] || 0;
     row.classList.toggle('on', !!qty[cur.id]);
     row.classList.remove('is-off');
@@ -144,9 +145,9 @@
         const cur = o0.sizes.find((z) => qty[z.id]) || o0.sizes[0];
         o = { id: cur.id, label: o0.label, price: cur.price, photo: cur.photo || o0.photo };
         sz = `<span class="bld-sizes" role="group" aria-label="Pick a size">${o0.sizes.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>`;
-      } else all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, group, type: it.type, w: wattsOf(it) };
+      } else all[o.id] = { name: `${it.name} · ${o.label}`, price: o.price, special: !!o.special, group, type: it.type, w: wattsOf(it) };
       const n = qty[o.id] || 0; if (n) any = true;
-      return `<div class="bld-opt${n ? ' on' : ''}${o.photo ? ' has-pic' : ''}" data-id="${o.id}"${o.photo ? ` data-photo="${esc(o.photo)}" role="button" tabindex="0" aria-label="See ${esc(o.label)}"` : ''}><span class="bld-opt-l">${esc(o.label)}</span><span class="bld-opt-p">${money(o.price)}</span>${stepper(`${it.name} ${o.label}`, n)}${sz}</div>`;
+      return `<div class="bld-opt${n ? ' on' : ''}${o.photo ? ' has-pic' : ''}" data-id="${o.id}"${o.photo ? ` data-photo="${esc(o.photo)}" role="button" tabindex="0" aria-label="See ${esc(o.label)}"` : ''}><span class="bld-opt-l">${esc(o.label)}</span><span class="bld-opt-p">${priceTxt(o)}</span>${stepper(`${it.name} ${o.label}`, n)}${sz}</div>`;
     }).join('');
     const shown = it.options.map((o) => (Array.isArray(o.sizes) ? (() => { const c = o.sizes.find((z) => qty[z.id]) || o.sizes[0]; return { id: c.id, photo: c.photo || o.photo, q: o.sizes.some((z) => qty[z.id]) }; })() : { id: o.id, photo: o.photo, q: qty[o.id] }))
       .reduce((a, o) => a || (o.photo && o.q ? o : null), null) || (() => { const o = it.options.find((x) => x.photo || x.sizes); return o && (o.sizes ? { id: o.sizes[0].id, photo: o.sizes[0].photo || o.photo } : o); })();
@@ -342,11 +343,11 @@
   }
 
   function update() {
-    let custom = false; let total = 0; let items = 0; const lines = [];
+    let custom = false; let special = false; let total = 0; let items = 0; const lines = [];
     Object.keys(qty).forEach((id) => {
       const n = qty[id]; const it = all[id];
       if (!n || !it) return;
-      total += n * it.price; items += n;
+      total += n * it.price; items += n; if (it.special) special = true;
       lines.push({ id, group: it.group, name: it.name, qty: n, price: it.price });
     });
     // Wire + wire nuts: one job allowance picked by the total light count, already
@@ -372,6 +373,7 @@
       if (lightsN) (ai.items || []).forEach((x) => inc.push({ name: x.name, qty: x.perLight ? lightsN * x.perLight : (x.qty || 0) }));
       inc.forEach((x) => lines.push({ id: 'incl-' + x.name, group: '', name: x.name, qty: x.qty, price: 0, incl: true, tag: x.tag }));
     }
+    if (special) custom = true;
     total = Math.round(total * 100) / 100;
     const was = custom ? 0 : wasOf(total);
     const callMsg = (ai && ai.customText) || 'Call to confirm custom pricing';
@@ -385,7 +387,7 @@
       (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');
     $('myPkgWas').textContent = custom ? '' : money(was);
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
-    $('myPkgSave').textContent = items && !custom ? `You save ${money(was - total)}` : custom ? 'Over 30 lights: we build a custom project estimate for you.' : '';
+    $('myPkgSave').textContent = items && !custom ? `You save ${money(was - total)}` : custom ? (special ? 'Copper is a special order. We build a custom project estimate for you.' : 'Over 30 lights: we build a custom project estimate for you.') : '';
     $('buildBook').textContent = custom ? 'Request my estimate' : `Select package · ${money(total)}`;
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
