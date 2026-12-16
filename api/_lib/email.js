@@ -6,10 +6,10 @@
 // callers catch errors so an email hiccup never undoes a saved booking.
 //
 // EMAIL_FROM should be an address on a domain verified in Icon's Resend
-// account, e.g. "Icon Outdoor Systems <bookings@iconoutdoorsystems.com>".
+// account, e.g. "Icon Irrigation & Lighting <bookings@iconoutdoorsystems.com>".
 // Until then Resend's shared test sender is used, which only delivers to
 // the Resend account owner's own inbox.
-const DEFAULT_FROM = 'Icon Outdoor Systems <onboarding@resend.dev>';
+const DEFAULT_FROM = 'Icon Irrigation & Lighting <onboarding@resend.dev>';
 const PHONE = '480-263-1930';
 
 function escapeHtml(s) {
@@ -52,7 +52,7 @@ function wrapEmail(bodyHtml, accent = '#f28c28') {
   <div style="background:#07090c;padding:32px 16px;">
     <div style="font-family:Montserrat,Arial,sans-serif;max-width:540px;margin:0 auto;color:#ede6da;background:#121519;border:1px solid #23272c;border-radius:12px;padding:32px;">
       <p style="margin:0 0 4px;font-size:22px;letter-spacing:4px;color:#ede6da;">ICON</p>
-      <p style="margin:0 0 24px;font-size:11px;letter-spacing:5px;color:#a29d94;">OUTDOOR SYSTEMS</p>
+      <p style="margin:0 0 24px;font-size:11px;letter-spacing:5px;color:#a29d94;">IRRIGATION &amp; LIGHTING</p>
       <div style="height:2px;background:${accent};margin-bottom:24px;"></div>
       ${bodyHtml}
       <p style="margin-top:32px;font-size:13px;color:#a29d94;line-height:1.6;">

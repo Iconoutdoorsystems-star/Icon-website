@@ -51,7 +51,8 @@
               "name": "Drainage check",
               "blurb": "While we are there, we check your drains and runoff.",
               "listPrice": 99,
-              "price": 49.5
+              "price": 49.5,
+              "hidden": true
             }
           ]
         },
@@ -131,7 +132,8 @@
               "name": "Drainage check",
               "blurb": "While we are there, we check your drains and runoff.",
               "listPrice": 99,
-              "price": 49.5
+              "price": 49.5,
+              "hidden": true
             }
           ]
         },
@@ -240,7 +242,8 @@
             }
           ]
         }
-      }
+      },
+      "hidden": true
     }
   },
   "schedule": {
@@ -277,5 +280,6 @@
       }
     ]
   },
-  "_readme_repair": "Repair is one fixed-price call-out per service. price = what the customer pays now, listPrice = the crossed-out regular price. addon = the optional add-on offered right after they pick the repair (its price is half the call-out)."
+  "_readme_repair": "Repair is one fixed-price call-out per service. price = what the customer pays now, listPrice = the crossed-out regular price. addon = the optional add-on offered right after they pick the repair (its price is half the call-out).",
+  "_readme_hidden": "\"hidden\": true files a service or add-on away: it stays here but the site and booking backend skip it. Remove the line to bring it back."
 }

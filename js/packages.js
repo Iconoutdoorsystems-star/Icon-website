@@ -14,7 +14,7 @@
     grid.innerHTML = '<p class="center muted">Packages could not load. Call us at <a data-phone href="#"></a> and we\'ll walk you through them.</p>';
     return;
   }
-  const service = data.services[q.get('service')] ? q.get('service') : 'lighting';
+  const service = data.services[q.get('service')] && !data.services[q.get('service')].hidden ? q.get('service') : 'lighting';
   const svc = data.services[service];
   const typeIds = Object.keys(svc.types);
   const type = typeIds.includes(q.get('type')) ? q.get('type') : typeIds[0];
@@ -24,7 +24,7 @@
   document.body.setAttribute('data-service', service);
   back.href = service + '.html';
   titleEl.textContent = `${svc.name} ${TITLES[type] || t.name.toLowerCase()}`;
-  document.title = `${svc.name} ${t.name} — Icon Outdoor Systems`;
+  document.title = `${svc.name} ${t.name} — Icon Irrigation & Lighting`;
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));

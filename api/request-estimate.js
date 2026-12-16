@@ -87,7 +87,7 @@ module.exports = async (req, res) => {
   try {
     await sendEmail({
       to: contact.email,
-      subject: 'We got your estimate request — Icon Outdoor Systems',
+      subject: 'We got your estimate request — Icon Irrigation & Lighting',
       html: wrapEmail(`
         <p style="margin:0 0 8px;font-size:18px;">Thanks, ${escapeHtml(contact.name.split(' ')[0])}. We got your request.</p>
         <p style="color:#a29d94;font-size:14px;">We'll call you within one business day to talk through your project.</p>

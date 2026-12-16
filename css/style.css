@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Icon Outdoor Systems — shared styles
+   Icon Irrigation & Lighting — shared styles
    Built from the concept mockups: night-dark backgrounds, warm off-white
    type, and one accent color per service (lighting orange, irrigation blue,
    drainage teal). Pages set data-service on <body> to pick the accent.
@@ -176,7 +176,7 @@ body.scrolled .site-header{border-bottom-color:var(--line);}
 .home-logo{width:min(560px,78vw);margin:0 auto;}
 .home-rule{width:min(560px,70vw);height:2px;margin:28px auto 24px;background:linear-gradient(90deg,transparent,var(--lighting),transparent);box-shadow:0 0 12px var(--lighting);}
 .home-question{text-align:center;font-size:clamp(1rem,2vw,1.35rem);letter-spacing:.5em;font-weight:400;margin-bottom:40px;padding-left:.5em;text-transform:uppercase;}
-.service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;width:100%;max-width:1240px;margin:0 auto;padding:0 40px;}
+.service-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:48px;width:100%;max-width:900px;margin:0 auto;padding:0 40px;}
 .service-card{
   --c:var(--lighting);
   position:relative;display:block;aspect-ratio:16/10;border-radius:18px;overflow:hidden;

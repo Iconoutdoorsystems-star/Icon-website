@@ -58,13 +58,13 @@
   const addDays = (isoDate, n) => { const [y, m, d] = isoDate.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, d + n)); return iso(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); };
   const dateLabel = (isoDate) => { const [y, m, d] = isoDate.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
   const pkg = () => {
-    const s = data.services[state.service]; if (!s) return null;
+    const s = data.services[state.service]; if (!s || s.hidden) return null;
     const t = s.types[state.type]; if (!t) return null;
     const p = t.packages.find((x) => x.id === state.packageId); if (!p) return null;
     return { s, t, p };
   };
   const money = (n) => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
-  const addonsOf = () => { const i = pkg(); return i && Array.isArray(i.t.addons) && i.t.addons.length ? i.t.addons : null; };
+  const addonsOf = () => { const i = pkg(); const l = i && Array.isArray(i.t.addons) ? i.t.addons.filter((x) => !x.hidden) : []; return l.length ? l : null; };
   const pickedAddons = () => (addonsOf() || []).filter((a) => (state.addons || []).includes(a.id));
   // Cart: the package plus the add-on (if they took it). Fixed-price
   // packages (repair call-outs) have a real total; others are a starting price.
@@ -101,7 +101,7 @@
     sel.innerHTML = entries.map(([v, label]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(label)}</option>`).join('');
   }
   function refreshPicker() {
-    const sKeys = Object.keys(data.services);
+    const sKeys = Object.keys(data.services).filter((k) => !data.services[k].hidden);
     if (!data.services[state.service]) state.service = sKeys[0];
     fillSelect($('pService'), sKeys.map((k) => [k, data.services[k].name]), state.service);
     const types = data.services[state.service].types;

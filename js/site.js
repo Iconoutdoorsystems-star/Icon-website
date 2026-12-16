@@ -1,4 +1,4 @@
-/* Icon Outdoor Systems — shared header + footer for every page.
+/* Icon Irrigation & Lighting — shared header + footer for every page.
    Each page has <div id="site-header"></div> and <div id="site-footer"></div>
    and sets data-page (and optionally data-service) on <body>.
    Change the phone number or footer links here once and every page updates. */
@@ -38,7 +38,7 @@
   document.querySelectorAll('.hero-logo').forEach((img) => {
     if (img.closest('a')) return;
     const a = document.createElement('a');
-    a.href = 'index.html'; a.setAttribute('aria-label', 'Icon Outdoor Systems home');
+    a.href = 'index.html'; a.setAttribute('aria-label', 'Icon Irrigation & Lighting home');
     img.replaceWith(a); a.appendChild(img);
   });
 

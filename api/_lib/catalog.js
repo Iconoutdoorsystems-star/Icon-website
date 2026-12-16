@@ -8,10 +8,11 @@ const TYPE_NAMES = { install: 'New installation', repair: 'Repair', maintenance:
 
 function findPackage(service, type, packageId) {
   const s = catalog.services[service];
+  if (s && s.hidden) return null; // filed away
   const t = s && s.types[type];
   const p = t && t.packages.find((x) => x.id === String(packageId));
   if (!p) return null;
-  return { serviceName: s.name, typeName: t.name, pkg: p, addons: Array.isArray(t.addons) ? t.addons : [] };
+  return { serviceName: s.name, typeName: t.name, pkg: p, addons: Array.isArray(t.addons) ? t.addons.filter((a) => !a.hidden) : [] };
 }
 
 function findWindow(windowId) {

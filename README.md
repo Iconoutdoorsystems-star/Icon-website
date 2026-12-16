@@ -1,4 +1,4 @@
-# Icon Outdoor Systems website
+# Icon Irrigation & Lighting website
 
 Static site + small serverless backend, built to run on Vercel. No build step and no npm packages.
 
