@@ -400,34 +400,34 @@
        "name": "Traditional Large Path Light",
        "watts": "2.5 W LED",
        "blurb": "Taller path light with a wide top. Tap a color to see it.",
-       "photo": "assets/lights/sol-tpl-bk.webp",
+       "photo": "assets/lights/sol-tpl2-bk.webp",
        "options": [
         {
          "id": "sol-trad-bk-lg",
          "label": "Black",
          "price": 246,
-         "photo": "assets/lights/sol-tpl-bk.webp"
+         "photo": "assets/lights/sol-tpl2-bk.webp"
         },
         {
          "id": "sol-psh055",
          "label": "Bronze",
          "price": 218,
-         "photo": "assets/lights/sol-tpl-bz.webp"
+         "photo": "assets/lights/sol-tpl2-bz.webp"
         },
         {
          "id": "sol-pth055-ab",
          "label": "Brass",
          "price": 218,
-         "photo": "assets/lights/sol-tpl-ab.webp"
+         "photo": "assets/lights/sol-tpl2-ab.webp"
         }
        ],
        "gallery": [
-        "assets/lights/sol-tpl-bk-dusk.webp",
-        "assets/lights/sol-tpl-bk-day.webp",
-        "assets/lights/sol-tpl-bz-dusk.webp",
-        "assets/lights/sol-tpl-bz-day.webp",
-        "assets/lights/sol-tpl-ab-dusk.webp",
-        "assets/lights/sol-tpl-ab-day.webp"
+        "assets/lights/sol-tpl2-bk-dusk.webp",
+        "assets/lights/sol-tpl2-bk-day.webp",
+        "assets/lights/sol-tpl2-bz-dusk.webp",
+        "assets/lights/sol-tpl2-bz-day.webp",
+        "assets/lights/sol-tpl2-ab-dusk.webp",
+        "assets/lights/sol-tpl2-ab-day.webp"
        ]
       }
      ]
