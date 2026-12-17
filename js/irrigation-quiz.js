@@ -55,7 +55,7 @@
   const COUNT_LABEL = { plants: 'Plant count', trees: 'Tree count', cactus: 'Cactus count', pots: 'Potted plant count' };
   const sub = (lbl, html) => `<div class="iq-subq"><p class="iq-sub">${lbl}</p>${html}</div>`;
   const STEPS = [
-    { n: 1, q: 'What needs water?', row: 'What needs water?', done: () => A.types.length && A.ok1,
+    { n: 1, q: 'What needs water?', row: 'What needs water?', edit: 'Edit type', done: () => A.types.length && A.ok1,
       say: () => A.types.map((t) => label(TYPES, t)).join(', '),
       body: () => chips('types', TYPES, A.types, true) + (A.types.length ? '<div class="iq-next"><button type="button" class="btn btn-solid" data-next="1">Next</button></div>' : '') },
     { n: 2, q: 'About how many?', row: 'How many?', edit: 'Edit count', done: () => A.types.length && countsDone(),
