@@ -1031,3 +1031,4 @@ body.irr-locked #builder{display:none;}
 .pkg-more{background:none;border:0;padding:0;color:#7cc4ff;font:inherit;font-size:.85rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;letter-spacing:normal;text-transform:none;}
 .my-pkg-price[hidden],.my-pkg-save[hidden],.my-pkg-list[hidden]{display:none;}
 #myPkg .my-pkg-btn{margin-top:18px;}
+.my-pkg-fine{margin:14px 0 0;font-size:.85rem;opacity:.7;}
