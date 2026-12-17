@@ -1026,3 +1026,8 @@ body[data-service="irrigation"] .bld-tier:not(.bld-extra) .bld-item{flex:0 0 min
 /* Irrigation: products stay hidden until the questions are done; then only what fits shows */
 body.irr-locked #builder{display:none;}
 .bld-tier.irr-hide{display:none !important;}
+/* Irrigation package card: compact, parts list opens on tap */
+.my-pkg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.pkg-more{background:none;border:0;padding:0;color:#7cc4ff;font:inherit;font-size:.85rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;letter-spacing:normal;text-transform:none;}
+.my-pkg-price[hidden],.my-pkg-save[hidden],.my-pkg-list[hidden]{display:none;}
+#myPkg .my-pkg-btn{margin-top:18px;}

@@ -215,6 +215,13 @@
   const edit = document.getElementById('iqEdit');
   if (edit) edit.addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
+  // Package card: the parts list stays tucked away until they tap "See what's included".
+  const more = document.getElementById('myPkgMore');
+  if (more) more.addEventListener('click', () => {
+    const list = document.getElementById('myPkgItems'); const open = list.hidden;
+    list.hidden = !open; more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'Hide' : "See what's included";
+  });
   draw();
   if (window.iconBuilder) apply(); else document.addEventListener('builder:ready', () => apply(), { once: true });
 })();

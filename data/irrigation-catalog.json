@@ -241,7 +241,7 @@
   }
  ],
  "package": {
-  "title": "Your custom irrigation package",
+  "title": "Schedule irrigation install",
   "markup": 1.4,
   "includes": [
    "Delivery, installation & clean-up",
@@ -251,6 +251,7 @@
   "specialNote": "Your tech confirms the final design and price. We build a custom project estimate for you.",
   "includesInList": true,
   "button": "Place deposit $100.00",
-  "inclTitle": "Included with your system"
+  "inclTitle": "Included with your system",
+  "hideCustomNote": true
  }
 }

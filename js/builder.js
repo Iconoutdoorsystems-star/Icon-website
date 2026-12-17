@@ -422,6 +422,10 @@
       (inclLines.length ? `<li class="my-pkg-sub">${esc(pk.inclTitle || 'Included with your lights')}</li>${inclLines.map(lineHtml).join('')}` : '');
     $('myPkgWas').textContent = custom ? '' : money(was);
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
+    // Irrigation: no "call to confirm" lines on the package card, just the deposit button.
+    const quiet = custom && pk.hideCustomNote;
+    $('myPkgNow').closest('.my-pkg-price').hidden = quiet;
+    if ($('myPkgNote')) $('myPkgNote').hidden = quiet;
     const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? (pk.specialNote || 'Copper and Tiki lights are call for pricing. We build a custom project estimate for you.') : 'Over 30 lights: we build a custom project estimate for you.') : '';
     $('buildBook').textContent = pk.button || (custom ? 'Request my estimate' : `Select package · ${money(total)}`);
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';

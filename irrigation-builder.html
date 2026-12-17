@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261220t">
+<link rel="stylesheet" href="css/style.css?v=20261220u">
 <script src="js/site.js" defer></script>
-<script src="js/builder.js?v=20261220t" defer></script>
-<script src="js/irrigation-quiz.js?v=20261220t" defer></script>
+<script src="js/builder.js?v=20261220u" defer></script>
+<script src="js/irrigation-quiz.js?v=20261220u" defer></script>
 <script src="js/terms-modal.js" defer></script>
 </head>
 <body class="irr-locked" data-page="builder" data-service="irrigation">
@@ -29,11 +29,11 @@
     <section class="irr-quiz" id="irrQuiz" aria-label="Tell us what needs water"></section>
     <div id="builder" data-catalog="data/irrigation-catalog.json"></div>
     <section class="my-pkg" id="myPkg" hidden aria-live="polite">
-      <h2 id="myPkgTitle">Your custom irrigation package</h2>
+      <h2 id="myPkgTitle">Schedule irrigation install</h2>
       <div class="my-pkg-cols is-one">
         <div>
-          <h3>Your system and parts</h3>
-          <ul class="my-pkg-list" id="myPkgItems"></ul>
+          <h3 class="my-pkg-h">Your system and parts <button type="button" class="pkg-more" id="myPkgMore" aria-expanded="false" aria-controls="myPkgItems">See what's included</button></h3>
+          <ul class="my-pkg-list" id="myPkgItems" hidden></ul>
         </div>
       </div>
       <p class="my-pkg-price"><s class="pkg-was" id="myPkgWas"></s> <strong id="myPkgNow"></strong></p>
