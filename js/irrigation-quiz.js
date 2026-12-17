@@ -18,7 +18,7 @@
   const box = document.getElementById('irrQuiz');
   if (!box) return;
   const KEY = 'iconIrrQuiz';
-  const A = Object.assign({ types: [], counts: {}, grass: '', age: '', areas: [], high: '', power: '', phone: '', plumb: '', done: false }, JSON.parse(sessionStorage.getItem(KEY) || '{}'));
+  const A = Object.assign({ types: [], counts: {}, grass: '', age: '', areas: [], high: '', power: '', phone: '', plumb: '', ok1: false, ok4: false, done: false }, JSON.parse(sessionStorage.getItem(KEY) || '{}'));
   const save = () => sessionStorage.setItem(KEY, JSON.stringify(A));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -26,7 +26,7 @@
   const DRIP = ['plants', 'trees', 'cactus', 'pots'];
   const COUNTS = [['10', '1 to 10'], ['20', '11 to 20'], ['30', '21 to 30'], ['40', '31 to 40'], ['50', '41 to 50'], ['60', '50+']];
   const GRASS = [['200', 'Up to 200'], ['400', '200 to 400'], ['600', '400 to 600'], ['800', '600 to 800'], ['1000', '800 to 1,000'], ['1001', 'Over 1,000']];
-  const AGES = [['new', 'New'], ['existing', 'Existing'], ['both', 'Both']];
+  const AGES = [['new', 'New plants'], ['existing', 'Existing plants'], ['both', 'A mix of new and existing']];
   const AREAS = [['front', 'Front yard'], ['side', 'Side yards'], ['back', 'Backyard'], ['walls', 'Retaining or planter walls']];
   const NAME = { plants: 'plants', trees: 'trees', cactus: 'cactus', pots: 'potted plants' };
 
@@ -46,40 +46,46 @@
   const hasGrass = () => A.types.includes('grass');
   const countsDone = () => drips().every((t) => A.counts[t]) && (!hasGrass() || A.grass);
   const areasDone = () => A.areas.length && (!A.areas.includes('walls') || A.high);
-  const powerDone = () => A.power === 'yes' || (A.power === 'no' && A.phone);
-  const ready = () => A.types.length && countsDone() && A.age && areasDone() && powerDone() && A.plumb;
+  const powerDone = () => A.power === 'yes' || A.power === 'unsure' || (A.power === 'no' && A.phone);
+  const ready = () => A.types.length && A.ok1 && countsDone() && A.age && areasDone() && A.ok4 && powerDone() && A.plumb;
 
-  // A step shrinks to one line once it's answered, so the list stays short.
-  const wasDone = {};
-  const step = (n, q, help, body, done) => {
-    const just = done && !wasDone[n]; wasDone[n] = !!done;
-    return `<div class="iq-step${done ? ' is-done' : ''}${just ? ' just-done' : ''}"><div class="iq-head"><p class="iq-kick">Step ${n} of 6</p><h2 class="iq-q">${q}</h2>${help && !done ? `<p class="iq-help">${help}</p>` : ''}</div><div class="iq-body">${body}</div></div>`;
-  };
-  // Sub-questions sit side by side once they're answered.
-  const sub = (label, html, done) => `<div class="iq-subq${done ? ' is-done' : ''}">${label ? `<p class="iq-sub">${label}</p>` : ""}${html}</div>`;
+  // One step at a time. Answered steps become short summary rows (with Edit) above it.
+  let editing = 0; // step number being changed, 0 = none
+  const label = (list, v) => (list.find((x) => x[0] === v) || [, ''])[1];
   const COUNT_LABEL = { plants: 'Plant count', trees: 'Tree count', cactus: 'Cactus count', pots: 'Potted plant count' };
+  const sub = (lbl, html) => `<div class="iq-subq"><p class="iq-sub">${lbl}</p>${html}</div>`;
+  const STEPS = [
+    { n: 1, q: 'What needs water?', row: 'What needs water?', done: () => A.types.length && A.ok1,
+      say: () => A.types.map((t) => label(TYPES, t)).join(', '),
+      body: () => chips('types', TYPES, A.types, true) + (A.types.length ? '<div class="iq-next"><button type="button" class="btn btn-solid" data-next="1">Next</button></div>' : '') },
+    { n: 2, q: 'About how many?', row: 'How many?', edit: 'Edit count', done: () => A.types.length && countsDone(),
+      say: () => [...drips().map((t) => `${COUNT_LABEL[t]}: ${label(COUNTS, A.counts[t])}`), ...(hasGrass() ? [`Grass: ${label(GRASS, A.grass)} sq ft`] : [])].join('  ·  '),
+      body: () => `<div class="iq-subs">${drips().map((t) => sub(COUNT_LABEL[t], chips('count-' + t, COUNTS, A.counts[t] || '', false))).join('')}${hasGrass() ? sub('Grass size (sq ft)', chips('grass', GRASS, A.grass, false)) : ''}</div>` },
+    { n: 3, q: 'Are your plants new, existing, or a mix?', row: 'New or existing?', done: () => !!A.age,
+      say: () => label(AGES, A.age), body: () => chips('age', AGES, A.age, false) },
+    { n: 4, q: 'What areas are getting water?', row: 'Areas', done: () => areasDone() && A.ok4,
+      say: () => A.areas.map((a) => label(AREAS, a)).join(', ') + (A.areas.includes('walls') ? `  ·  Walls higher than the house: ${label(YN, A.high)}` : ''),
+      body: () => chips('areas', AREAS, A.areas, true) + (A.areas.includes('walls') ? sub('Are any walls higher than the house?', chips('high', YN, A.high, false)) : '') + (areasDone() ? '<div class="iq-next"><button type="button" class="btn btn-solid" data-next="4">Next</button></div>' : '') },
+    { n: 5, q: 'Can the irrigation timer plug into electricity?', row: 'Timer power', done: powerDone,
+      say: () => (A.power === 'yes' ? 'Yes, it can plug in' : A.power === 'unsure' ? 'Unsure' : `No outlet  ·  Phone timer: ${label(YN, A.phone)}`),
+      body: () => chips('power', [...YN, ['unsure', 'Unsure']], A.power, false) + (A.power === 'no' ? sub('Do you want the timer to connect to your phone?', chips('phone', YN, A.phone, false)) : '') },
+    { n: 6, q: 'Do you need plumbing work?', row: 'Plumbing work', done: () => !!A.plumb,
+      say: () => label(YN, A.plumb), body: () => chips('plumb', YN, A.plumb, false) },
+  ];
+  const curStep = () => editing || (STEPS.find((x) => !x.done()) || { n: 7 }).n;
   function draw() {
-    let h = step(1, 'What needs water?', 'Pick all that apply.', chips('types', TYPES, A.types, true), A.types.length && !open.types);
-    if (A.types.length) {
-      let b = '';
-      drips().forEach((t) => { b += sub(COUNT_LABEL[t], chips('count-' + t, COUNTS, A.counts[t] || '', false), !!A.counts[t]); });
-      if (hasGrass()) b += sub('Grass size (sq ft)', chips('grass', GRASS, A.grass, false), !!A.grass);
-      h += step(2, 'About how many?', 'A close guess is fine. No need to count.', `<div class="iq-subs">${b}</div>`, countsDone());
-    }
-    if (A.types.length && countsDone()) h += step(3, 'New, existing, or both?', '', chips('age', AGES, A.age, false), !!A.age);
-    if (A.age) {
-      let b = sub('', chips('areas', AREAS, A.areas, true), A.areas.length && !open.areas);
-      if (A.areas.includes('walls')) b += sub('Walls higher than the house?', chips('high', YN, A.high, false), !!A.high);
-      h += step(4, 'What areas are getting water?', 'Pick all that apply.', `<div class="iq-subs">${b}</div>`, areasDone() && !open.areas);
-    }
-    if (A.age && areasDone()) {
-      let b = sub('', chips('power', YN, A.power, false), !!A.power);
-      if (A.power === 'no') b += sub('Connect the timer to your phone?', chips('phone', YN, A.phone, false), !!A.phone);
-      h += step(5, 'Can the irrigation timer plug into electricity?', '', `<div class="iq-subs">${b}</div>`, powerDone());
-    }
-    if (A.age && areasDone() && powerDone()) h += step(6, 'Do you need any plumbing work?', 'Like a new backflow device, pressure regulator or hose bib.', chips('plumb', YN, A.plumb, false), !!A.plumb);
-    h += `<div class="iq-go"><button type="button" class="btn btn-solid" id="iqGo"${ready() ? '' : ' disabled'}>Show my system</button></div>`;
-    box.innerHTML = `<div class="iq-card">${h}<p class="iq-undo">Picked the wrong one? Tap it again to change it.</p></div>`;
+    const cur = curStep();
+    let rows = ''; let now = '';
+    STEPS.forEach((x) => {
+      if (x.n === cur) {
+        now = `<div class="iq-step iq-now"><p class="iq-kick">Step ${x.n} of 6</p><h2 class="iq-q">${x.q}</h2><div class="iq-body">${x.body()}</div>${editing === 2 || editing === 5 ? '<div class="iq-next"><button type="button" class="btn btn-solid" data-done="1">Done</button></div>' : ''}</div>`;
+        rows += now; now = '';
+      } else if (x.done() && (x.n < cur || editing)) {
+        rows += `<div class="iq-row"><span class="iq-row-q">${x.row}</span><span class="iq-row-a">${esc(x.say())}</span><button type="button" class="iq-edit" data-edit="${x.n}">${x.edit || 'Edit'}</button></div>`;
+      }
+    });
+    const go = cur === 7 ? `<div class="iq-go"><button type="button" class="btn btn-solid" id="iqGo">Show my system</button></div>` : '';
+    box.innerHTML = `<div class="iq-card${cur === 7 ? ' is-all' : ''}">${rows}${go}</div>`;
   }
 
   // ---------- Package math ----------
@@ -128,6 +134,11 @@
   function apply(pick) {
     const B = window.iconBuilder; if (!B) return;
     const root = document.getElementById('builder');
+    // Poly, PVC and mixed sit side by side so prices are easy to compare.
+    if (!root.querySelector('.irr-systems')) {
+      const secs = ['sec-poly-drip-irrigation', 'sec-pvc-irrigation', 'sec-mixed-irrigation'].map((x) => document.getElementById(x)).filter(Boolean);
+      if (secs.length) { const w = document.createElement('div'); w.className = 'irr-systems'; secs[0].before(w); secs.forEach((x) => w.appendChild(x)); }
+    }
     const { out, best, big, zones } = plan();
     window.irrPlan = A.done ? out : {};
     const off = (sid, isOff, msg) => {
@@ -136,7 +147,7 @@
       if (isOff) sec.querySelectorAll('.bld-item[data-id]').forEach((c) => { if (B.qty[c.dataset.id]) B.setQty(c.dataset.id, 0); });
     };
     off('sec-plumbing', !(A.done && A.plumb === 'yes'), A.done ? 'Not needed for what you picked' : 'Answer the questions above to see these');
-    off('sec-timers', !(A.done && A.power === 'no'), A.done ? 'Not needed. Your timer can plug in' : 'Answer the questions above to see these');
+    off('sec-timers', !(A.done && A.power === 'no'), !A.done ? 'Answer the questions above to see these' : A.power === 'unsure' ? 'Your tech will check your power on site' : 'Not needed. Your timer can plug in');
     off('sec-leak-detection-meter', !A.done, 'Answer the questions above to see this');
     // Timers: show the one that fits (phone or not), sized to the zones.
     const st = zones <= 1 ? 1 : zones <= 2 ? 2 : zones <= 4 ? 4 : zones <= 6 ? 6 : 0;
@@ -159,8 +170,6 @@
       const nm = card.querySelector('.bld-name');
       nm.textContent = p ? p.name : B.all[id].name;
       if (p) {
-        nm.insertAdjacentHTML('beforebegin', id === best ? '<p class="iq-best">Best fit for you</p>' : '');
-        card.querySelector('.bld-art').insertAdjacentHTML('afterend', `<ul class="bld-details">${p.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`);
         const tag = card.querySelector('.bld-ptag'); if (tag) tag.textContent = p.custom ? 'Call for custom pricing' : 'Call for pricing';
       }
       if (!p && B.qty[id]) B.setQty(id, 0);
@@ -171,17 +180,24 @@
     B.update();
   }
 
+  const unlock = () => { if (A.done) { A.done = false; apply(false); } };
   box.addEventListener('click', (e) => {
     const m = e.target.closest('[data-more]');
     if (m) { open[m.dataset.more] = true; draw(); return; }
+    const ed = e.target.closest('[data-edit]');
+    if (ed) { editing = Number(ed.dataset.edit); unlock(); save(); draw(); return; }
+    if (e.target.closest('[data-done]')) { const x = STEPS[editing - 1]; if (!x || x.done()) editing = 0; save(); draw(); return; }
+    const nx = e.target.closest('[data-next]');
+    if (nx) { A['ok' + nx.dataset.next] = true; if (editing == nx.dataset.next) editing = 0; save(); draw(); return; }
     const c = e.target.closest('.iq-chip');
     if (c) {
       const q = c.dataset.q; const v = c.dataset.v;
-      if (q === 'types' || q === 'areas') { const l = A[q]; const i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v); open[q] = false; }
+      if (q === 'types' || q === 'areas') { const l = A[q]; const i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v); open[q] = false; A[q === 'types' ? 'ok1' : 'ok4'] = false; }
       else if (q.startsWith('count-')) A.counts[q.slice(6)] = A.counts[q.slice(6)] === v ? '' : v;
       else A[q] = A[q] === v ? '' : v;
-      if (A.done) { A.done = false; apply(false); }
-      save(); draw(); return;
+      // A single-answer step closes as soon as it's answered.
+      if (editing && (editing === 3 || editing === 6) && STEPS[editing - 1].done()) editing = 0;
+      unlock(); save(); draw(); return;
     }
     if (e.target.closest('#iqGo') && ready()) {
       A.done = true; save(); apply(true);
