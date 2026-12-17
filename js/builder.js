@@ -70,7 +70,7 @@
     const gal = it.gallery || [];
     const out = [];
     const add = (p) => { if (!p) return; out.push(p); const stem = p.replace(/\.[a-z]+$/i, '') + '-'; gal.forEach((g) => { if (g.startsWith(stem)) out.push(g); }); };
-    it.options.forEach((o) => { add(o.photo); (Array.isArray(o.sizes) ? o.sizes : []).forEach((z) => add(z.photo)); });
+    (it.options || []).forEach((o) => { add(o.photo); (Array.isArray(o.sizes) ? o.sizes : []).forEach((z) => add(z.photo)); });
     add(it.photo);
     return [...new Set([...out, ...gal])];
   };
@@ -78,7 +78,7 @@
   const picPrices = (it) => {
     const gal = it.gallery || []; const map = {};
     const put = (ph, x) => { if (!ph) return; const t = priceTxt(x); const stem = ph.replace(/\.[a-z]+$/i, '') + '-'; [ph, ...gal.filter((g) => g.startsWith(stem))].forEach((u) => { if (!(u in map)) map[u] = t; }); };
-    it.options.forEach((o) => { if (Array.isArray(o.sizes)) o.sizes.forEach((z) => put(z.photo || o.photo, z)); else put(o.photo, o); });
+    (it.options || []).forEach((o) => { if (Array.isArray(o.sizes)) o.sizes.forEach((z) => put(z.photo || o.photo, z)); else put(o.photo, o); });
     return colorPics(it).map((u) => map[u] || '');
   };
   const picsAttr = (it) => { const l = colorPics(it); return l.length > 0 ? ` data-pics="${esc(l.join('|'))}" data-pp="${esc(picPrices(it).join('|'))}"` : ''; };
@@ -187,7 +187,7 @@
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <p class="bld-name">${esc(it.name)}</p>
-      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${priceTxt(it)}</span></div>
+      <div class="bld-art${it.photo ? ' has-photo' : ''}${it.photo ? galAttr(it) : ''}"${it.photo ? picsAttr(it) : ''}>${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">${galDots(it)}` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${priceTxt(it)}</span></div>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -446,7 +446,7 @@
     const pr = e.target.closest('.bld-opt[data-photo]');
     if (pr) showPic(pr);
     // Irrigation: tap a package card to pick it, tap again to take it off.
-    const pc = service === 'irrigation' && !e.target.closest('[data-step]') && e.target.closest('.bld-item[data-id]');
+    const pc = service === 'irrigation' && !e.target.closest('[data-step]') && !e.target.closest('.bld-art.has-photo') && e.target.closest('.bld-item[data-id]');
     if (pc) { setQty(pc.dataset.id, qty[pc.dataset.id] ? 0 : 1); update(); return; }
     const b = e.target.closest('[data-step]');
     if (!b) return;

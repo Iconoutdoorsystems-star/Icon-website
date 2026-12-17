@@ -597,7 +597,10 @@
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
-     "photo": ""
+     "photo": "assets/img/irrigation/hunter-node-bt.webp",
+     "gallery": [
+      "assets/img/irrigation/hunter-node-bt-installed.webp"
+     ]
     },
     {
      "id": "sp-node",
@@ -607,7 +610,10 @@
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
-     "photo": ""
+     "photo": "assets/img/irrigation/hunter-node-100.webp",
+     "gallery": [
+      "assets/img/irrigation/hunter-node-100-installed.webp"
+     ]
     }
    ],
    "full": true
