@@ -55,13 +55,13 @@
   const COUNT_LABEL = { plants: 'Plant count', trees: 'Tree count', cactus: 'Cactus count', pots: 'Potted plant count' };
   const sub = (lbl, html) => `<div class="iq-subq"><p class="iq-sub">${lbl}</p>${html}</div>`;
   const STEPS = [
-    { n: 1, q: 'What needs water?', row: 'What needs water?', edit: 'Edit type', done: () => A.types.length && A.ok1,
+    { n: 1, q: 'What needs water?', row: 'What needs water?', done: () => A.types.length && A.ok1,
       say: () => A.types.map((t) => label(TYPES, t)).join(', '),
       body: () => chips('types', TYPES, A.types, true) + (A.types.length ? '<div class="iq-next"><button type="button" class="btn btn-solid" data-next="1">Next</button></div>' : '') },
-    { n: 2, q: 'About how many?', row: 'How many?', edit: 'Edit count', done: () => A.types.length && countsDone(),
+    { n: 2, q: 'About how many?', row: 'How many?', done: () => A.types.length && countsDone(),
       say: () => [...drips().map((t) => `${COUNT_LABEL[t]}: ${label(COUNTS, A.counts[t])}`), ...(hasGrass() ? [`Grass: ${label(GRASS, A.grass)} sq ft`] : [])].join('  ·  '),
       body: () => `<div class="iq-subs">${drips().map((t) => sub(COUNT_LABEL[t], chips('count-' + t, COUNTS, A.counts[t] || '', false))).join('')}${hasGrass() ? sub('Grass size (sq ft)', chips('grass', GRASS, A.grass, false)) : ''}</div>` },
-    { n: 3, q: 'Are your plants new, existing, or a mix?', row: 'New or existing?', edit: 'Edit type', done: () => !!A.age,
+    { n: 3, q: 'Are your plants new, existing, or a mix?', row: 'New or existing?', done: () => !!A.age,
       say: () => label(AGES, A.age), body: () => chips('age', AGES, A.age, false) },
     { n: 4, q: 'What areas are getting water?', row: 'Areas', done: () => areasDone() && A.ok4,
       say: () => A.areas.map((a) => label(AREAS, a)).join(', ') + (A.areas.includes('walls') ? `  ·  Walls higher than the house: ${label(YN, A.high)}` : ''),
@@ -81,7 +81,7 @@
         now = `<div class="iq-step iq-now"><p class="iq-kick">Step ${x.n} of 6</p><h2 class="iq-q">${x.q}</h2><div class="iq-body">${x.body()}</div>${editing === 2 || editing === 5 ? '<div class="iq-next"><button type="button" class="btn btn-solid" data-done="1">Done</button></div>' : ''}</div>`;
         rows += now; now = '';
       } else if (x.done() && (x.n < cur || editing)) {
-        rows += `<div class="iq-row"><span class="iq-row-q">${x.row}</span><span class="iq-row-a">${esc(x.say())}</span><button type="button" class="iq-edit" data-edit="${x.n}">${x.edit || 'Edit'}</button></div>`;
+        rows += `<div class="iq-row"><span class="iq-row-q">${x.row}</span><span class="iq-row-a">${esc(x.say())}</span><button type="button" class="iq-edit" data-edit="${x.n}" aria-label="Edit ${x.row}"><span>Edit</span></button></div>`;
       }
     });
     const go = cur === 7 ? `<div class="iq-go"><button type="button" class="btn btn-solid" id="iqGo">Show my system</button></div>` : '';

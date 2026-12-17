@@ -1004,3 +1004,10 @@ body[data-service="irrigation"] .bld-tier:not(.bld-extra) .bld-item{flex:0 0 min
 .irr-systems .bld-head h2{font-size:clamp(1.4rem,2.3vw,2rem);}
 .irr-systems > .bld-tier{position:relative;}
 .irr-systems > .bld-tier.irr-best::before{content:"Best fit for you";position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7cc4ff;white-space:nowrap;}
+/* Edit button: slanted like the logo, with its orange and blue slashes */
+.iq-edit{position:relative;padding:7px 16px 7px 30px;border-radius:3px;border:1px solid rgba(255,255,255,.45);background:transparent;transform:skewX(-16deg);letter-spacing:.08em;text-transform:uppercase;font-size:.74rem;font-weight:700;transition:background .2s,border-color .2s;}
+.iq-edit > span{display:inline-block;transform:skewX(16deg);}
+.iq-edit::before,.iq-edit::after{content:"";position:absolute;top:6px;bottom:6px;width:3px;}
+.iq-edit::before{left:10px;background:#c06a2b;}
+.iq-edit::after{left:16px;background:#2b6fd6;}
+.iq-edit:hover{background:rgba(255,255,255,.08);border-color:#fff;}
