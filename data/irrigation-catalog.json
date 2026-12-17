@@ -27,7 +27,7 @@
     {
      "id": "irr-pvc",
      "type": "drip",
-     "name": "Thick-wall PVC drip irrigation",
+     "name": "All-PVC drip irrigation",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
@@ -43,7 +43,7 @@
     {
      "id": "irr-spr",
      "type": "sprinkler",
-     "name": "Thick-wall PVC sprinkler irrigation",
+     "name": "PVC sprinkler irrigation",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
@@ -59,7 +59,7 @@
     {
      "id": "irr-mix-poly",
      "type": "drip",
-     "name": "Thick-wall poly drip + PVC sprinkler irrigation",
+     "name": "Thick-wall poly drip + PVC sprinkler",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
@@ -75,7 +75,7 @@
     {
      "id": "irr-mix-pvc",
      "type": "sprinkler",
-     "name": "Thick-wall PVC drip + PVC sprinkler irrigation",
+     "name": "All-PVC drip + PVC sprinkler",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
