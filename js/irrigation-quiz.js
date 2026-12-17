@@ -176,7 +176,40 @@
       card.querySelector('.bld-name').textContent = p ? p.name : B.all[id].name;
       const tag = card.querySelector('.bld-ptag'); if (tag) tag.textContent = p && p.custom ? 'Call for custom pricing' : 'Call for pricing';
     });
+    if (A.done) getQuote();
+    priced();
     B.update();
+  }
+
+  // ---------- Prices ----------
+  // The server works out each price from the answers (part costs never reach the page).
+  // Until a price comes back, or if it can't, the card says "Call for pricing".
+  const BASE = {}; // the catalog's own price and special flag, to go back to
+  let Q = null; let qKey = '';
+  const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function priced() {
+    const B = window.iconBuilder; if (!B) return;
+    const root = document.getElementById('builder');
+    const prices = Q && A.done ? Object.assign({}, Q.systems, Q.plumbing) : {};
+    [...SYS, 'sp-bf-full', 'sp-bf-reg', 'sp-bf-bib', 'sp-bf-only'].forEach((id) => {
+      const it = B.all[id]; if (!it) return;
+      if (!BASE[id]) BASE[id] = { price: it.price, special: it.special };
+      const v = prices[id];
+      const ok = typeof v === 'number' && v > 0;
+      it.price = ok ? v : BASE[id].price; it.special = ok ? false : BASE[id].special;
+      const tag = root.querySelector(`.bld-item[data-id="${id}"] .bld-ptag`);
+      if (tag && ok) tag.textContent = money(v);
+    });
+  }
+  function getQuote() {
+    const body = { types: A.types, counts: A.counts, grass: A.grass, power: A.power };
+    const key = JSON.stringify(body);
+    if (key === qKey) return;
+    qKey = key; Q = null;
+    fetch('/api/irrigation-quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (key !== qKey || !d) return; Q = d; priced(); window.iconBuilder.update(); })
+      .catch(() => {});
   }
 
   // After each pick, glide down to the next thing to pick: plumbing, then timers, then the deposit.
