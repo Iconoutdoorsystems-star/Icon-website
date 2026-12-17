@@ -552,7 +552,8 @@
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
-     "bleed": true
+     "bleed": true,
+     "hideDetails": true
     },
     {
      "id": "sp-bf-reg",
@@ -586,7 +587,8 @@
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
-     "bleed": true
+     "bleed": true,
+     "hideDetails": true
     },
     {
      "id": "sp-bf-bib",
@@ -616,7 +618,8 @@
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
-     "bleed": true
+     "bleed": true,
+     "hideDetails": true
     },
     {
      "id": "sp-bf-only",
@@ -644,7 +647,8 @@
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
-     "bleed": true
+     "bleed": true,
+     "hideDetails": true
     },
     {
      "id": "sp-flume",
@@ -661,7 +665,8 @@
       "Leak alerts on your phone, down to 0.01 gallons per minute",
       "Shows use by fixture: shower, toilet, sprinklers and more",
       "Runs on batteries that last up to 5 years"
-     ]
+     ],
+     "hideDetails": true
     },
     {
      "id": "sp-node-bt",
@@ -674,7 +679,8 @@
      "photo": "assets/img/irrigation/hunter-node-bt.webp",
      "gallery": [
       "assets/img/irrigation/hunter-node-bt-installed.webp"
-     ]
+     ],
+     "hideDetails": true
     },
     {
      "id": "sp-node",
@@ -687,7 +693,8 @@
      "photo": "assets/img/irrigation/hunter-node-100.webp",
      "gallery": [
       "assets/img/irrigation/hunter-node-100-installed.webp"
-     ]
+     ],
+     "hideDetails": true
     }
    ],
    "full": true

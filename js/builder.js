@@ -165,7 +165,7 @@
       <p class="bld-name">${esc(it.name)}</p>
       <div class="bld-art${pic ? ' has-photo' : ''}${galAttr(it)}"${picsAttr(it)}>${pic ? `<img src="${esc(pic)}" alt="${esc(it.name)}" loading="lazy">` : icon(it.type)}${galDots(it)}${tagOpt ? `<span class="bld-ptag">${priceTxt(tagOpt)}</span>` : ''}</div>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
-      ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
+      ${it.blurb && !it.hideDetails && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       <div class="bld-opts">${rows}</div>
       ${it.note ? `<p class="bld-note">${esc(it.note)}</p>` : ''}
       ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
@@ -189,10 +189,11 @@
       <p class="bld-name">${esc(it.name)}</p>
       <div class="bld-art${it.photo ? ' has-photo' : ''}${it.bleed ? ' is-bleed' : ''}${it.photo ? galAttr(it) : ''}"${it.photo ? picsAttr(it) : ''}>${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">${galDots(it)}` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${priceTxt(it)}</span></div>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
-      ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
-      ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${it.blurb && !it.hideDetails && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
+      ${Array.isArray(it.details) && !it.hideDetails ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <p class="bld-price">${priceTxt(it)}${it.unit ? ` <span>${esc(it.unit)}</span>` : ''}</p>
       ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
+      ${service === 'irrigation' ? `<button type="button" class="bld-select" aria-label="Select ${esc(it.name)}"><span class="sel-off">Select</span><span class="sel-on">✓ Selected</span></button>` : ''}
       <div class="stepper" role="group" aria-label="How many ${esc(it.name)}">
         <button type="button" data-step="-1" aria-label="One less">−</button>
         <output data-qty>${n}</output>

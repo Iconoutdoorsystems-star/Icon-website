@@ -943,3 +943,8 @@ body[data-service="irrigation"] .bld-item[data-id]{cursor:pointer;}
 body[data-service="irrigation"] .bld-item .bld-soon{display:none;}
 body[data-service="irrigation"] .bld-item .bld-details{align-content:start;flex:0 0 auto;}
 .bld-art.has-photo.is-bleed{border-color:transparent;}.bld-art.has-photo.is-bleed > img:first-child{object-fit:cover;padding:0;}
+.bld-select{display:block;width:100%;margin-top:auto;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer;}
+.bld-select:hover{background:rgba(255,255,255,.1);}
+.bld-select .sel-on{display:none;}
+.bld-item.on .bld-select{background:#fff;color:#111;border-color:#fff;}
+.bld-item.on .bld-select .sel-on{display:inline;}.bld-item.on .bld-select .sel-off{display:none;}
