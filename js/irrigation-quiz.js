@@ -61,7 +61,7 @@
     { n: 2, q: 'About how many?', row: 'How many?', edit: 'Edit count', done: () => A.types.length && countsDone(),
       say: () => [...drips().map((t) => `${COUNT_LABEL[t]}: ${label(COUNTS, A.counts[t])}`), ...(hasGrass() ? [`Grass: ${label(GRASS, A.grass)} sq ft`] : [])].join('  ·  '),
       body: () => `<div class="iq-subs">${drips().map((t) => sub(COUNT_LABEL[t], chips('count-' + t, COUNTS, A.counts[t] || '', false))).join('')}${hasGrass() ? sub('Grass size (sq ft)', chips('grass', GRASS, A.grass, false)) : ''}</div>` },
-    { n: 3, q: 'Are your plants new, existing, or a mix?', row: 'New or existing?', done: () => !!A.age,
+    { n: 3, q: 'Are your plants new, existing, or a mix?', row: 'New or existing?', edit: 'Edit type', done: () => !!A.age,
       say: () => label(AGES, A.age), body: () => chips('age', AGES, A.age, false) },
     { n: 4, q: 'What areas are getting water?', row: 'Areas', done: () => areasDone() && A.ok4,
       say: () => A.areas.map((a) => label(AREAS, a)).join(', ') + (A.areas.includes('walls') ? `  ·  Walls higher than the house: ${label(YN, A.high)}` : ''),
