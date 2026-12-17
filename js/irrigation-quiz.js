@@ -115,71 +115,84 @@
     const emitters = dv ? [`${emit}-pack of drip emitters`] : [];
     const zones = (n, kind) => `${n}-zone ${kind}`;
     const out = {};
-    if (dv && !hasGrass()) {
-      out['irr-poly'] = { name: zones(dv, 'poly drip system'), parts: [...dripValves, `Up to ${ft(dv * 150)} ft of poly pipe`, ...emitters, 'Up to 100 ft of 1/8" emitter tubing', ...common(dv)] };
+    const polyDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/8" emitter tubing'] : [];
+    const pvcDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/8" emitter tubing'] : [];
+    // Drip only: poly or PVC drip, side by side. Grass only: PVC sprinklers.
+    // Grass and drip: sprinklers with poly drip, or sprinklers with PVC drip.
+    if (dv && !gv) {
+      out['irr-poly'] = { name: zones(dv, 'poly drip system'), parts: [...dripValves, ...polyDrip, ...common(dv)] };
+      out['irr-pvc'] = { name: zones(dv, 'PVC drip system'), parts: [...dripValves, ...pvcDrip, ...common(dv)] };
+    } else if (gv && !dv) {
+      out['irr-spr'] = { name: zones(gv, 'PVC sprinkler system'), parts: [...grassParts, ...common(gv)], custom: big };
+    } else if (dv && gv) {
+      out['irr-mix-poly'] = { name: zones(dv + gv, 'sprinkler & poly drip system'), parts: [...dripValves, ...polyDrip, ...grassParts, ...common(dv + gv)], custom: big };
+      out['irr-mix-pvc'] = { name: zones(dv + gv, 'sprinkler & PVC drip system'), parts: [...dripValves, ...pvcDrip, ...grassParts, ...common(dv + gv)], custom: big };
     }
-    if ((dv || gv) && !(dv && gv)) {
-      const kind = dv && gv ? 'PVC drip & sprinkler system' : dv ? 'PVC drip system' : 'PVC sprinkler system';
-      const pvcDrip = dv ? [`Up to ${ft(dv * 150)} ft of PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/8" emitter tubing'] : [];
-      out['irr-pvc'] = { name: zones(dv + gv, kind), parts: [...dripValves, ...pvcDrip, ...grassParts, ...common(dv + gv)], custom: big };
-    }
-    if (dv && gv) {
-      out['irr-mix'] = { name: zones(dv + gv, 'mixed irrigation system'), parts: [...dripValves, `Up to ${ft(dv * 150)} ft of poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/8" emitter tubing', ...grassParts, ...common(dv + gv)], custom: big };
-    }
-    const best = dv && gv ? 'irr-mix' : dv ? 'irr-poly' : 'irr-pvc';
+    const best = '';
     return { out, best, big, zones: dv + gv };
   }
 
   // ---------- Show the result on the system cards ----------
-  function apply(pick) {
+  // Before the answers are in, the products are hidden. After, only what fits shows:
+  // the 1 or 2 systems to compare, then plumbing and timers only if they need them.
+  const SYS = ['irr-poly', 'irr-pvc', 'irr-spr', 'irr-mix-poly', 'irr-mix-pvc'];
+  const secOf = (id) => { const c = document.querySelector(`#builder .bld-item[data-id="${id}"]`); return c && c.closest('.bld-tier'); };
+  function apply() {
     const B = window.iconBuilder; if (!B) return;
     const root = document.getElementById('builder');
-    // Poly, PVC and mixed sit side by side so prices are easy to compare.
     if (!root.querySelector('.irr-systems')) {
-      const secs = ['sec-poly-drip-irrigation', 'sec-pvc-irrigation', 'sec-mixed-irrigation'].map((x) => document.getElementById(x)).filter(Boolean);
+      const secs = SYS.map(secOf).filter(Boolean);
       if (secs.length) { const w = document.createElement('div'); w.className = 'irr-systems'; secs[0].before(w); secs.forEach((x) => w.appendChild(x)); }
     }
-    const { out, best, big, zones } = plan();
+    const { out, zones } = plan();
     window.irrPlan = A.done ? out : {};
-    const off = (sid, isOff, msg) => {
-      const sec = document.getElementById(sid); if (!sec) return;
-      sec.classList.toggle('irr-off', isOff); sec.dataset.off = msg;
-      if (isOff) sec.querySelectorAll('.bld-item[data-id]').forEach((c) => { if (B.qty[c.dataset.id]) B.setQty(c.dataset.id, 0); });
+    const show = (sec, on) => {
+      if (!sec) return;
+      sec.classList.toggle('irr-hide', !on);
+      if (!on) sec.querySelectorAll('.bld-item[data-id]').forEach((c) => { if (B.qty[c.dataset.id]) B.setQty(c.dataset.id, 0); });
     };
-    off('sec-plumbing', !(A.done && A.plumb === 'yes'), A.done ? 'Not needed for what you picked' : 'Answer the questions above to see these');
-    off('sec-timers', !(A.done && A.power === 'no'), !A.done ? 'Answer the questions above to see these' : A.power === 'unsure' ? 'Your tech will check your power on site' : 'Not needed. Your timer can plug in');
-    // Timers: show the one that fits (phone or not), sized to the zones.
+    show(document.getElementById('sec-plumbing'), A.done && A.plumb === 'yes');
+    show(document.getElementById('sec-timers'), A.done && A.power === 'no');
+    // Timers: the one that fits (phone or not), sized to the zones.
     const st = zones <= 1 ? 1 : zones <= 2 ? 2 : zones <= 4 ? 4 : zones <= 6 ? 6 : 0;
     [['sp-node-bt', 'yes', 'Hunter Node-BT'], ['sp-node', 'no', 'Hunter Node digital']].forEach(([id, ph, nm]) => {
       const c = root.querySelector(`.bld-item[data-id="${id}"]`); if (!c) return;
-      const show = !A.done || A.power !== 'no' || A.phone === ph;
-      c.style.display = show ? '' : 'none'; if (!show && B.qty[id]) B.setQty(id, 0);
-      const name = A.done && A.power === 'no' && show ? (st ? `${nm} ${st}-station timer` : `${nm} timers for ${zones} zones`) : B.all[id].name;
+      const on = A.done && A.power === 'no' && A.phone === ph;
+      c.style.display = on ? '' : 'none'; if (!on && B.qty[id]) B.setQty(id, 0);
+      const name = on ? (st ? `${nm} ${st}-station timer` : `${nm} timers for ${zones} zones`) : B.all[id].name;
       c.querySelector('.bld-name').textContent = name;
-      if (A.done && A.power === 'no' && show) window.irrPlan[id] = { name, parts: [] };
+      if (on) window.irrPlan[id] = { name, parts: [] };
     });
     document.body.classList.toggle('irr-locked', !A.done);
-    ['irr-poly', 'irr-pvc', 'irr-mix'].forEach((id) => {
-      const card = root.querySelector(`.bld-item[data-id="${id}"]`); if (!card) return;
-      const sec = card.closest('.bld-tier');
+    let n = 0;
+    SYS.forEach((id) => {
+      const sec = secOf(id); if (!sec) return;
       const p = A.done && out[id];
-      sec.classList.toggle('irr-off', !p); sec.dataset.off = A.done ? 'Not a match for what you picked' : 'Answer the questions above to see this system';
-      sec.classList.toggle('irr-best', A.done && id === best);
-      card.querySelectorAll('.bld-details, .iq-best, .iq-nomatch').forEach((e) => e.remove());
-      const nm = card.querySelector('.bld-name');
-      nm.textContent = p ? p.name : B.all[id].name;
-      if (p) {
-        const tag = card.querySelector('.bld-ptag'); if (tag) tag.textContent = p.custom ? 'Call for custom pricing' : 'Call for pricing';
-      }
-      if (!p && B.qty[id]) B.setQty(id, 0);
+      show(sec, !!p); if (p) n += 1;
+      const card = sec.querySelector('.bld-item');
+      card.querySelectorAll('.bld-details, .iq-best').forEach((e) => e.remove());
+      card.querySelector('.bld-name').textContent = p ? p.name : B.all[id].name;
+      const tag = card.querySelector('.bld-ptag'); if (tag) tag.textContent = p && p.custom ? 'Call for custom pricing' : 'Call for pricing';
     });
-    if (pick && out[best]) {
-      ['irr-poly', 'irr-pvc', 'irr-mix'].forEach((id) => B.setQty(id, id === best ? 1 : 0));
-    }
+    const wrap = root.querySelector('.irr-systems'); if (wrap) wrap.classList.toggle('is-one', n === 1);
     B.update();
   }
 
-  const unlock = () => { if (A.done) { A.done = false; apply(false); } };
+  // After each pick, glide down to the next thing to pick: plumbing, then timers, then the deposit.
+  const visible = (el) => el && !el.classList.contains('irr-hide');
+  document.getElementById('builder').addEventListener('click', (e) => {
+    const card = e.target.closest('.bld-item[data-id]');
+    if (!card || e.target.closest('.bld-art.has-photo')) return;
+    setTimeout(() => {
+      const B = window.iconBuilder; if (!B || !B.qty[card.dataset.id]) return;
+      const id = card.dataset.id; const plumb = document.getElementById('sec-plumbing'); const tim = document.getElementById('sec-timers');
+      const order = SYS.includes(id) ? [plumb, tim] : card.closest('#sec-plumbing') ? [tim] : [];
+      const next = order.find(visible) || document.getElementById('myPkg');
+      if (next && !next.hidden) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  });
+
+  const unlock = () => { if (A.done) { A.done = false; apply(); } };
   box.addEventListener('click', (e) => {
     const m = e.target.closest('[data-more]');
     if (m) { open[m.dataset.more] = true; draw(); return; }
@@ -199,8 +212,8 @@
       unlock(); save(); draw(); return;
     }
     if (e.target.closest('#iqGo') && ready()) {
-      A.done = true; save(); apply(true);
-      const sec = document.querySelector('.bld-tier.irr-best');
+      A.done = true; save(); apply();
+      const sec = document.querySelector('.irr-systems');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
@@ -208,5 +221,5 @@
   if (edit) edit.addEventListener('click', () => box.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
   draw();
-  if (window.iconBuilder) apply(false); else document.addEventListener('builder:ready', () => apply(false), { once: true });
+  if (window.iconBuilder) apply(); else document.addEventListener('builder:ready', () => apply(), { once: true });
 })();

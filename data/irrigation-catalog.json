@@ -4,9 +4,9 @@
  "tiers": [
   {
    "id": "poly",
-   "brand": "Poly drip irrigation",
-   "collection": "Poly drip",
-   "tagline": "Flexible poly pipe for plants, trees, cactus and pots.",
+   "brand": "Thick-wall poly drip irrigation",
+   "collection": "",
+   "tagline": "",
    "fixtures": [
     {
      "id": "irr-poly",
@@ -22,14 +22,14 @@
   },
   {
    "id": "pvc",
-   "brand": "PVC irrigation",
-   "collection": "PVC drip & sprinklers",
-   "tagline": "Thick-wall PVC pipe. Drip risers for plants, sprinklers for grass.",
+   "brand": "Thick-wall PVC drip irrigation",
+   "collection": "",
+   "tagline": "",
    "fixtures": [
     {
      "id": "irr-pvc",
-     "type": "sprinkler",
-     "name": "PVC system",
+     "type": "drip",
+     "name": "PVC drip system",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
@@ -39,15 +39,51 @@
    ]
   },
   {
-   "id": "mix",
-   "brand": "Mixed irrigation",
-   "collection": "Poly drip + PVC sprinklers",
-   "tagline": "Poly drip for your plants and PVC sprinklers for your grass.",
+   "id": "spr",
+   "brand": "Thick-wall PVC sprinkler irrigation",
+   "collection": "",
+   "tagline": "",
    "fixtures": [
     {
-     "id": "irr-mix",
+     "id": "irr-spr",
+     "type": "sprinkler",
+     "name": "PVC sprinkler system",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": ""
+    }
+   ]
+  },
+  {
+   "id": "mixpoly",
+   "brand": "PVC sprinkler & poly drip irrigation",
+   "collection": "",
+   "tagline": "",
+   "fixtures": [
+    {
+     "id": "irr-mix-poly",
      "type": "drip",
-     "name": "Mixed irrigation system",
+     "name": "Sprinkler and poly drip system",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": ""
+    }
+   ]
+  },
+  {
+   "id": "mixpvc",
+   "brand": "PVC sprinkler & PVC drip irrigation",
+   "collection": "",
+   "tagline": "",
+   "fixtures": [
+    {
+     "id": "irr-mix-pvc",
+     "type": "sprinkler",
+     "name": "Sprinkler and PVC drip system",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
