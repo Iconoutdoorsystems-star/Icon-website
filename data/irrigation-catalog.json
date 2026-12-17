@@ -16,7 +16,13 @@
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
-     "photo": ""
+     "photo": "assets/img/irrigation/valve-poly-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-poly-diagram.webp",
+      "assets/img/irrigation/valve-lid-gravel.webp",
+      "assets/img/irrigation/valve-lid-grass.webp"
+     ],
+     "bleed": true
     },
     {
      "id": "irr-pvc",
@@ -26,7 +32,13 @@
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
-     "photo": ""
+     "photo": "assets/img/irrigation/valve-pvc-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-pvc-diagram.webp",
+      "assets/img/irrigation/valve-lid-gravel.webp",
+      "assets/img/irrigation/valve-lid-grass.webp"
+     ],
+     "bleed": true
     },
     {
      "id": "irr-spr",
@@ -36,7 +48,13 @@
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
-     "photo": ""
+     "photo": "assets/img/irrigation/valve-pvc-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-pvc-diagram.webp",
+      "assets/img/irrigation/valve-lid-grass.webp",
+      "assets/img/irrigation/valve-lid-gravel.webp"
+     ],
+     "bleed": true
     },
     {
      "id": "irr-mix-poly",
@@ -46,7 +64,13 @@
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
-     "photo": ""
+     "photo": "assets/img/irrigation/valve-mix-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-mix-diagram.webp",
+      "assets/img/irrigation/valve-lid-grass.webp",
+      "assets/img/irrigation/valve-lid-gravel.webp"
+     ],
+     "bleed": true
     },
     {
      "id": "irr-mix-pvc",
@@ -56,7 +80,13 @@
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
-     "photo": ""
+     "photo": "assets/img/irrigation/valve-pvc-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-pvc-diagram.webp",
+      "assets/img/irrigation/valve-lid-grass.webp",
+      "assets/img/irrigation/valve-lid-gravel.webp"
+     ],
+     "bleed": true
     }
    ]
   }
