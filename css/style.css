@@ -948,3 +948,26 @@ body[data-service="irrigation"] .bld-item .bld-details{align-content:start;flex:
 .bld-select .sel-on{display:none;}
 .bld-item.on .bld-select{background:#fff;color:#111;border-color:#fff;}
 .bld-item.on .bld-select .sel-on{display:inline;}.bld-item.on .bld-select .sel-off{display:none;}
+/* Irrigation questions */
+.irr-quiz{max-width:860px;margin:10px auto 34px;}
+.iq-card{border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:26px 26px 22px;background:rgba(255,255,255,.03);}
+.iq-step{margin-bottom:22px;}
+.iq-q{display:flex;align-items:center;gap:12px;font-size:clamp(1.15rem,2.2vw,1.45rem);margin:0 0 6px;}
+.iq-q span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;font-size:.95rem;flex:0 0 30px;}
+.iq-help{margin:0 0 12px 42px;opacity:.7;font-size:.95rem;}
+.iq-sub{margin:14px 0 8px 42px;font-weight:600;}
+.iq-chips{display:flex;flex-wrap:wrap;gap:10px;margin-left:42px;}
+.iq-chip{padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer;}
+.iq-chip:hover{background:rgba(255,255,255,.1);}
+.iq-chip.is-on{background:#fff;color:#111;border-color:#fff;}
+.iq-go{text-align:center;margin-top:6px;}
+.iq-go .btn[disabled]{opacity:.4;cursor:not-allowed;}
+@media (max-width:640px){.iq-card{padding:20px 16px;}.iq-help,.iq-sub,.iq-chips{margin-left:0;}.iq-chip{padding:9px 14px;}}
+/* Systems stay blurred until the questions are done */
+body.irr-locked .bld-tier:not(.bld-extra) .bld-line,.bld-tier.irr-nomatch .bld-line{filter:blur(5px);opacity:.45;pointer-events:none;user-select:none;}
+body.irr-locked .bld-tier:not(.bld-extra) .bld-head::after{content:"Answer the questions above to see this system";display:block;margin-top:8px;font-size:.9rem;opacity:.7;}
+.bld-tier.irr-nomatch .bld-line{filter:blur(3px);}
+.bld-tier.irr-nomatch .bld-head::after{content:"Not a match for what you picked";display:block;margin-top:8px;font-size:.9rem;opacity:.7;}
+.iq-nomatch{display:none;}
+.iq-best{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7cc4ff;}
+body[data-service="irrigation"] .bld-tier:not(.bld-extra) .bld-item{flex:0 0 min(100%,420px);max-width:420px;}

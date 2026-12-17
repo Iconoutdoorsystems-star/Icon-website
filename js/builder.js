@@ -183,7 +183,7 @@
   };
   const card = (it, group) => {
     if (Array.isArray(it.options)) return optionCard(it, group);
-    all[it.id] = { name: it.name, price: it.price, special: !!it.special, group, type: it.type, w: wattsOf(it) };
+    all[it.id] = { name: it.name, price: it.price, special: !!it.special, group, type: it.type, w: wattsOf(it), one: it.oneOf || '' };
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <p class="bld-name">${esc(it.name)}</p>
@@ -367,6 +367,13 @@
       if (ownTr && it.type === 'transformer') return;
       items += n;
       lines.push({ id, group: it.group, name: it.name, qty: n, price: it.price });
+      // Irrigation: the questions (js/irrigation-quiz.js) fill in each system's name and parts.
+      const plan = window.irrPlan && window.irrPlan[id];
+      if (plan) {
+        lines[lines.length - 1].name = plan.name; lines[lines.length - 1].group = '';
+        if (plan.custom) custom = true;
+        plan.parts.forEach((x) => lines.push({ id: id + '-' + x, group: '', name: x, qty: 0, price: 0, incl: true }));
+      }
     });
     // Wire + wire nuts: one job allowance picked by the total light count, already
     // taxed and marked up. It is spread over the lights (floor(A/N) each, +$1 to the
@@ -448,7 +455,12 @@
     if (pr) showPic(pr);
     // Irrigation: tap a package card to pick it, tap again to take it off.
     const pc = service === 'irrigation' && !e.target.closest('[data-step]') && !e.target.closest('.bld-art.has-photo') && e.target.closest('.bld-item[data-id]');
-    if (pc) { setQty(pc.dataset.id, qty[pc.dataset.id] ? 0 : 1); update(); return; }
+    if (pc) {
+      const on = !qty[pc.dataset.id]; const one = all[pc.dataset.id] && all[pc.dataset.id].one;
+      // A system is one pick: picking one takes the others off.
+      if (on && one) Object.keys(qty).forEach((k) => { if (all[k] && all[k].one === one) setQty(k, 0); });
+      setQty(pc.dataset.id, on ? 1 : 0); update(); return;
+    }
     const b = e.target.closest('[data-step]');
     if (!b) return;
     const id = b.closest('[data-id]').dataset.id;
@@ -484,6 +496,8 @@
     $('myPkg').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   update();
+  window.iconBuilder = { setQty, update, qty, all };
+  document.dispatchEvent(new CustomEvent('builder:ready'));
 })();
 
 // "Sort product": tap to slide out jump buttons; each one scrolls to its section.

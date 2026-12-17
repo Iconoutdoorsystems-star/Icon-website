@@ -1,522 +1,67 @@
 {
- "_readme": "Irrigation build-your-estimate page (irrigation-builder.html). Packages: drip (valve + filter + pressure regulator) and grass (valve only), 1 to 5 valves. Per valve: up to 200 ft thick-wall poly or 350 ft thick-wall PVC. 1 valve box per 3 valves. Prices not set yet: packages are special (call for pricing) until Icon sends prices. To add a photo, put it in assets/img/irrigation/ and set \"photo\".",
+ "_readme": "Irrigation build-your-estimate page (irrigation-builder.html). The visitor answers a few questions (js/irrigation-quiz.js) and the quiz fills in the poly, PVC and mixed system cards. Drip: 1 zone valve (with filter and pressure regulator) per plant type, 150 ft of pipe per drip valve. Grass: 1 valve per 200 sq ft, 3 sprinkler heads per 100 sq ft, 300 ft of PVC per grass valve, over 1,000 sq ft is custom pricing. Prices not set yet: everything is call for pricing.",
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "tiers": [
   {
    "id": "poly",
    "brand": "Poly drip irrigation",
-   "collection": "Thick-wall poly",
-   "tagline": "Every drip zone comes with a filter and a pressure regulator.",
-   "lines": [
+   "collection": "Poly drip",
+   "tagline": "Flexible poly pipe for plants, trees, cactus and pots.",
+   "fixtures": [
     {
-     "title": "",
-     "items": [
-      {
-       "id": "dr-poly-1",
-       "type": "drip",
-       "name": "1-zone poly system",
-       "blurb": "",
-       "details": [
-        "1 drip valve with a filter and pressure regulator",
-        "1 valve box",
-        "Up to 200 ft of thick-wall poly tubing (1 valve × 200 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-poly-2",
-       "type": "drip",
-       "name": "2-zone poly system",
-       "blurb": "",
-       "details": [
-        "2 drip valves, each with a filter and pressure regulator",
-        "1 valve box",
-        "Up to 400 ft of thick-wall poly tubing (2 valves × 200 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-poly-3",
-       "type": "drip",
-       "name": "3-zone poly system",
-       "blurb": "",
-       "details": [
-        "3 drip valves, each with a filter and pressure regulator",
-        "1 valve box",
-        "Up to 600 ft of thick-wall poly tubing (3 valves × 200 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-poly-4",
-       "type": "drip",
-       "name": "4-zone poly system",
-       "blurb": "",
-       "details": [
-        "4 drip valves, each with a filter and pressure regulator",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 800 ft of thick-wall poly tubing (4 valves × 200 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-poly-5",
-       "type": "drip",
-       "name": "5-zone poly system",
-       "blurb": "",
-       "details": [
-        "5 drip valves, each with a filter and pressure regulator",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 1,000 ft of thick-wall poly tubing (5 valves × 200 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      }
-     ]
+     "id": "irr-poly",
+     "type": "drip",
+     "name": "Poly drip system",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": ""
     }
    ]
   },
   {
    "id": "pvc",
-   "brand": "PVC drip irrigation",
-   "collection": "Thick-wall PVC",
-   "tagline": "Every drip zone comes with a filter and a pressure regulator.",
-   "lines": [
+   "brand": "PVC irrigation",
+   "collection": "PVC drip & sprinklers",
+   "tagline": "Thick-wall PVC pipe. Drip risers for plants, sprinklers for grass.",
+   "fixtures": [
     {
-     "title": "",
-     "items": [
-      {
-       "id": "dr-pvc-1",
-       "type": "drip",
-       "name": "1-zone PVC system",
-       "blurb": "",
-       "details": [
-        "1 drip valve with a filter and pressure regulator",
-        "1 valve box",
-        "Up to 350 ft of thick-wall PVC (1 valve × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-pvc-2",
-       "type": "drip",
-       "name": "2-zone PVC system",
-       "blurb": "",
-       "details": [
-        "2 drip valves, each with a filter and pressure regulator",
-        "1 valve box",
-        "Up to 700 ft of thick-wall PVC (2 valves × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-pvc-3",
-       "type": "drip",
-       "name": "3-zone PVC system",
-       "blurb": "",
-       "details": [
-        "3 drip valves, each with a filter and pressure regulator",
-        "1 valve box",
-        "Up to 1,050 ft of thick-wall PVC (3 valves × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-pvc-4",
-       "type": "drip",
-       "name": "4-zone PVC system",
-       "blurb": "",
-       "details": [
-        "4 drip valves, each with a filter and pressure regulator",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 1,400 ft of thick-wall PVC (4 valves × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-pvc-5",
-       "type": "drip",
-       "name": "5-zone PVC system",
-       "blurb": "",
-       "details": [
-        "5 drip valves, each with a filter and pressure regulator",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 1,750 ft of thick-wall PVC (5 valves × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      }
-     ]
+     "id": "irr-pvc",
+     "type": "sprinkler",
+     "name": "PVC system",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": ""
     }
    ]
   },
   {
    "id": "mix",
-   "brand": "Mixed poly and PVC drip",
-   "collection": "Poly and PVC",
-   "tagline": "Every drip zone comes with a filter and a pressure regulator.",
-   "lines": [
+   "brand": "Mixed irrigation",
+   "collection": "Poly drip + PVC sprinklers",
+   "tagline": "Poly drip for your plants and PVC sprinklers for your grass.",
+   "fixtures": [
     {
-     "title": "",
-     "items": [
-      {
-       "id": "dr-mix-1-1",
-       "type": "drip",
-       "name": "2-zone poly & PVC system",
-       "blurb": "",
-       "details": [
-        "2 drip valves, each with a filter and pressure regulator",
-        "1 valve box",
-        "Up to 200 ft of thick-wall poly tubing (1 valve × 200 ft)",
-        "Up to 350 ft of thick-wall PVC (1 valve × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-mix-2-2",
-       "type": "drip",
-       "name": "4-zone poly & PVC system",
-       "blurb": "",
-       "details": [
-        "4 drip valves, each with a filter and pressure regulator",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 400 ft of thick-wall poly tubing (2 valves × 200 ft)",
-        "Up to 700 ft of thick-wall PVC (2 valves × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-mix-3pvc-2poly",
-       "type": "drip",
-       "name": "5-zone poly & PVC system",
-       "blurb": "",
-       "details": [
-        "5 drip valves, each with a filter and pressure regulator",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 400 ft of thick-wall poly tubing (2 valves × 200 ft)",
-        "Up to 1,050 ft of thick-wall PVC (3 valves × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "dr-mix-2pvc-3poly",
-       "type": "drip",
-       "name": "5-zone poly & PVC system",
-       "blurb": "",
-       "details": [
-        "5 drip valves, each with a filter and pressure regulator",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 600 ft of thick-wall poly tubing (3 valves × 200 ft)",
-        "Up to 700 ft of thick-wall PVC (2 valves × 350 ft)",
-        "10 round in-ground valve boxes",
-        "10 risers with free-flow outlet ports",
-        "PVC fittings: 20 tees and 10 90° elbows",
-        "Up to 200 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 50 drip emitters (0.5 to 15 gallons per hour) for cactus, plants and trees",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "grass",
-   "brand": "Grass irrigation",
-   "collection": "Thick-wall PVC",
-   "tagline": "Full sprinkler coverage for your lawn. Grass systems use the valve only.",
-   "lines": [
-    {
-     "title": "",
-     "items": [
-      {
-       "id": "gr-pvc-1",
-       "type": "sprinkler",
-       "name": "1-zone grass system",
-       "blurb": "",
-       "details": [
-        "1 grass valve",
-        "1 valve box",
-        "Up to 350 ft of thick-wall PVC (1 valve × 350 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "gr-pvc-2",
-       "type": "sprinkler",
-       "name": "2-zone grass system",
-       "blurb": "",
-       "details": [
-        "2 grass valves",
-        "1 valve box",
-        "Up to 700 ft of thick-wall PVC (2 valves × 350 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "gr-pvc-3",
-       "type": "sprinkler",
-       "name": "3-zone grass system",
-       "blurb": "",
-       "details": [
-        "3 grass valves",
-        "1 valve box",
-        "Up to 1,050 ft of thick-wall PVC (3 valves × 350 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "gr-pvc-4",
-       "type": "sprinkler",
-       "name": "4-zone grass system",
-       "blurb": "",
-       "details": [
-        "4 grass valves",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 1,400 ft of thick-wall PVC (4 valves × 350 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      },
-      {
-       "id": "gr-pvc-5",
-       "type": "sprinkler",
-       "name": "5-zone grass system",
-       "blurb": "",
-       "details": [
-        "5 grass valves",
-        "2 valve boxes (1 box holds up to 3 valves)",
-        "Up to 1,750 ft of thick-wall PVC (5 valves × 350 ft)",
-        "Up to 100 ft of 1/8\" drip emitter tubing",
-        "Up to 15 ft of valve wire, strand count sized to your valves",
-        "Geotextile fabric and drainage rock bed under the valves",
-        "10 pack of gel wire nuts",
-        "Valve manifold and the fittings it needs",
-        "Hunter Wi-Fi timer, mounted and set up",
-        "Up to 10 bubblers and 10 grass sprinklers, or 20 grass sprinklers"
-       ],
-       "price": 0,
-       "special": true,
-       "callText": "Call for pricing",
-       "photo": ""
-      }
-     ]
+     "id": "irr-mix",
+     "type": "drip",
+     "name": "Mixed irrigation system",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": ""
     }
    ]
   }
  ],
  "extras": [
   {
-   "title": "Specialty",
-   "tagline": "Extra protection and control for your system.",
+   "title": "Plumbing",
+   "tagline": "Backflow devices with the copper pipe and fittings.",
+   "full": true,
    "items": [
     {
      "id": "sp-bf-full",
@@ -649,29 +194,13 @@
      ],
      "bleed": true,
      "hideDetails": true
-    },
-    {
-     "id": "sp-flume",
-     "type": "meter",
-     "name": "Flume smart water meter",
-     "price": 0,
-     "special": true,
-     "callText": "Call for pricing",
-     "photo": "assets/img/irrigation/flume-kit.webp",
-     "details": [
-      "Reads your whole home's water use right from your water meter",
-      "Tracks your irrigation water use",
-      "Matches your water bill",
-      "Leak alerts on your phone, down to 0.01 gallons per minute",
-      "Shows use by fixture: shower, toilet, sprinklers and more",
-      "Runs on batteries that last up to 5 years"
-     ],
-     "hideDetails": true,
-     "gallery": [
-      "assets/img/irrigation/flume-features.webp",
-      "assets/img/irrigation/flume-compare.webp"
-     ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "Timers",
+   "tagline": "For remote spots with no power. Batteries included.",
+   "items": [
     {
      "id": "sp-node-bt",
      "type": "timer",
@@ -700,8 +229,35 @@
      ],
      "hideDetails": true
     }
-   ],
-   "full": true
+   ]
+  },
+  {
+   "title": "Leak detection meter",
+   "tagline": "Watch your water use and get leak alerts.",
+   "items": [
+    {
+     "id": "sp-flume",
+     "type": "meter",
+     "name": "Leak detection meter",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": "assets/img/irrigation/flume-kit.webp",
+     "details": [
+      "Reads your whole home's water use right from your water meter",
+      "Tracks your irrigation water use",
+      "Matches your water bill",
+      "Leak alerts on your phone, down to 0.01 gallons per minute",
+      "Shows use by fixture: shower, toilet, sprinklers and more",
+      "Runs on batteries that last up to 5 years"
+     ],
+     "hideDetails": true,
+     "gallery": [
+      "assets/img/irrigation/flume-features.webp",
+      "assets/img/irrigation/flume-compare.webp"
+     ]
+    }
+   ]
   }
  ],
  "package": {
