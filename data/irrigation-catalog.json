@@ -3,18 +3,18 @@
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "tiers": [
   {
-   "id": "drip",
-   "brand": "Drip irrigation",
-   "collection": "For plants, cactus and trees",
-   "tagline": "Every drip valve comes with a filter and a pressure regulator.",
+   "id": "poly",
+   "brand": "Poly drip irrigation",
+   "collection": "Thick-wall poly",
+   "tagline": "Every drip zone comes with a filter and a pressure regulator.",
    "lines": [
     {
-     "title": "Thick-wall poly",
+     "title": "",
      "items": [
       {
        "id": "dr-poly-1",
        "type": "drip",
-       "name": "1-valve drip system · poly",
+       "name": "1-zone drip system · poly",
        "blurb": "",
        "details": [
         "1 drip valve with a filter and pressure regulator",
@@ -36,7 +36,7 @@
       {
        "id": "dr-poly-2",
        "type": "drip",
-       "name": "2-valve drip system · poly",
+       "name": "2-zone drip system · poly",
        "blurb": "",
        "details": [
         "2 drip valves, each with a filter and pressure regulator",
@@ -58,7 +58,7 @@
       {
        "id": "dr-poly-3",
        "type": "drip",
-       "name": "3-valve drip system · poly",
+       "name": "3-zone drip system · poly",
        "blurb": "",
        "details": [
         "3 drip valves, each with a filter and pressure regulator",
@@ -80,7 +80,7 @@
       {
        "id": "dr-poly-4",
        "type": "drip",
-       "name": "4-valve drip system · poly",
+       "name": "4-zone drip system · poly",
        "blurb": "",
        "details": [
         "4 drip valves, each with a filter and pressure regulator",
@@ -102,7 +102,7 @@
       {
        "id": "dr-poly-5",
        "type": "drip",
-       "name": "5-valve drip system · poly",
+       "name": "5-zone drip system · poly",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
@@ -122,14 +122,22 @@
        "photo": ""
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "pvc",
+   "brand": "PVC drip irrigation",
+   "collection": "Thick-wall PVC",
+   "tagline": "Every drip zone comes with a filter and a pressure regulator.",
+   "lines": [
     {
-     "title": "Thick-wall PVC",
+     "title": "",
      "items": [
       {
        "id": "dr-pvc-1",
        "type": "drip",
-       "name": "1-valve drip system · PVC",
+       "name": "1-zone drip system · PVC",
        "blurb": "",
        "details": [
         "1 drip valve with a filter and pressure regulator",
@@ -155,7 +163,7 @@
       {
        "id": "dr-pvc-2",
        "type": "drip",
-       "name": "2-valve drip system · PVC",
+       "name": "2-zone drip system · PVC",
        "blurb": "",
        "details": [
         "2 drip valves, each with a filter and pressure regulator",
@@ -181,7 +189,7 @@
       {
        "id": "dr-pvc-3",
        "type": "drip",
-       "name": "3-valve drip system · PVC",
+       "name": "3-zone drip system · PVC",
        "blurb": "",
        "details": [
         "3 drip valves, each with a filter and pressure regulator",
@@ -207,7 +215,7 @@
       {
        "id": "dr-pvc-4",
        "type": "drip",
-       "name": "4-valve drip system · PVC",
+       "name": "4-zone drip system · PVC",
        "blurb": "",
        "details": [
         "4 drip valves, each with a filter and pressure regulator",
@@ -233,7 +241,7 @@
       {
        "id": "dr-pvc-5",
        "type": "drip",
-       "name": "5-valve drip system · PVC",
+       "name": "5-zone drip system · PVC",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
@@ -257,14 +265,22 @@
        "photo": ""
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "brand": "Mixed poly and PVC drip",
+   "collection": "Poly and PVC",
+   "tagline": "Every drip zone comes with a filter and a pressure regulator.",
+   "lines": [
     {
-     "title": "Mixed poly and PVC",
+     "title": "",
      "items": [
       {
        "id": "dr-mix-1-1",
        "type": "drip",
-       "name": "2-valve drip system · 1 PVC + 1 poly",
+       "name": "2-zone drip system · 1 PVC + 1 poly",
        "blurb": "",
        "details": [
         "2 drip valves, each with a filter and pressure regulator",
@@ -291,7 +307,7 @@
       {
        "id": "dr-mix-2-2",
        "type": "drip",
-       "name": "4-valve drip system · 2 PVC + 2 poly",
+       "name": "4-zone drip system · 2 PVC + 2 poly",
        "blurb": "",
        "details": [
         "4 drip valves, each with a filter and pressure regulator",
@@ -318,7 +334,7 @@
       {
        "id": "dr-mix-3pvc-2poly",
        "type": "drip",
-       "name": "5-valve drip system · 3 PVC + 2 poly",
+       "name": "5-zone drip system · 3 PVC + 2 poly",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
@@ -345,7 +361,7 @@
       {
        "id": "dr-mix-2pvc-3poly",
        "type": "drip",
-       "name": "5-valve drip system · 2 PVC + 3 poly",
+       "name": "5-zone drip system · 2 PVC + 3 poly",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
@@ -385,7 +401,7 @@
       {
        "id": "gr-pvc-1",
        "type": "sprinkler",
-       "name": "1-valve grass system",
+       "name": "1-zone grass system",
        "blurb": "",
        "details": [
         "1 grass valve",
@@ -407,7 +423,7 @@
       {
        "id": "gr-pvc-2",
        "type": "sprinkler",
-       "name": "2-valve grass system",
+       "name": "2-zone grass system",
        "blurb": "",
        "details": [
         "2 grass valves",
@@ -429,7 +445,7 @@
       {
        "id": "gr-pvc-3",
        "type": "sprinkler",
-       "name": "3-valve grass system",
+       "name": "3-zone grass system",
        "blurb": "",
        "details": [
         "3 grass valves",
@@ -451,7 +467,7 @@
       {
        "id": "gr-pvc-4",
        "type": "sprinkler",
-       "name": "4-valve grass system",
+       "name": "4-zone grass system",
        "blurb": "",
        "details": [
         "4 grass valves",
@@ -473,7 +489,7 @@
       {
        "id": "gr-pvc-5",
        "type": "sprinkler",
-       "name": "5-valve grass system",
+       "name": "5-zone grass system",
        "blurb": "",
        "details": [
         "5 grass valves",
@@ -542,19 +558,21 @@
      "callText": "Call for pricing",
      "photo": ""
     }
-   ]
+   ],
+   "full": true
   }
  ],
  "package": {
   "title": "Your custom irrigation package",
   "markup": 1.4,
   "includes": [
-   "Your custom irrigation design",
-   "The system and parts you picked",
-   "Pro install by our own crew",
-   "Full clean-up when we're done",
-   "Backed by a 2-year limited warranty"
+   "Delivery, installation & clean-up",
+   "Sales tax",
+   "2-year warranty"
   ],
-  "specialNote": "Your tech confirms the final design and price. We build a custom project estimate for you."
+  "specialNote": "Your tech confirms the final design and price. We build a custom project estimate for you.",
+  "includesInList": true,
+  "button": "Place deposit $100.00",
+  "inclTitle": "Included with your system"
  }
 }

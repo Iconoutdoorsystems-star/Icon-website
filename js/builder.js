@@ -210,7 +210,7 @@
     // or as one flat list of fixtures.
     let lines = Array.isArray(t.lines) ? t.lines : [{ title: '', items: t.fixtures || [] }];
     // Lighting: one continuous grid per brand (5 per row on big screens).
-    if (service === 'lighting') lines = [{ title: '', items: lines.flatMap((l) => l.items).filter((it, k, a) => a.findIndex((x) => x.id === it.id) === k)
+    if (service === 'lighting' || service === 'irrigation') lines = [{ title: '', items: lines.flatMap((l) => l.items).filter((it, k, a) => a.findIndex((x) => x.id === it.id) === k)
       .map((it, k) => [it, k]).sort((a, b) => (ORDER.indexOf(a[0].type) + 1 || 99) - (ORDER.indexOf(b[0].type) + 1 || 99) || a[1] - b[1]).map((x) => x[0]) }];
     html += `<section class="bld-tier tier-${i + 1}" id="${sid(t.brand)}">
       <header class="bld-head">
@@ -230,11 +230,11 @@
       <header class="bld-head"><h2>${esc(g.title)}</h2>${g.tagline ? `<p class="bld-tag">${esc(g.tagline)}</p>` : ''}</header>
       ${(g.lines || [{ title: '', items: g.items }]).map((l) => `<div class="bld-line bld-n${l.items.length}">${l.title ? `<h3 class="bld-line-title">${esc(l.title)}</h3>` : ''}<div class="bld-grid">${l.items.map((it) => card(it, g.title)).join('')}</div></div>`).join('')}
     </section>`;
-  if (service === 'lighting') extras.filter((g) => g.full).forEach((g) => { html += extraHtml(g); });
-  const side = service === 'lighting' ? extras.filter((g) => !g.full) : extras;
-  if (service === 'lighting' && side.length) html += '<div class="bld-extras">';
+  if (service !== 'drainage') extras.filter((g) => g.full).forEach((g) => { html += extraHtml(g); });
+  const side = service !== 'drainage' ? extras.filter((g) => !g.full) : extras;
+  if (service !== 'drainage' && side.length) html += '<div class="bld-extras">';
   side.forEach((g) => { html += extraHtml(g); });
-  if (service === 'lighting' && side.length) html += '</div>';
+  if (service !== 'drainage' && side.length) html += '</div>';
   root.innerHTML = html;
   // Line up cards that sit side by side: same blurb height, and every option row the same height.
   const evenRows = () => {
@@ -411,7 +411,7 @@
     const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.noPrice ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
     $('myPkgItems').innerHTML = lines.filter((l) => !l.incl).map(lineHtml).join('') +
-      (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');
+      (inclLines.length ? `<li class="my-pkg-sub">${esc(pk.inclTitle || 'Included with your lights')}</li>${inclLines.map(lineHtml).join('')}` : '');
     $('myPkgWas').textContent = custom ? '' : money(was);
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
     const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? (pk.specialNote || 'Copper and Tiki lights are call for pricing. We build a custom project estimate for you.') : 'Over 30 lights: we build a custom project estimate for you.') : '';
