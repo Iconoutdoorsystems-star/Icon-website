@@ -1032,3 +1032,21 @@ body.irr-locked #builder{display:none;}
 .my-pkg-price[hidden],.my-pkg-save[hidden],.my-pkg-list[hidden]{display:none;}
 #myPkg .my-pkg-btn{margin-top:18px;}
 .my-pkg-fine{margin:14px 0 0;font-size:.85rem;opacity:.7;}
+/* Questions: centered and roomier */
+.iq-card{padding:34px 32px 30px;}
+.iq-now{text-align:center;border-left:0;padding-left:0;margin:22px 0 8px;}
+.iq-now .iq-kick{margin-bottom:8px;}
+.iq-now .iq-q{margin:0 0 20px;font-size:clamp(1.3rem,2.6vw,1.7rem);}
+.iq-now .iq-chips{justify-content:center;gap:14px;}
+.iq-now .iq-subs{justify-content:center;gap:22px 34px;}
+.iq-now .iq-subq{text-align:center;}
+.iq-now .iq-sub{margin:4px 0 12px;}
+.iq-now .iq-next{margin-top:22px;}
+.iq-card > .iq-now:first-child{margin-top:4px;}
+.iq-row{max-width:720px;margin:0 auto;}
+@media (max-width:640px){.iq-card{padding:24px 16px;}}
+.irr-quiz{margin:34px auto 44px;}
+.iq-card{padding:44px 36px 40px;}
+.iq-now .iq-kick{font-size:.8rem;}
+.iq-now .iq-q{margin-bottom:26px;}
+@media (max-width:640px){.iq-card{padding:28px 16px;}}
