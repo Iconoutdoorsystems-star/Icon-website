@@ -582,12 +582,19 @@
     {
      "id": "sp-flume",
      "type": "meter",
-     "name": "Flume water meter",
-     "blurb": "See how much water your home uses, right on your phone",
+     "name": "Flume smart water meter",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
-     "photo": ""
+     "photo": "assets/img/irrigation/flume-kit.webp",
+     "details": [
+      "Reads your whole home's water use right from your water meter",
+      "Tracks your irrigation water use",
+      "Matches your water bill",
+      "Leak alerts on your phone, down to 0.01 gallons per minute",
+      "Shows use by fixture: shower, toilet, sprinklers and more",
+      "Runs on batteries that last up to 5 years"
+     ]
     },
     {
      "id": "sp-node-bt",
