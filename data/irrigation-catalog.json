@@ -523,61 +523,128 @@
      "type": "backflow",
      "name": "Backflow, regulator, hose bib & shut-off",
      "details": [
-      "Backflow prevention device",
-      "7 ft of copper pipe",
-      "Copper fittings: 3 90° elbows and 2 tees",
-      "1 hose bib",
-      "Pressure regulator",
-      "Shut-off valve"
+      "1 backflow preventer (3/4\")",
+      "1 pressure regulator (3/4\")",
+      "1 hose bib (1/2\")",
+      "1 shut-off valve (3/4\")",
+      "3 90° copper elbows",
+      "2 copper tees",
+      "2 copper couplers",
+      "1 female threaded adapter",
+      "3 male threaded adapters",
+      "7 ft of copper pipe"
      ],
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
-     "photo": ""
+     "photo": "assets/img/irrigation/bf-preventer.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-installed.webp",
+      "assets/img/irrigation/bf-pkg1.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-installed-full.webp",
+      "assets/img/irrigation/bf-regulator.webp",
+      "assets/img/irrigation/bf-hose-bib.webp",
+      "assets/img/irrigation/bf-shutoff.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-female.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ]
     },
     {
      "id": "sp-bf-reg",
      "type": "backflow",
      "name": "Backflow, regulator & hose bib",
      "details": [
-      "Backflow prevention device",
-      "7 ft of copper pipe",
-      "Copper fittings: 3 90° elbows and 2 tees",
-      "1 hose bib",
-      "Pressure regulator"
+      "1 backflow preventer (3/4\")",
+      "1 pressure regulator (3/4\")",
+      "1 hose bib (1/2\")",
+      "3 90° copper elbows",
+      "2 copper tees",
+      "2 copper couplers",
+      "1 female threaded adapter",
+      "3 male threaded adapters",
+      "7 ft of copper pipe"
      ],
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
-     "photo": ""
+     "photo": "assets/img/irrigation/bf-preventer.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-installed.webp",
+      "assets/img/irrigation/bf-pkg2.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-installed-full.webp",
+      "assets/img/irrigation/bf-regulator.webp",
+      "assets/img/irrigation/bf-hose-bib.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-female.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ]
     },
     {
      "id": "sp-bf-bib",
      "type": "backflow",
      "name": "Backflow & hose bib",
      "details": [
-      "Backflow prevention device",
-      "7 ft of copper pipe",
-      "Copper fittings: 3 90° elbows and 2 tees",
-      "1 hose bib"
+      "1 backflow preventer (3/4\")",
+      "1 hose bib (1/2\")",
+      "2 90° copper elbows",
+      "3 copper tees",
+      "2 copper couplers",
+      "3 male threaded adapters",
+      "5 ft of copper pipe"
      ],
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
-     "photo": ""
+     "photo": "assets/img/irrigation/bf-preventer.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-installed.webp",
+      "assets/img/irrigation/bf-pkg3.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-installed-full.webp",
+      "assets/img/irrigation/bf-hose-bib.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ]
     },
     {
      "id": "sp-bf-only",
      "type": "backflow",
      "name": "Backflow device only",
      "details": [
-      "Backflow prevention device",
-      "The fittings it needs"
+      "1 backflow preventer (3/4\")",
+      "2 90° copper elbows",
+      "2 copper tees",
+      "2 copper couplers",
+      "2 male threaded adapters",
+      "3 ft of copper pipe"
      ],
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
-     "photo": ""
+     "photo": "assets/img/irrigation/bf-preventer.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-installed.webp",
+      "assets/img/irrigation/bf-pkg4.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-installed-full.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ]
     },
     {
      "id": "sp-flume",
