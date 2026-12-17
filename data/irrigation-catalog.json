@@ -17,7 +17,7 @@
        "name": "1-valve drip system · poly",
        "blurb": "",
        "details": [
-        "1 drip valve, each with a filter and pressure regulator",
+        "1 drip valve with a filter and pressure regulator",
         "1 valve box",
         "Up to 200 ft of thick-wall poly tubing (1 valve × 200 ft)",
         "Up to 100 ft of small drip feed tubing",
@@ -132,7 +132,7 @@
        "name": "1-valve drip system · PVC",
        "blurb": "",
        "details": [
-        "1 drip valve, each with a filter and pressure regulator",
+        "1 drip valve with a filter and pressure regulator",
         "1 valve box",
         "Up to 350 ft of thick-wall PVC (1 valve × 350 ft)",
         "10 round in-ground valve boxes",
@@ -517,6 +517,26 @@
      "type": "meter",
      "name": "Flume water meter",
      "blurb": "See how much water your home uses, right on your phone",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": ""
+    },
+    {
+     "id": "sp-node-bt",
+     "type": "timer",
+     "name": "Hunter Node-BT wireless timer",
+     "blurb": "For remote spots with no power. Set it from your phone over Bluetooth. Batteries included.",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": ""
+    },
+    {
+     "id": "sp-node",
+     "type": "timer",
+     "name": "Hunter Node battery timer",
+     "blurb": "For remote spots with no power. Set it by hand at the timer. Batteries included.",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
