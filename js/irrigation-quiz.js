@@ -104,7 +104,7 @@
     const heads = hasGrass() ? Math.ceil(gArea / 100) * 3 : 0;
     const common = (valves) => [
       plural(Math.max(1, Math.ceil(valves / 3)), 'new valve box', 'new valve boxes'),
-      'Valve wire to connect your valves to the timer',
+      'Up to 10 ft of valve wire to the timer (more is $10 a foot, measured on site)',
       'All fittings and parts to connect it: glue, Teflon tape, PVC fittings, couplers and end caps',
       ...(A.plumb === 'talk' ? ['Plumbing: talk it over with your tech on site'] : []),
       A.power === 'no' ? 'Battery timer for a spot with no power (in Timers below)' : 'Hunter Wi-Fi timer, mounted on the wall and set up on your phone',
@@ -123,8 +123,8 @@
       ? `${d + g}-zone all-PVC system: ${zn(d)} PVC drip + ${zn(g)} PVC sprinkler`
       : `${d + g}-zone system: ${zn(d)} thick-wall poly drip + ${zn(g)} PVC sprinkler`;
     const out = {};
-    const polyDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/8" emitter tubing'] : [];
-    const pvcDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/8" emitter tubing'] : [];
+    const polyDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/4" emitter tubing'] : [];
+    const pvcDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/4" emitter tubing'] : [];
     // Drip only: poly or PVC drip, side by side. Grass only: PVC sprinklers.
     // Grass and drip: sprinklers with poly drip, or sprinklers with PVC drip.
     if (dv && !gv) {

@@ -167,11 +167,11 @@
     return b.lines.map((l) => (l.incl && !l.price ? `${l.qty ? l.qty + ' x ' : ''}${l.name} (${(l.tag || 'included').toLowerCase()})` : `${l.qty} x ${l.group} ${l.name} = ${money(l.lineTotal ?? l.qty * l.price)}`)).join('\n') + `\nEstimated total: ${money(b.total)}`;
   };
   // Irrigation: the leak detection meter is offered here, as an add-on to the cart.
-  const LEAK = { id: 'sp-flume', name: 'Leak detection meter', qty: 1, price: 0, special: true, photo: 'assets/img/irrigation/flume-kit.webp' };
+  const LEAK = { id: 'sp-flume', name: 'Leak detection meter, installed and set up', qty: 1, price: 566.91, photo: 'assets/img/irrigation/flume-kit.webp' };
   const cartExtra = (b) => {
     if (state.service !== 'irrigation') return '';
     const on = b.lines.some((l) => l.id === LEAK.id);
-    return `<div class="cart-addon${on ? ' is-on' : ''}"><img src="${LEAK.photo}" alt="" width="64" height="64" loading="lazy"><div><p class="cart-addon-t">Add a leak detection meter</p><p class="cart-addon-s">Watch your water use and get leak alerts on your phone. Call for pricing.</p></div><button type="button" class="cart-addon-btn" id="cartLeak" aria-pressed="${on}">${on ? '✓ Added' : 'Add'}</button></div>`;
+    return `<div class="cart-addon${on ? ' is-on' : ''}"><img src="${LEAK.photo}" alt="" width="64" height="64" loading="lazy"><div><p class="cart-addon-t">Add a leak detection meter</p><p class="cart-addon-s">Watch your water use and get leak alerts on your phone. $566.91 installed and set up.</p></div><button type="button" class="cart-addon-btn" id="cartLeak" aria-pressed="${on}">${on ? '✓ Added' : 'Add'}</button></div>`;
   };
   function renderCart() {
     const c = cart(); const el = $('sideCart');
@@ -196,7 +196,9 @@
     if (e.target.closest('#cartLeak')) {
       const b = buildOf(); if (!b) return;
       const i = b.lines.findIndex((l) => l.id === LEAK.id);
-      if (i >= 0) b.lines.splice(i, 1); else { const k = b.lines.findIndex((l) => String(l.id).startsWith('pkg-')); b.lines.splice(k < 0 ? b.lines.length : k, 0, { id: LEAK.id, group: '', name: LEAK.name, qty: 1, price: 0 }); }
+      // The meter's price goes on (or comes off) the total and the crossed-out price.
+      const add = (n) => { const r = (x) => Math.round(x * 100) / 100; if (typeof b.total === 'number') b.total = r(b.total + n); if (typeof b.was === 'number' && b.was) b.was = r(b.was + n); };
+      if (i >= 0) { b.lines.splice(i, 1); add(-LEAK.price); } else { const k = b.lines.findIndex((l) => String(l.id).startsWith('pkg-') || l.incl); b.lines.splice(k < 0 ? b.lines.length : k, 0, { id: LEAK.id, group: '', name: LEAK.name, qty: 1, price: LEAK.price }); add(LEAK.price); }
       sessionStorage.setItem('iconBuild', JSON.stringify(b));
       renderCart(); return;
     }

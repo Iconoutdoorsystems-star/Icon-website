@@ -37,7 +37,6 @@ const C = {
   cement: 18.26,
   riserBox: 6.77,
   valveBox: 38.29,            // 12" x 6" standard
-  head: 4.00,                 // sprinkler head with swing riser + extension (to confirm)
   wifi4: 112.79,
   wifi6: 123.74,
   // Plumbing
@@ -53,8 +52,8 @@ const C = {
   cuStick: 51.00,             // 3/4" copper, 10 ft
 };
 // Final customer prices, no tax or markup added.
-const FLAT = { fabricPerBox: 10, wirePerFt: 10 };
-const WIRE_FT = 50; // per job (to confirm)
+const FLAT = { fabricPerBox: 10, wirePerFt: 10, head: 10 }; // head = sprinkler head with swing riser + extension
+const WIRE_FT = 10; // included per job; more is measured and charged on site at $10 a foot
 
 const sell = (cost) => cost * (1 + TAX) * (1 + PART_MARKUP);
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -108,7 +107,7 @@ function systemCost(k, drip, withGrass) {
   if (gv) {
     cost += gv * C.valve + Math.ceil(gv * 300 / 20) * C.pvcStick;
     cost += gv * (4 * C.pvc90 + 3 * C.pvcCoupling + 2 * C.pvcCap);
-    cost += k.heads * (C.head + C.pvcTeeHalf);
+    cost += k.heads * C.pvcTeeHalf;
   }
   // Valve manifold, glue and shut-off for every job.
   cost += v * (C.pvcTee + C.pvcCoupling + 2 * C.pvcMale) + 2 * C.pvc90 + C.pvcCap + C.pvcStick + C.ballValve + C.primer + C.cement;
@@ -118,7 +117,7 @@ function systemCost(k, drip, withGrass) {
     let left = v;
     while (left > 0) { cost += left <= 4 ? C.wifi4 : C.wifi6; left -= 6; }
   }
-  const flat = boxes * FLAT.fabricPerBox + WIRE_FT * FLAT.wirePerFt;
+  const flat = boxes * FLAT.fabricPerBox + WIRE_FT * FLAT.wirePerFt + (gv ? k.heads * FLAT.head : 0);
   return { cost, flat, v };
 }
 
