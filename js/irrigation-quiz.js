@@ -9,12 +9,16 @@
    - PVC drip: 1 riser per 6 plants (6 ports each), each with a port head and an in-ground cover.
    - Grass: 1 valve per 200 sq ft, 3 sprinkler heads (swing riser + extension) per 100 sq ft,
      up to 300 ft of PVC per grass valve. Over 1,000 sq ft: call for custom pricing.
-   - "New or existing" and "Where" are asked but don't change the package. */
+   - "New or existing" and "Where" are asked but don't change the package.
+   - Only the system(s) that fit stay clear: drip only -> poly or PVC; grass only -> PVC; both -> mixed.
+   - Plumbing shows only if they need plumbing work. Timers show only if the timer
+     can't plug in: phone -> Hunter Node-BT, no phone -> Hunter Node digital, sized
+     to the zones (1, 2, 4 or 6 station). Leak detection meter shows once the system is picked. */
 (function () {
   const box = document.getElementById('irrQuiz');
   if (!box) return;
   const KEY = 'iconIrrQuiz';
-  const A = Object.assign({ types: [], counts: {}, grass: '', age: '', areas: [], high: '', done: false }, JSON.parse(sessionStorage.getItem(KEY) || '{}'));
+  const A = Object.assign({ types: [], counts: {}, grass: '', age: '', areas: [], high: '', power: '', phone: '', plumb: '', done: false }, JSON.parse(sessionStorage.getItem(KEY) || '{}'));
   const save = () => sessionStorage.setItem(KEY, JSON.stringify(A));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -26,34 +30,48 @@
   const AREAS = [['front', 'Front yard'], ['side', 'Side yards'], ['back', 'Backyard'], ['walls', 'Retaining or planter walls']];
   const NAME = { plants: 'plants', trees: 'trees', cactus: 'cactus', pots: 'potted plants' };
 
-  const chips = (q, list, picked, multi) => `<div class="iq-chips" role="${multi ? 'group' : 'radiogroup'}">${list.map(([v, t]) => {
-    const on = multi ? picked.includes(v) : picked === v;
-    return `<button type="button" class="iq-chip${on ? ' is-on' : ''}" data-q="${q}" data-v="${v}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on}">${esc(t)}</button>`;
-  }).join('')}</div>`;
+  const YN = [['yes', 'Yes'], ['no', 'No']];
+  const open = {}; // multi-pick questions: true while "+ Add more" is showing every option
+  // Once something is picked, the other options go away. Tap the pick again to undo it
+  // and bring them all back. Multi-pick questions also get "+ Add more".
+  const chips = (q, list, picked, multi) => {
+    const isOn = (v) => (multi ? picked.includes(v) : picked === v);
+    const any = list.some(([v]) => isOn(v));
+    const show = list.filter(([v]) => !any || isOn(v) || (multi && open[q]));
+    const more = multi && any && !open[q] && list.some(([v]) => !isOn(v));
+    return `<div class="iq-chips" role="${multi ? 'group' : 'radiogroup'}">${show.map(([v, t]) => `<button type="button" class="iq-chip${isOn(v) ? ' is-on' : ''}" data-q="${q}" data-v="${v}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${isOn(v)}">${esc(t)}</button>`).join('')}${more ? `<button type="button" class="iq-chip iq-more" data-more="${q}">+ Add more</button>` : ''}</div>`;
+  };
 
   const drips = () => A.types.filter((t) => DRIP.includes(t));
   const hasGrass = () => A.types.includes('grass');
   const countsDone = () => drips().every((t) => A.counts[t]) && (!hasGrass() || A.grass);
-  const ready = () => A.types.length && countsDone() && A.age && A.areas.length && (!A.areas.includes('walls') || A.high);
+  const areasDone = () => A.areas.length && (!A.areas.includes('walls') || A.high);
+  const powerDone = () => A.power === 'yes' || (A.power === 'no' && A.phone);
+  const ready = () => A.types.length && countsDone() && A.age && areasDone() && powerDone() && A.plumb;
 
+  const step = (n, q, help, body) => `<div class="iq-step"><p class="iq-kick">Step ${n} of 6</p><h2 class="iq-q">${q}</h2>${help ? `<p class="iq-help">${help}</p>` : ''}${body}</div>`;
   function draw() {
-    let h = `<div class="iq-step"><h2 class="iq-q"><span>1</span> What needs water?</h2><p class="iq-help">Pick all that apply.</p>${chips('types', TYPES, A.types, true)}</div>`;
+    let h = step(1, 'What needs water?', 'Pick all that apply.', chips('types', TYPES, A.types, true));
     if (A.types.length) {
-      h += `<div class="iq-step"><h2 class="iq-q"><span>2</span> About how many?</h2><p class="iq-help">A close guess is fine. No need to count.</p>`;
-      drips().forEach((t) => { h += `<p class="iq-sub">How many ${NAME[t]}?</p>${chips('count-' + t, COUNTS, A.counts[t] || '', false)}`; });
-      if (hasGrass()) h += `<p class="iq-sub">About how many square feet of grass?</p>${chips('grass', GRASS, A.grass, false)}`;
-      h += '</div>';
+      let b = '';
+      drips().forEach((t) => { b += `<p class="iq-sub">How many ${NAME[t]}?</p>${chips('count-' + t, COUNTS, A.counts[t] || '', false)}`; });
+      if (hasGrass()) b += `<p class="iq-sub">About how many square feet of grass?</p>${chips('grass', GRASS, A.grass, false)}`;
+      h += step(2, 'About how many?', 'A close guess is fine. No need to count.', b);
     }
-    if (A.types.length && countsDone()) {
-      h += `<div class="iq-step"><h2 class="iq-q"><span>3</span> Are they new, existing, or both?</h2>${chips('age', AGES, A.age, false)}</div>`;
-    }
+    if (A.types.length && countsDone()) h += step(3, 'Are they new, existing, or both?', '', chips('age', AGES, A.age, false));
     if (A.age) {
-      h += `<div class="iq-step"><h2 class="iq-q"><span>4</span> What areas are getting water?</h2><p class="iq-help">Pick all that apply.</p>${chips('areas', AREAS, A.areas, true)}`;
-      if (A.areas.includes('walls')) h += `<p class="iq-sub">Are any planter walls higher than the house?</p>${chips('high', [['yes', 'Yes'], ['no', 'No']], A.high, false)}`;
-      h += '</div>';
+      let b = chips('areas', AREAS, A.areas, true);
+      if (A.areas.includes('walls')) b += `<p class="iq-sub">Are any planter walls higher than the house?</p>${chips('high', YN, A.high, false)}`;
+      h += step(4, 'What areas are getting water?', 'Pick all that apply.', b);
     }
+    if (A.age && areasDone()) {
+      let b = chips('power', YN, A.power, false);
+      if (A.power === 'no') b += `<p class="iq-sub">Do you want the timer to connect to your phone?</p>${chips('phone', YN, A.phone, false)}`;
+      h += step(5, 'Can the irrigation timer plug into electricity?', '', b);
+    }
+    if (A.age && areasDone() && powerDone()) h += step(6, 'Do you need plumbing work?', 'Like a new backflow device, pressure regulator or hose bib.', chips('plumb', YN, A.plumb, false));
     h += `<div class="iq-go"><button type="button" class="btn btn-solid" id="iqGo"${ready() ? '' : ' disabled'}>Show my system</button></div>`;
-    box.innerHTML = `<div class="iq-card">${h}</div>`;
+    box.innerHTML = `<div class="iq-card">${h}<p class="iq-undo">Picked the wrong one? Tap it again to change it.</p></div>`;
   }
 
   // ---------- Package math ----------
@@ -72,7 +90,7 @@
       plural(Math.max(1, Math.ceil(valves / 3)), 'new valve box', 'new valve boxes'),
       'Valve wire to connect your valves to the timer',
       'All fittings and parts to connect it: glue, Teflon tape, PVC fittings, couplers and end caps',
-      'Hunter Wi-Fi timer, mounted on the wall and set up on your phone',
+      A.power === 'no' ? 'Battery timer for a spot with no power (in Timers below)' : 'Hunter Wi-Fi timer, mounted on the wall and set up on your phone',
     ];
     const dripValves = dv ? [`${plural(dv, 'drip zone valve')} with a filter and pressure regulator`] : [];
     const grassParts = gv ? [
@@ -86,7 +104,7 @@
     if (dv && !hasGrass()) {
       out['irr-poly'] = { name: zones(dv, 'poly drip system'), parts: [...dripValves, `Up to ${ft(dv * 150)} ft of poly pipe`, ...emitters, 'Up to 100 ft of 1/8" emitter tubing', ...common(dv)] };
     }
-    if (dv || gv) {
+    if ((dv || gv) && !(dv && gv)) {
       const kind = dv && gv ? 'PVC drip & sprinkler system' : dv ? 'PVC drip system' : 'PVC sprinkler system';
       const pvcDrip = dv ? [`Up to ${ft(dv * 150)} ft of PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/8" emitter tubing'] : [];
       out['irr-pvc'] = { name: zones(dv + gv, kind), parts: [...dripValves, ...pvcDrip, ...grassParts, ...common(dv + gv)], custom: big };
@@ -95,21 +113,39 @@
       out['irr-mix'] = { name: zones(dv + gv, 'mixed irrigation system'), parts: [...dripValves, `Up to ${ft(dv * 150)} ft of poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/8" emitter tubing', ...grassParts, ...common(dv + gv)], custom: big };
     }
     const best = dv && gv ? 'irr-mix' : dv ? 'irr-poly' : 'irr-pvc';
-    return { out, best, big };
+    return { out, best, big, zones: dv + gv };
   }
 
   // ---------- Show the result on the system cards ----------
   function apply(pick) {
     const B = window.iconBuilder; if (!B) return;
     const root = document.getElementById('builder');
-    const { out, best, big } = plan();
+    const { out, best, big, zones } = plan();
     window.irrPlan = A.done ? out : {};
+    const off = (sid, isOff, msg) => {
+      const sec = document.getElementById(sid); if (!sec) return;
+      sec.classList.toggle('irr-off', isOff); sec.dataset.off = msg;
+      if (isOff) sec.querySelectorAll('.bld-item[data-id]').forEach((c) => { if (B.qty[c.dataset.id]) B.setQty(c.dataset.id, 0); });
+    };
+    off('sec-plumbing', !(A.done && A.plumb === 'yes'), A.done ? 'Not needed for what you picked' : 'Answer the questions above to see these');
+    off('sec-timers', !(A.done && A.power === 'no'), A.done ? 'Not needed. Your timer can plug in' : 'Answer the questions above to see these');
+    off('sec-leak-detection-meter', !A.done, 'Answer the questions above to see this');
+    // Timers: show the one that fits (phone or not), sized to the zones.
+    const st = zones <= 1 ? 1 : zones <= 2 ? 2 : zones <= 4 ? 4 : zones <= 6 ? 6 : 0;
+    [['sp-node-bt', 'yes', 'Hunter Node-BT'], ['sp-node', 'no', 'Hunter Node digital']].forEach(([id, ph, nm]) => {
+      const c = root.querySelector(`.bld-item[data-id="${id}"]`); if (!c) return;
+      const show = !A.done || A.power !== 'no' || A.phone === ph;
+      c.style.display = show ? '' : 'none'; if (!show && B.qty[id]) B.setQty(id, 0);
+      const name = A.done && A.power === 'no' && show ? (st ? `${nm} ${st}-station timer` : `${nm} timers for ${zones} zones`) : B.all[id].name;
+      c.querySelector('.bld-name').textContent = name;
+      if (A.done && A.power === 'no' && show) window.irrPlan[id] = { name, parts: [] };
+    });
     document.body.classList.toggle('irr-locked', !A.done);
     ['irr-poly', 'irr-pvc', 'irr-mix'].forEach((id) => {
       const card = root.querySelector(`.bld-item[data-id="${id}"]`); if (!card) return;
       const sec = card.closest('.bld-tier');
       const p = A.done && out[id];
-      sec.classList.toggle('irr-nomatch', A.done && !p);
+      sec.classList.toggle('irr-off', !p); sec.dataset.off = A.done ? 'Not a match for what you picked' : 'Answer the questions above to see this system';
       sec.classList.toggle('irr-best', A.done && id === best);
       card.querySelectorAll('.bld-details, .iq-best, .iq-nomatch').forEach((e) => e.remove());
       const nm = card.querySelector('.bld-name');
@@ -118,26 +154,24 @@
         nm.insertAdjacentHTML('beforebegin', id === best ? '<p class="iq-best">Best fit for you</p>' : '');
         card.querySelector('.bld-art').insertAdjacentHTML('afterend', `<ul class="bld-details">${p.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`);
         const tag = card.querySelector('.bld-ptag'); if (tag) tag.textContent = p.custom ? 'Call for custom pricing' : 'Call for pricing';
-      } else if (A.done) {
-        card.querySelector('.bld-art').insertAdjacentHTML('afterend', '<p class="iq-nomatch">Not a match for what you picked</p>');
       }
       if (!p && B.qty[id]) B.setQty(id, 0);
     });
     if (pick && out[best]) {
       ['irr-poly', 'irr-pvc', 'irr-mix'].forEach((id) => B.setQty(id, id === best ? 1 : 0));
     }
-    const note = document.getElementById('iqBig');
-    if (note) note.hidden = !(A.done && big);
     B.update();
   }
 
   box.addEventListener('click', (e) => {
+    const m = e.target.closest('[data-more]');
+    if (m) { open[m.dataset.more] = true; draw(); return; }
     const c = e.target.closest('.iq-chip');
     if (c) {
       const q = c.dataset.q; const v = c.dataset.v;
-      if (q === 'types' || q === 'areas') { const l = A[q]; const i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v); }
-      else if (q.startsWith('count-')) A.counts[q.slice(6)] = v;
-      else A[q] = v;
+      if (q === 'types' || q === 'areas') { const l = A[q]; const i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v); open[q] = false; }
+      else if (q.startsWith('count-')) A.counts[q.slice(6)] = A.counts[q.slice(6)] === v ? '' : v;
+      else A[q] = A[q] === v ? '' : v;
       if (A.done) { A.done = false; apply(false); }
       save(); draw(); return;
     }
