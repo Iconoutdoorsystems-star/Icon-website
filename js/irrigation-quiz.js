@@ -222,6 +222,16 @@
     list.hidden = !open; more.setAttribute('aria-expanded', String(open));
     more.textContent = open ? 'Hide' : "See what's included";
   });
+  // Clear starts the whole page over: answers, picks and all.
+  const clr = document.getElementById('buildClear');
+  if (clr) clr.addEventListener('click', () => {
+    Object.assign(A, { types: [], counts: {}, grass: '', age: '', areas: [], high: '', power: '', phone: '', plumb: '', ok1: false, ok4: false, done: false });
+    editing = 0; Object.keys(open).forEach((k) => delete open[k]);
+    const list = document.getElementById('myPkgItems'); if (list) list.hidden = true;
+    if (more) { more.setAttribute('aria-expanded', 'false'); more.textContent = "See what's included"; }
+    save(); apply(); draw();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   draw();
   if (window.iconBuilder) apply(); else document.addEventListener('builder:ready', () => apply(), { once: true });
 })();
