@@ -66,7 +66,7 @@
     { n: 4, q: 'What areas are getting water?', row: 'Areas', done: () => areasDone() && A.ok4,
       say: () => A.areas.map((a) => label(AREAS, a)).join(', ') + (A.areas.includes('walls') ? `  ·  Walls higher than the house: ${label(YN, A.high)}` : ''),
       body: () => chips('areas', AREAS, A.areas, true) + (A.areas.includes('walls') ? sub('Are any walls higher than the house?', chips('high', YN, A.high, false)) : '') + (areasDone() ? '<div class="iq-next"><button type="button" class="btn btn-solid" data-next="4">Next</button></div>' : '') },
-    { n: 5, q: 'Can the irrigation timer plug into electricity?', row: 'Timer power', done: powerDone,
+    { n: 5, q: 'Can the timer plug into an outlet?', row: 'Timer power', done: powerDone,
       say: () => (A.power === 'yes' ? 'Yes, it can plug in' : A.power === 'unsure' ? 'Unsure' : `No outlet  ·  Phone timer: ${label(YN, A.phone)}`),
       body: () => chips('power', [...YN, ['unsure', 'Unsure']], A.power, false) + (A.power === 'no' ? sub('Do you want the timer to connect to your phone?', chips('phone', YN, A.phone, false)) : '') },
     { n: 6, q: 'Do you need plumbing work?', row: 'Plumbing work', done: () => !!A.plumb,
