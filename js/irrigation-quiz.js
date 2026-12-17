@@ -31,6 +31,7 @@
   const NAME = { plants: 'plants', trees: 'trees', cactus: 'cactus', pots: 'potted plants' };
 
   const YN = [['yes', 'Yes'], ['no', 'No']];
+  const PLUMB = [...YN, ['talk', 'Talk in person']];
   const open = {}; // multi-pick questions: true while "+ Add more" is showing every option
   // Once something is picked, the other options go away. Tap the pick again to undo it
   // and bring them all back. Multi-pick questions also get "+ Add more".
@@ -69,8 +70,9 @@
     { n: 5, q: 'Can the timer plug into an outlet?', row: 'Timer power', done: powerDone,
       say: () => (A.power === 'yes' ? 'Yes, it can plug in' : A.power === 'unsure' ? 'Unsure' : `No outlet  ·  Phone timer: ${label(YN, A.phone)}`),
       body: () => chips('power', [...YN, ['unsure', 'Unsure']], A.power, false) + (A.power === 'no' ? sub('Do you want the timer to connect to your phone?', chips('phone', YN, A.phone, false)) : '') },
-    { n: 6, q: 'Do you need plumbing work?', row: 'Plumbing work', done: () => !!A.plumb,
-      say: () => label(YN, A.plumb), body: () => chips('plumb', YN, A.plumb, false) },
+    { n: 6, q: 'Do you need a pressure regulator, shut-off valve, hose spigot, or backflow prevention device?', row: 'Plumbing work', done: () => !!A.plumb,
+      say: () => label(PLUMB, A.plumb),
+      body: () => chips('plumb', PLUMB, A.plumb, false) + '<p class="iq-info"><button type="button" class="iq-info-btn" data-info="plumb">Diagram</button></p>' },
   ];
   const curStep = () => editing || (STEPS.find((x) => !x.done()) || { n: 7 }).n;
   function draw() {
@@ -104,6 +106,7 @@
       plural(Math.max(1, Math.ceil(valves / 3)), 'new valve box', 'new valve boxes'),
       'Valve wire to connect your valves to the timer',
       'All fittings and parts to connect it: glue, Teflon tape, PVC fittings, couplers and end caps',
+      ...(A.plumb === 'talk' ? ['Plumbing: talk it over with your tech on site'] : []),
       A.power === 'no' ? 'Battery timer for a spot with no power (in Timers below)' : 'Hunter Wi-Fi timer, mounted on the wall and set up on your phone',
     ];
     const dripValves = dv ? [`${plural(dv, 'drip zone valve')} with a filter and pressure regulator`] : [];
@@ -187,8 +190,22 @@
     }, 60);
   });
 
+  // "What does this look like?": the full backflow package #1 and its diagram.
+  const INFO = ['assets/img/irrigation/bf-diagram.webp', 'assets/img/irrigation/bf-pkg1.webp', 'assets/img/irrigation/bf-installed.webp'];
+  function showInfo() {
+    let m = document.getElementById('iqInfo');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'iqInfo'; m.className = 'iq-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Plumbing package');
+      m.innerHTML = `<div class="iq-modal-in"><button type="button" class="iq-modal-x" aria-label="Close">×</button><div class="iq-modal-pics">${INFO.map((u) => `<img src="${u}" alt="" loading="lazy">`).join('')}</div></div>`;
+      m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.iq-modal-x')) m.hidden = true; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.hidden = true; });
+      document.body.appendChild(m);
+    }
+    m.hidden = false; m.querySelector('.iq-modal-x').focus();
+  }
   const unlock = () => { if (A.done) { A.done = false; apply(); } };
   box.addEventListener('click', (e) => {
+    if (e.target.closest('[data-info]')) { showInfo(); return; }
     const m = e.target.closest('[data-more]');
     if (m) { open[m.dataset.more] = true; draw(); return; }
     const ed = e.target.closest('[data-edit]');

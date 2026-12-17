@@ -1050,3 +1050,14 @@ body.irr-locked #builder{display:none;}
 .iq-now .iq-kick{font-size:.8rem;}
 .iq-now .iq-q{margin-bottom:26px;}
 @media (max-width:640px){.iq-card{padding:28px 16px;}}
+.iq-info{margin:16px 0 0;}
+.iq-info-btn{background:none;border:0;padding:0;color:#7cc4ff;font:inherit;font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.iq-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:20px;}
+.iq-modal[hidden]{display:none;}
+.iq-modal-in{position:relative;width:min(980px,100%);max-height:92vh;overflow:auto;background:#111;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:44px 16px 16px;}
+.iq-modal-pics{display:grid;gap:14px;}
+.iq-modal-pics img{width:100%;height:auto;border-radius:10px;background:#fff;}
+.iq-modal-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;}
+.iq-info{margin:12px 0 0;}
+.iq-info-btn{color:rgba(255,255,255,.55);font-size:.8rem;font-weight:500;text-decoration:underline;text-underline-offset:3px;}
+.iq-info-btn:hover{color:rgba(255,255,255,.85);}
