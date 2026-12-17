@@ -499,36 +499,6 @@
  ],
  "extras": [
   {
-   "title": "Timer upgrades",
-   "tagline": "Every timer plugs into a GFI outlet. Make it smarter here.",
-   "items": [
-    {
-     "id": "tu-rain",
-     "type": "timer",
-     "name": "Rain sensor",
-     "blurb": "Skips watering when it rains",
-     "price": 145,
-     "photo": ""
-    },
-    {
-     "id": "tu-soil",
-     "type": "timer",
-     "name": "Soil moisture sensor",
-     "blurb": "Waters only when the ground is dry",
-     "price": 245,
-     "photo": ""
-    },
-    {
-     "id": "tu-12",
-     "type": "timer",
-     "name": "12-zone timer",
-     "blurb": "Room to add more zones later",
-     "price": 395,
-     "photo": ""
-    }
-   ]
-  },
-  {
    "title": "Specialty",
    "tagline": "Extra protection and control for your system.",
    "items": [
