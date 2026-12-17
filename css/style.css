@@ -972,3 +972,18 @@ body.irr-locked .bld-tier .bld-line,.bld-tier.irr-off .bld-line{filter:blur(5px)
 .bld-tier.irr-off .bld-head::after{content:attr(data-off);display:block;margin-top:8px;font-size:.9rem;opacity:.7;}
 .iq-best{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7cc4ff;}
 body[data-service="irrigation"] .bld-tier:not(.bld-extra) .bld-item{flex:0 0 min(100%,420px);max-width:420px;}
+/* Answered steps shrink to one line; answered counts sit side by side */
+.iq-step.is-done{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px;padding-top:2px;padding-bottom:2px;border-left-color:rgba(255,255,255,.25);}
+.iq-step.is-done .iq-head{flex:0 0 250px;}
+.iq-step.is-done .iq-kick{margin:0 0 1px;opacity:.75;}
+.iq-step.is-done .iq-q{font-size:1rem;margin:0;opacity:.85;}
+.iq-step.is-done .iq-body{flex:1 1 300px;}
+.iq-subs{display:flex;flex-wrap:wrap;gap:12px 26px;}
+.iq-subq{flex:1 1 100%;}
+.iq-subq.is-done{flex:0 0 auto;display:flex;align-items:center;gap:10px;}
+.iq-subq.is-done .iq-sub{margin:0;font-size:.85rem;opacity:.75;}
+.iq-step.is-done .iq-chip{padding:7px 14px;font-size:.9rem;}
+.iq-step.just-done{animation:iqUp .35s ease;}
+@keyframes iqUp{from{opacity:.4;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@media (max-width:640px){.iq-step.is-done .iq-head{flex:1 1 100%;}.iq-step.is-done .iq-body{flex:1 1 100%;}}
+@media (prefers-reduced-motion:reduce){.iq-step.just-done{animation:none;}}

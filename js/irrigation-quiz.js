@@ -49,27 +49,35 @@
   const powerDone = () => A.power === 'yes' || (A.power === 'no' && A.phone);
   const ready = () => A.types.length && countsDone() && A.age && areasDone() && powerDone() && A.plumb;
 
-  const step = (n, q, help, body) => `<div class="iq-step"><p class="iq-kick">Step ${n} of 6</p><h2 class="iq-q">${q}</h2>${help ? `<p class="iq-help">${help}</p>` : ''}${body}</div>`;
+  // A step shrinks to one line once it's answered, so the list stays short.
+  const wasDone = {};
+  const step = (n, q, help, body, done) => {
+    const just = done && !wasDone[n]; wasDone[n] = !!done;
+    return `<div class="iq-step${done ? ' is-done' : ''}${just ? ' just-done' : ''}"><div class="iq-head"><p class="iq-kick">Step ${n} of 6</p><h2 class="iq-q">${q}</h2>${help && !done ? `<p class="iq-help">${help}</p>` : ''}</div><div class="iq-body">${body}</div></div>`;
+  };
+  // Sub-questions sit side by side once they're answered.
+  const sub = (label, html, done) => `<div class="iq-subq${done ? ' is-done' : ''}">${label ? `<p class="iq-sub">${label}</p>` : ""}${html}</div>`;
+  const COUNT_LABEL = { plants: 'Plant count', trees: 'Tree count', cactus: 'Cactus count', pots: 'Potted plant count' };
   function draw() {
-    let h = step(1, 'What needs water?', 'Pick all that apply.', chips('types', TYPES, A.types, true));
+    let h = step(1, 'What needs water?', 'Pick all that apply.', chips('types', TYPES, A.types, true), A.types.length && !open.types);
     if (A.types.length) {
       let b = '';
-      drips().forEach((t) => { b += `<p class="iq-sub">How many ${NAME[t]}?</p>${chips('count-' + t, COUNTS, A.counts[t] || '', false)}`; });
-      if (hasGrass()) b += `<p class="iq-sub">About how many square feet of grass?</p>${chips('grass', GRASS, A.grass, false)}`;
-      h += step(2, 'About how many?', 'A close guess is fine. No need to count.', b);
+      drips().forEach((t) => { b += sub(COUNT_LABEL[t], chips('count-' + t, COUNTS, A.counts[t] || '', false), !!A.counts[t]); });
+      if (hasGrass()) b += sub('Grass size (sq ft)', chips('grass', GRASS, A.grass, false), !!A.grass);
+      h += step(2, 'About how many?', 'A close guess is fine. No need to count.', `<div class="iq-subs">${b}</div>`, countsDone());
     }
-    if (A.types.length && countsDone()) h += step(3, 'Are they new, existing, or both?', '', chips('age', AGES, A.age, false));
+    if (A.types.length && countsDone()) h += step(3, 'New, existing, or both?', '', chips('age', AGES, A.age, false), !!A.age);
     if (A.age) {
-      let b = chips('areas', AREAS, A.areas, true);
-      if (A.areas.includes('walls')) b += `<p class="iq-sub">Are any planter walls higher than the house?</p>${chips('high', YN, A.high, false)}`;
-      h += step(4, 'What areas are getting water?', 'Pick all that apply.', b);
+      let b = sub('', chips('areas', AREAS, A.areas, true), A.areas.length && !open.areas);
+      if (A.areas.includes('walls')) b += sub('Walls higher than the house?', chips('high', YN, A.high, false), !!A.high);
+      h += step(4, 'What areas are getting water?', 'Pick all that apply.', `<div class="iq-subs">${b}</div>`, areasDone() && !open.areas);
     }
     if (A.age && areasDone()) {
-      let b = chips('power', YN, A.power, false);
-      if (A.power === 'no') b += `<p class="iq-sub">Do you want the timer to connect to your phone?</p>${chips('phone', YN, A.phone, false)}`;
-      h += step(5, 'Can the irrigation timer plug into electricity?', '', b);
+      let b = sub('', chips('power', YN, A.power, false), !!A.power);
+      if (A.power === 'no') b += sub('Connect the timer to your phone?', chips('phone', YN, A.phone, false), !!A.phone);
+      h += step(5, 'Can the irrigation timer plug into electricity?', '', `<div class="iq-subs">${b}</div>`, powerDone());
     }
-    if (A.age && areasDone() && powerDone()) h += step(6, 'Do you need plumbing work?', 'Like a new backflow device, pressure regulator or hose bib.', chips('plumb', YN, A.plumb, false));
+    if (A.age && areasDone() && powerDone()) h += step(6, 'Do you need any plumbing work?', 'Like a new backflow device, pressure regulator or hose bib.', chips('plumb', YN, A.plumb, false), !!A.plumb);
     h += `<div class="iq-go"><button type="button" class="btn btn-solid" id="iqGo"${ready() ? '' : ' disabled'}>Show my system</button></div>`;
     box.innerHTML = `<div class="iq-card">${h}<p class="iq-undo">Picked the wrong one? Tap it again to change it.</p></div>`;
   }
