@@ -666,7 +666,11 @@
       "Shows use by fixture: shower, toilet, sprinklers and more",
       "Runs on batteries that last up to 5 years"
      ],
-     "hideDetails": true
+     "hideDetails": true,
+     "gallery": [
+      "assets/img/irrigation/flume-features.webp",
+      "assets/img/irrigation/flume-compare.webp"
+     ]
     },
     {
      "id": "sp-node-bt",
