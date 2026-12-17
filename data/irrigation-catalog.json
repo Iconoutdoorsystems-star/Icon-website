@@ -602,7 +602,7 @@
     {
      "id": "sp-node",
      "type": "timer",
-     "name": "Hunter Node battery timer",
+     "name": "Hunter Node digital timer",
      "blurb": "For remote spots with no power. Set it by hand at the timer. Batteries included.",
      "price": 0,
      "special": true,
