@@ -117,19 +117,22 @@
     ] : [];
     const emitters = dv ? [`${emit}-pack of drip emitters`] : [];
     const zones = (n, kind) => `${n}-zone ${kind}`;
+    const zn = n => `${n} zone${n === 1 ? '' : 's'}`;
+    // Mixed: say how many zones are drip and how many are sprinkler, and what the drip is made of.
+    const mixName = (d, g, mat) => `${d + g}-zone system: ${zn(d)} thick-wall ${mat} drip + ${zn(g)} thick-wall PVC sprinkler`;
     const out = {};
     const polyDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/8" emitter tubing'] : [];
     const pvcDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/8" emitter tubing'] : [];
     // Drip only: poly or PVC drip, side by side. Grass only: PVC sprinklers.
     // Grass and drip: sprinklers with poly drip, or sprinklers with PVC drip.
     if (dv && !gv) {
-      out['irr-poly'] = { name: zones(dv, 'thick-wall poly irrigation'), parts: [...dripValves, ...polyDrip, ...common(dv)] };
-      out['irr-pvc'] = { name: zones(dv, 'thick-wall PVC irrigation'), parts: [...dripValves, ...pvcDrip, ...common(dv)] };
+      out['irr-poly'] = { name: zones(dv, 'thick-wall poly drip irrigation'), parts: [...dripValves, ...polyDrip, ...common(dv)] };
+      out['irr-pvc'] = { name: zones(dv, 'thick-wall PVC drip irrigation'), parts: [...dripValves, ...pvcDrip, ...common(dv)] };
     } else if (gv && !dv) {
       out['irr-spr'] = { name: zones(gv, 'thick-wall PVC sprinkler irrigation'), parts: [...grassParts, ...common(gv)], custom: big };
     } else if (dv && gv) {
-      out['irr-mix-poly'] = { name: zones(dv + gv, 'thick-wall poly & sprinkler irrigation'), parts: [...dripValves, ...polyDrip, ...grassParts, ...common(dv + gv)], custom: big };
-      out['irr-mix-pvc'] = { name: zones(dv + gv, 'thick-wall PVC & sprinkler irrigation'), parts: [...dripValves, ...pvcDrip, ...grassParts, ...common(dv + gv)], custom: big };
+      out['irr-mix-poly'] = { name: mixName(dv, gv, 'poly'), parts: [...dripValves, ...polyDrip, ...grassParts, ...common(dv + gv)], custom: big };
+      out['irr-mix-pvc'] = { name: mixName(dv, gv, 'PVC'), parts: [...dripValves, ...pvcDrip, ...grassParts, ...common(dv + gv)], custom: big };
     }
     const best = '';
     return { out, best, big, zones: dv + gv };
