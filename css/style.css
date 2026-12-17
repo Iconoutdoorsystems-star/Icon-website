@@ -930,3 +930,4 @@ body[data-service="lighting"] .bld-pick.is-off{visibility:hidden;}
 .own-tr-btn.is-on{background:#fff;color:#07090c;}
 @media (max-width:600px){.own-tr-btn{font-size:.72rem;letter-spacing:.12em;padding:11px 16px;}.build-offer{font-size:.56rem;letter-spacing:.06em;}}
 @media (max-width:600px){.build-bar .build-offer{display:none !important;}}
+.my-pkg-cols.is-one{grid-template-columns:1fr;max-width:560px;margin:0 auto;}

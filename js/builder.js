@@ -263,7 +263,7 @@
   const bar = { total: $('buildTotal'), was: $('buildWas'), count: $('buildCount'), see: $('buildSee') };
   const pk = cat.package || { includes: [], markup: 1.4 };
   $('myPkgTitle').textContent = pk.title || 'Your custom package';
-  $('myPkgIncludes').innerHTML = (pk.includes || []).map((x) => `<li>${esc(x)}</li>`).join('');
+  if ($('myPkgIncludes')) $('myPkgIncludes').innerHTML = (pk.includes || []).map((x) => `<li>${esc(x)}</li>`).join('');
   // Crossed-out "original" price: about 40% higher, rounded to the nearest $10.
   const wasOf = (t) => Math.round((t * (pk.markup || 1.4)) / 10) * 10;
   // Minimum rules (wire nuts, wire): counted lights set a minimum mix of items.
@@ -355,7 +355,7 @@
   // "Use my current transformer": the client keeps the one they have, so every
   // transformer line comes off the price. The crossed-out price stays the same.
   const ownKey = 'iconOwnTr-' + service;
-  let ownTr = sessionStorage.getItem(ownKey) === '1';
+  let ownTr = !!$('ownTr') && sessionStorage.getItem(ownKey) === '1';
   function update() {
     let custom = false; let special = false; let total = 0; let items = 0; let trOff = 0; const lines = [];
     Object.keys(qty).forEach((id) => {
@@ -397,6 +397,8 @@
       total = Math.round((total - trOff) * 100) / 100;
       lines.push({ id: 'own-tr', group: '', name: 'Your current transformer', qty: 0, price: 0, incl: true, tag: 'You keep it' });
     }
+    // Lighting: delivery, install, clean-up, tax and warranty sit at the end of the parts list.
+    if (pk.includesInList && items) (pk.includes || []).forEach((x) => lines.push({ id: 'pkg-' + x, group: '', name: x, qty: 0, price: 0, incl: true }));
     const ownBtn = $('ownTr');
     if (ownBtn) { ownBtn.classList.toggle('is-on', ownTr); ownBtn.setAttribute('aria-pressed', String(ownTr)); ownBtn.textContent = ownTr ? '✓ Using my current transformer' : 'Use my current transformer'; }
     sessionStorage.setItem(ownKey, ownTr ? '1' : '0');
@@ -404,7 +406,7 @@
     if (custom) lines.forEach((l) => { l.noPrice = true; });
     bar.total.textContent = custom ? callMsg : money(total); bar.total.classList.toggle('is-call', custom);
     bar.was.textContent = items && !custom ? money(was) : '';
-    $('buildOffer').hidden = !(items && !custom);
+    if ($('buildOffer')) $('buildOffer').hidden = !(items && !custom);
     $('myPkg').hidden = !items;
     const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.noPrice ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
@@ -472,7 +474,7 @@
     root.querySelectorAll('.bld-size.has-qty').forEach((b) => b.classList.remove('has-qty'));
     update();
   });
-  $('ownTr').addEventListener('click', () => { ownTr = !ownTr; update(); });
+  if ($('ownTr')) $('ownTr').addEventListener('click', () => { ownTr = !ownTr; update(); });
   bar.see.addEventListener('click', () => {
     if (bar.see.getAttribute('aria-disabled') === 'true') return;
     $('myPkg').scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -778,14 +778,11 @@
   "title": "Your custom lighting package",
   "markup": 1.4,
   "includes": [
-   "Your custom lighting design",
-   "The lights and parts you picked",
-   "Sales tax included",
-   "Labor and pro install by our own crew",
-   "Delivery included",
-   "Full clean-up when we're done",
-   "Backed by a 2-year limited warranty"
-  ]
+   "Delivery, installation & clean-up",
+   "Sales tax",
+   "2-year warranty"
+  ],
+  "includesInList": true
  },
  "minRules": [
   {
