@@ -84,12 +84,12 @@
   const picsAttr = (it) => { const l = colorPics(it); return l.length > 0 ? ` data-pics="${esc(l.join('|'))}" data-pp="${esc(picPrices(it).join('|'))}"` : ''; };
   const photoCount = (it) => colorPics(it).length;
   const galDots = (it) => (hasGal(it) ? `<img class="gal-hover" src="${esc(it.gallery[0])}" alt="" loading="lazy" aria-hidden="true"><span class="gal-hint">${photoCount(it)} photos</span>` : '');
-  const priceTxt = (x) => (x && x.special ? 'Special order · Call for pricing' : money(x.price));
+  const priceTxt = (x) => (x && x.special ? (x.callText || 'Special order · Call for pricing') : money(x.price));
   const SW = {}; // item id -> [{ label, finish, photo, choices: [{ id, label, price, photo }] }]
   const sizesHtml = (o, cur) => (o.choices.length > 1 ? `<span class="bld-sizes" role="group" aria-label="Pick a size">${o.choices.map((z) => `<button type="button" class="bld-size${z === cur ? ' is-on' : ''}${qty[z.id] ? ' has-qty' : ''}" data-size="${z.id}" data-price="${z.price}"${z.photo ? ` data-photo="${esc(z.photo)}"` : ''}>${esc(z.label)}</button>`).join('')}</span>` : '');
   const swatchCard = (it, group) => {
     const list = it.options.map((o) => {
-      const choices = Array.isArray(o.sizes) ? o.sizes.map((z) => ({ ...z, photo: z.photo || o.photo })) : [{ id: o.id, label: '', price: o.price, photo: o.photo, special: !!o.special }];
+      const choices = Array.isArray(o.sizes) ? o.sizes.map((z) => ({ ...z, photo: z.photo || o.photo })) : [{ id: o.id, label: '', price: o.price, photo: o.photo, special: !!o.special, callText: o.callText }];
       choices.forEach((z) => { all[z.id] = { name: `${it.name} · ${o.label}${z.label ? ', ' + z.label : ''}`, price: z.price, special: !!(z.special || o.special), group, type: it.type, w: wattsOf(it) }; });
       return { label: o.label, finish: finishOf(o.label), photo: o.photo, choices };
     });
@@ -414,7 +414,7 @@
       (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');
     $('myPkgWas').textContent = custom ? '' : money(was);
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
-    const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? 'Copper is a special order. We build a custom project estimate for you.' : 'Over 30 lights: we build a custom project estimate for you.') : '';
+    const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? 'Copper and Tiki lights are call for pricing. We build a custom project estimate for you.' : 'Over 30 lights: we build a custom project estimate for you.') : '';
     $('buildBook').textContent = pk.button || (custom ? 'Request my estimate' : `Select package · ${money(total)}`);
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
