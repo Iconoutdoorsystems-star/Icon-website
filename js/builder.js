@@ -404,7 +404,7 @@
     if (custom) lines.forEach((l) => { l.noPrice = true; });
     bar.total.textContent = custom ? callMsg : money(total); bar.total.classList.toggle('is-call', custom);
     bar.was.textContent = items && !custom ? money(was) : '';
-    $('buildOffer').hidden = !(items && !custom); $('myPkgOffer').hidden = custom;
+    $('buildOffer').hidden = !(items && !custom);
     $('myPkg').hidden = !items;
     const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.noPrice ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
@@ -412,7 +412,7 @@
       (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');
     $('myPkgWas').textContent = custom ? '' : money(was);
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
-    $('myPkgSave').textContent = items && !custom ? `You save ${money(was - total)}` : custom ? (special ? 'Copper is a special order. We build a custom project estimate for you.' : 'Over 30 lights: we build a custom project estimate for you.') : '';
+    const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? 'Copper is a special order. We build a custom project estimate for you.' : 'Over 30 lights: we build a custom project estimate for you.') : '';
     $('buildBook').textContent = custom ? 'Request my estimate' : `Select package · ${money(total)}`;
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
