@@ -415,7 +415,7 @@
     $('myPkgWas').textContent = custom ? '' : money(was);
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
     const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? 'Copper is a special order. We build a custom project estimate for you.' : 'Over 30 lights: we build a custom project estimate for you.') : '';
-    $('buildBook').textContent = custom ? 'Request my estimate' : `Select package · ${money(total)}`;
+    $('buildBook').textContent = pk.button || (custom ? 'Request my estimate' : `Select package · ${money(total)}`);
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
     bar.see.classList.toggle('is-off', !items);

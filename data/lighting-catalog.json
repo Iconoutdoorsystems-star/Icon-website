@@ -782,7 +782,8 @@
    "Sales tax",
    "2-year warranty"
   ],
-  "includesInList": true
+  "includesInList": true,
+  "button": "Place deposit $100.00"
  },
  "minRules": [
   {

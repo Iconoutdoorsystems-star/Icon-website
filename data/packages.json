@@ -14,8 +14,9 @@
               "includes": [
                 "The lights, wire and transformer you picked",
                 "Full install by our team",
-                "Your tech confirms the final design and price on site"
-              ]
+                "$100.00 deposit today, the rest when the job is done"
+              ],
+              "deposit": 100
             }
           ],
           "builder": "lighting-builder.html"
