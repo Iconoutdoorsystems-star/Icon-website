@@ -120,13 +120,13 @@
     // Drip only: poly or PVC drip, side by side. Grass only: PVC sprinklers.
     // Grass and drip: sprinklers with poly drip, or sprinklers with PVC drip.
     if (dv && !gv) {
-      out['irr-poly'] = { name: zones(dv, 'poly drip system'), parts: [...dripValves, ...polyDrip, ...common(dv)] };
-      out['irr-pvc'] = { name: zones(dv, 'PVC drip system'), parts: [...dripValves, ...pvcDrip, ...common(dv)] };
+      out['irr-poly'] = { name: zones(dv, 'thick-wall poly irrigation'), parts: [...dripValves, ...polyDrip, ...common(dv)] };
+      out['irr-pvc'] = { name: zones(dv, 'thick-wall PVC irrigation'), parts: [...dripValves, ...pvcDrip, ...common(dv)] };
     } else if (gv && !dv) {
-      out['irr-spr'] = { name: zones(gv, 'PVC sprinkler system'), parts: [...grassParts, ...common(gv)], custom: big };
+      out['irr-spr'] = { name: zones(gv, 'thick-wall PVC sprinkler irrigation'), parts: [...grassParts, ...common(gv)], custom: big };
     } else if (dv && gv) {
-      out['irr-mix-poly'] = { name: zones(dv + gv, 'sprinkler & poly drip system'), parts: [...dripValves, ...polyDrip, ...grassParts, ...common(dv + gv)], custom: big };
-      out['irr-mix-pvc'] = { name: zones(dv + gv, 'sprinkler & PVC drip system'), parts: [...dripValves, ...pvcDrip, ...grassParts, ...common(dv + gv)], custom: big };
+      out['irr-mix-poly'] = { name: zones(dv + gv, 'thick-wall poly & sprinkler irrigation'), parts: [...dripValves, ...polyDrip, ...grassParts, ...common(dv + gv)], custom: big };
+      out['irr-mix-pvc'] = { name: zones(dv + gv, 'thick-wall PVC & sprinkler irrigation'), parts: [...dripValves, ...pvcDrip, ...grassParts, ...common(dv + gv)], custom: big };
     }
     const best = '';
     return { out, best, big, zones: dv + gv };
@@ -140,10 +140,6 @@
   function apply() {
     const B = window.iconBuilder; if (!B) return;
     const root = document.getElementById('builder');
-    if (!root.querySelector('.irr-systems')) {
-      const secs = SYS.map(secOf).filter(Boolean);
-      if (secs.length) { const w = document.createElement('div'); w.className = 'irr-systems'; secs[0].before(w); secs.forEach((x) => w.appendChild(x)); }
-    }
     const { out, zones } = plan();
     window.irrPlan = A.done ? out : {};
     const show = (sec, on) => {
@@ -164,17 +160,14 @@
       if (on) window.irrPlan[id] = { name, parts: [] };
     });
     document.body.classList.toggle('irr-locked', !A.done);
-    let n = 0;
+    const sysSec = secOf(SYS[0]); show(sysSec, A.done);
     SYS.forEach((id) => {
-      const sec = secOf(id); if (!sec) return;
+      const card = root.querySelector(`.bld-item[data-id="${id}"]`); if (!card) return;
       const p = A.done && out[id];
-      show(sec, !!p); if (p) n += 1;
-      const card = sec.querySelector('.bld-item');
-      card.querySelectorAll('.bld-details, .iq-best').forEach((e) => e.remove());
+      card.style.display = p ? '' : 'none'; if (!p && B.qty[id]) B.setQty(id, 0);
       card.querySelector('.bld-name').textContent = p ? p.name : B.all[id].name;
       const tag = card.querySelector('.bld-ptag'); if (tag) tag.textContent = p && p.custom ? 'Call for custom pricing' : 'Call for pricing';
     });
-    const wrap = root.querySelector('.irr-systems'); if (wrap) wrap.classList.toggle('is-one', n === 1);
     B.update();
   }
 
@@ -187,8 +180,10 @@
       const B = window.iconBuilder; if (!B || !B.qty[card.dataset.id]) return;
       const id = card.dataset.id; const plumb = document.getElementById('sec-plumbing'); const tim = document.getElementById('sec-timers');
       const order = SYS.includes(id) ? [plumb, tim] : card.closest('#sec-plumbing') ? [tim] : [];
-      const next = order.find(visible) || document.getElementById('myPkg');
-      if (next && !next.hidden) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const next = order.find(visible);
+      // Last pick: the deposit button lands in the middle of the screen, where the eye goes first.
+      if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else if (!document.getElementById('myPkg').hidden) document.getElementById('buildBook').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 60);
   });
 
@@ -213,7 +208,7 @@
     }
     if (e.target.closest('#iqGo') && ready()) {
       A.done = true; save(); apply();
-      const sec = document.querySelector('.irr-systems');
+      const sec = secOf(SYS[0]);
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });

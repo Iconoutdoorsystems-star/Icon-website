@@ -3,87 +3,55 @@
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "tiers": [
   {
-   "id": "poly",
-   "brand": "Thick-wall poly drip irrigation",
+   "id": "irr",
+   "brand": "Irrigation selection",
    "collection": "",
    "tagline": "",
    "fixtures": [
     {
      "id": "irr-poly",
      "type": "drip",
-     "name": "Poly drip system",
+     "name": "Thick-wall poly irrigation",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
      "photo": ""
-    }
-   ]
-  },
-  {
-   "id": "pvc",
-   "brand": "Thick-wall PVC drip irrigation",
-   "collection": "",
-   "tagline": "",
-   "fixtures": [
+    },
     {
      "id": "irr-pvc",
      "type": "drip",
-     "name": "PVC drip system",
+     "name": "Thick-wall PVC irrigation",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
      "photo": ""
-    }
-   ]
-  },
-  {
-   "id": "spr",
-   "brand": "Thick-wall PVC sprinkler irrigation",
-   "collection": "",
-   "tagline": "",
-   "fixtures": [
+    },
     {
      "id": "irr-spr",
      "type": "sprinkler",
-     "name": "PVC sprinkler system",
+     "name": "Thick-wall PVC sprinkler irrigation",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
      "photo": ""
-    }
-   ]
-  },
-  {
-   "id": "mixpoly",
-   "brand": "PVC sprinkler & poly drip irrigation",
-   "collection": "",
-   "tagline": "",
-   "fixtures": [
+    },
     {
      "id": "irr-mix-poly",
      "type": "drip",
-     "name": "Sprinkler and poly drip system",
+     "name": "Thick-wall poly & sprinkler irrigation",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
      "oneOf": "system",
      "photo": ""
-    }
-   ]
-  },
-  {
-   "id": "mixpvc",
-   "brand": "PVC sprinkler & PVC drip irrigation",
-   "collection": "",
-   "tagline": "",
-   "fixtures": [
+    },
     {
      "id": "irr-mix-pvc",
      "type": "sprinkler",
-     "name": "Sprinkler and PVC drip system",
+     "name": "Thick-wall PVC & sprinkler irrigation",
      "price": 0,
      "special": true,
      "callText": "Call for pricing",
@@ -134,7 +102,8 @@
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
      "bleed": true,
-     "hideDetails": true
+     "hideDetails": true,
+     "oneOf": "plumbing"
     },
     {
      "id": "sp-bf-reg",
@@ -169,7 +138,8 @@
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
      "bleed": true,
-     "hideDetails": true
+     "hideDetails": true,
+     "oneOf": "plumbing"
     },
     {
      "id": "sp-bf-bib",
@@ -200,7 +170,8 @@
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
      "bleed": true,
-     "hideDetails": true
+     "hideDetails": true,
+     "oneOf": "plumbing"
     },
     {
      "id": "sp-bf-only",
@@ -229,7 +200,8 @@
       "assets/img/irrigation/bf-cu-pipe.webp"
      ],
      "bleed": true,
-     "hideDetails": true
+     "hideDetails": true,
+     "oneOf": "plumbing"
     }
    ]
   },
