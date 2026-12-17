@@ -52,7 +52,7 @@ const C = {
   cuStick: 51.00,             // 3/4" copper, 10 ft
 };
 // Final customer prices, no tax or markup added.
-const FLAT = { fabricPerBox: 10, wirePerFt: 10, head: 10 }; // head = sprinkler head with swing riser + extension
+const FLAT = { fabricPerBox: 10, wirePerFt: 10, head: 10, timerInstall: 350 }; // head = sprinkler head with swing riser + extension
 const WIRE_FT = 10; // included per job; more is measured and charged on site at $10 a foot
 
 const sell = (cost) => cost * (1 + TAX) * (1 + PART_MARKUP);
@@ -113,11 +113,12 @@ function systemCost(k, drip, withGrass) {
   cost += v * (C.pvcTee + C.pvcCoupling + 2 * C.pvcMale) + 2 * C.pvc90 + C.pvcCap + C.pvcStick + C.ballValve + C.primer + C.cement;
   const boxes = Math.max(1, Math.ceil(v / 3));
   cost += boxes * C.valveBox;
+  let timers = 0;
   if (k.power !== 'no') {
     let left = v;
-    while (left > 0) { cost += left <= 4 ? C.wifi4 : C.wifi6; left -= 6; }
+    while (left > 0) { cost += left <= 4 ? C.wifi4 : C.wifi6; left -= 6; timers += 1; }
   }
-  const flat = boxes * FLAT.fabricPerBox + WIRE_FT * FLAT.wirePerFt + (gv ? k.heads * FLAT.head : 0);
+  const flat = timers * FLAT.timerInstall + boxes * FLAT.fabricPerBox + WIRE_FT * FLAT.wirePerFt + (gv ? k.heads * FLAT.head : 0);
   return { cost, flat, v };
 }
 

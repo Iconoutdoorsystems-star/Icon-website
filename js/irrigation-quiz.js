@@ -107,7 +107,7 @@
       'Up to 10 ft of valve wire to the timer (more is $10 a foot, measured on site)',
       'All fittings and parts to connect it: glue, Teflon tape, PVC fittings, couplers and end caps',
       ...(A.plumb === 'talk' ? ['Plumbing: talk it over with your tech on site'] : []),
-      A.power === 'no' ? 'Battery timer for a spot with no power (in Timers below)' : 'Hunter Wi-Fi timer, mounted on the wall and set up on your phone',
+      A.power === 'no' ? 'Battery timer for a spot with no power (in Timers below)' : 'Hunter Wi-Fi timer, installed on the wall and set up on your phone',
     ];
     const dripValves = dv ? [`${plural(dv, 'drip zone valve')} with a filter and pressure regulator`] : [];
     const grassParts = gv ? [
