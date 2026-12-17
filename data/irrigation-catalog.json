@@ -551,7 +551,8 @@
       "assets/img/irrigation/bf-cu-female.webp",
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
-     ]
+     ],
+     "bleed": true
     },
     {
      "id": "sp-bf-reg",
@@ -584,7 +585,8 @@
       "assets/img/irrigation/bf-cu-female.webp",
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
-     ]
+     ],
+     "bleed": true
     },
     {
      "id": "sp-bf-bib",
@@ -613,7 +615,8 @@
       "assets/img/irrigation/bf-cu-coupling.webp",
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
-     ]
+     ],
+     "bleed": true
     },
     {
      "id": "sp-bf-only",
@@ -640,7 +643,8 @@
       "assets/img/irrigation/bf-cu-coupling.webp",
       "assets/img/irrigation/bf-cu-male.webp",
       "assets/img/irrigation/bf-cu-pipe.webp"
-     ]
+     ],
+     "bleed": true
     },
     {
      "id": "sp-flume",

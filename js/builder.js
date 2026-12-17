@@ -187,7 +187,7 @@
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <p class="bld-name">${esc(it.name)}</p>
-      <div class="bld-art${it.photo ? ' has-photo' : ''}${it.photo ? galAttr(it) : ''}"${it.photo ? picsAttr(it) : ''}>${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">${galDots(it)}` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${priceTxt(it)}</span></div>
+      <div class="bld-art${it.photo ? ' has-photo' : ''}${it.bleed ? ' is-bleed' : ''}${it.photo ? galAttr(it) : ''}"${it.photo ? picsAttr(it) : ''}>${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">${galDots(it)}` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${priceTxt(it)}</span></div>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
