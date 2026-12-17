@@ -1,5 +1,5 @@
 {
- "_readme": "Irrigation build-your-estimate page (irrigation-builder.html). The visitor answers a few questions (js/irrigation-quiz.js) and the quiz fills in the poly, PVC and mixed system cards. Drip: 1 zone valve (with filter and pressure regulator) per plant type, 150 ft of pipe per drip valve. Grass: 1 valve per 200 sq ft, 3 sprinkler heads per 100 sq ft, 300 ft of PVC per grass valve, over 1,000 sq ft is custom pricing. Prices not set yet: everything is call for pricing.",
+ "_readme": "Irrigation build-your-estimate page (irrigation-builder.html). The visitor answers a few questions (js/irrigation-quiz.js) and the quiz fills in the poly, PVC and mixed system cards. Drip: 1 zone valve (with filter and pressure regulator) per plant type, 150 ft of pipe per drip valve. Grass: 1 valve per 200 sq ft, 3 sprinkler heads per 100 sq ft, 300 ft of PVC per grass valve, over 1,000 sq ft is custom pricing. Prices not set yet: everything is call for pricing. The leak detection meter (Flume) is offered at checkout as a cart add-on (js/schedule.js), not on this page.",
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "tiers": [
   {
@@ -228,34 +228,6 @@
       "assets/img/irrigation/hunter-node-100-installed.webp"
      ],
      "hideDetails": true
-    }
-   ]
-  },
-  {
-   "title": "Leak detection meter",
-   "tagline": "Watch your water use and get leak alerts.",
-   "items": [
-    {
-     "id": "sp-flume",
-     "type": "meter",
-     "name": "Leak detection meter",
-     "price": 0,
-     "special": true,
-     "callText": "Call for pricing",
-     "photo": "assets/img/irrigation/flume-kit.webp",
-     "details": [
-      "Reads your whole home's water use right from your water meter",
-      "Tracks your irrigation water use",
-      "Matches your water bill",
-      "Leak alerts on your phone, down to 0.01 gallons per minute",
-      "Shows use by fixture: shower, toilet, sprinklers and more",
-      "Runs on batteries that last up to 5 years"
-     ],
-     "hideDetails": true,
-     "gallery": [
-      "assets/img/irrigation/flume-features.webp",
-      "assets/img/irrigation/flume-compare.webp"
-     ]
     }
    ]
   }

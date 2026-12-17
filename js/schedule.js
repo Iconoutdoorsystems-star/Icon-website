@@ -166,6 +166,13 @@
     if (b.custom) return b.lines.map((l) => `${l.qty ? l.qty + ' x ' : ''}${l.group ? l.group + ' ' : ''}${l.name}`).join('\n') + `\n${b.message || 'Call to confirm custom pricing'}`;
     return b.lines.map((l) => (l.incl && !l.price ? `${l.qty ? l.qty + ' x ' : ''}${l.name} (${(l.tag || 'included').toLowerCase()})` : `${l.qty} x ${l.group} ${l.name} = ${money(l.lineTotal ?? l.qty * l.price)}`)).join('\n') + `\nEstimated total: ${money(b.total)}`;
   };
+  // Irrigation: the leak detection meter is offered here, as an add-on to the cart.
+  const LEAK = { id: 'sp-flume', name: 'Leak detection meter', qty: 1, price: 0, special: true, photo: 'assets/img/irrigation/flume-kit.webp' };
+  const cartExtra = (b) => {
+    if (state.service !== 'irrigation') return '';
+    const on = b.lines.some((l) => l.id === LEAK.id);
+    return `<div class="cart-addon${on ? ' is-on' : ''}"><img src="${LEAK.photo}" alt="" width="64" height="64" loading="lazy"><div><p class="cart-addon-t">Add a leak detection meter</p><p class="cart-addon-s">Watch your water use and get leak alerts on your phone. Call for pricing.</p></div><button type="button" class="cart-addon-btn" id="cartLeak" aria-pressed="${on}">${on ? '✓ Added' : 'Add'}</button></div>`;
+  };
   function renderCart() {
     const c = cart(); const el = $('sideCart');
     const b = buildOf();
@@ -175,7 +182,8 @@
         (b.custom ? '' : (b.was > b.total ? `<div class="cart-was"><span>Limited time offer</span><s>${money(b.was)}</s></div>` : '') +
         `<div class="cart-total"><span>Your price</span><span>${money(b.total)}</span></div>` +
         (c && typeof c.total === 'number' && c.fixed ? `<div class="cart-total cart-due"><span>Deposit due today</span><span>${money(c.total)}</span></div>` : '') +
-        `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`);
+        `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`) +
+        cartExtra(b);
       el.hidden = false; return;
     }
     if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }
@@ -185,6 +193,13 @@
     el.hidden = false;
   }
   $('sideCart').addEventListener('click', (e) => {
+    if (e.target.closest('#cartLeak')) {
+      const b = buildOf(); if (!b) return;
+      const i = b.lines.findIndex((l) => l.id === LEAK.id);
+      if (i >= 0) b.lines.splice(i, 1); else { const k = b.lines.findIndex((l) => String(l.id).startsWith('pkg-')); b.lines.splice(k < 0 ? b.lines.length : k, 0, { id: LEAK.id, group: '', name: LEAK.name, qty: 1, price: 0 }); }
+      sessionStorage.setItem('iconBuild', JSON.stringify(b));
+      renderCart(); return;
+    }
     if (!e.target.closest('#cartEdit')) return;
     state.editAddonsFrom = $('stepDetails').hidden ? 'date' : 'details';
     startAddonStep();

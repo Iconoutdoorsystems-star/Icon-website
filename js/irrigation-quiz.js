@@ -148,7 +148,6 @@
     };
     off('sec-plumbing', !(A.done && A.plumb === 'yes'), A.done ? 'Not needed for what you picked' : 'Answer the questions above to see these');
     off('sec-timers', !(A.done && A.power === 'no'), !A.done ? 'Answer the questions above to see these' : A.power === 'unsure' ? 'Your tech will check your power on site' : 'Not needed. Your timer can plug in');
-    off('sec-leak-detection-meter', !A.done, 'Answer the questions above to see this');
     // Timers: show the one that fits (phone or not), sized to the zones.
     const st = zones <= 1 ? 1 : zones <= 2 ? 2 : zones <= 4 ? 4 : zones <= 6 ? 6 : 0;
     [['sp-node-bt', 'yes', 'Hunter Node-BT'], ['sp-node', 'no', 'Hunter Node digital']].forEach(([id, ph, nm]) => {
