@@ -519,10 +519,61 @@
    "tagline": "Extra protection and control for your system.",
    "items": [
     {
-     "id": "sp-backflow",
+     "id": "sp-bf-full",
      "type": "backflow",
-     "name": "Backflow prevention device with fittings",
-     "blurb": "Keeps yard water out of your drinking water",
+     "name": "Backflow, regulator, hose bib & shut-off",
+     "details": [
+      "Backflow prevention device",
+      "7 ft of copper pipe",
+      "Copper fittings: 3 90° elbows and 2 tees",
+      "1 hose bib",
+      "Pressure regulator",
+      "Shut-off valve"
+     ],
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": ""
+    },
+    {
+     "id": "sp-bf-reg",
+     "type": "backflow",
+     "name": "Backflow, regulator & hose bib",
+     "details": [
+      "Backflow prevention device",
+      "7 ft of copper pipe",
+      "Copper fittings: 3 90° elbows and 2 tees",
+      "1 hose bib",
+      "Pressure regulator"
+     ],
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": ""
+    },
+    {
+     "id": "sp-bf-bib",
+     "type": "backflow",
+     "name": "Backflow & hose bib",
+     "details": [
+      "Backflow prevention device",
+      "7 ft of copper pipe",
+      "Copper fittings: 3 90° elbows and 2 tees",
+      "1 hose bib"
+     ],
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": ""
+    },
+    {
+     "id": "sp-bf-only",
+     "type": "backflow",
+     "name": "Backflow device only",
+     "details": [
+      "Backflow prevention device",
+      "The fittings it needs"
+     ],
      "price": 0,
      "special": true,
      "callText": "Call for pricing",

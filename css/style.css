@@ -941,3 +941,4 @@ body[data-service="irrigation"] .bld-item[data-id]{cursor:pointer;}
 }
 @media (max-width:600px){body[data-service="irrigation"] .bld-tier:not(.bld-extra) .bld-line .bld-item{flex:0 0 100%;width:100%;}}
 body[data-service="irrigation"] .bld-item .bld-soon{display:none;}
+body[data-service="irrigation"] .bld-item .bld-details{align-content:start;flex:0 0 auto;}
