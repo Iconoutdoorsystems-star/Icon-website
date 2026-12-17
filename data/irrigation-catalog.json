@@ -14,7 +14,7 @@
       {
        "id": "dr-poly-1",
        "type": "drip",
-       "name": "1-zone drip system · poly",
+       "name": "1-zone poly system",
        "blurb": "",
        "details": [
         "1 drip valve with a filter and pressure regulator",
@@ -36,7 +36,7 @@
       {
        "id": "dr-poly-2",
        "type": "drip",
-       "name": "2-zone drip system · poly",
+       "name": "2-zone poly system",
        "blurb": "",
        "details": [
         "2 drip valves, each with a filter and pressure regulator",
@@ -58,7 +58,7 @@
       {
        "id": "dr-poly-3",
        "type": "drip",
-       "name": "3-zone drip system · poly",
+       "name": "3-zone poly system",
        "blurb": "",
        "details": [
         "3 drip valves, each with a filter and pressure regulator",
@@ -80,7 +80,7 @@
       {
        "id": "dr-poly-4",
        "type": "drip",
-       "name": "4-zone drip system · poly",
+       "name": "4-zone poly system",
        "blurb": "",
        "details": [
         "4 drip valves, each with a filter and pressure regulator",
@@ -102,7 +102,7 @@
       {
        "id": "dr-poly-5",
        "type": "drip",
-       "name": "5-zone drip system · poly",
+       "name": "5-zone poly system",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
@@ -137,7 +137,7 @@
       {
        "id": "dr-pvc-1",
        "type": "drip",
-       "name": "1-zone drip system · PVC",
+       "name": "1-zone PVC system",
        "blurb": "",
        "details": [
         "1 drip valve with a filter and pressure regulator",
@@ -163,7 +163,7 @@
       {
        "id": "dr-pvc-2",
        "type": "drip",
-       "name": "2-zone drip system · PVC",
+       "name": "2-zone PVC system",
        "blurb": "",
        "details": [
         "2 drip valves, each with a filter and pressure regulator",
@@ -189,7 +189,7 @@
       {
        "id": "dr-pvc-3",
        "type": "drip",
-       "name": "3-zone drip system · PVC",
+       "name": "3-zone PVC system",
        "blurb": "",
        "details": [
         "3 drip valves, each with a filter and pressure regulator",
@@ -215,7 +215,7 @@
       {
        "id": "dr-pvc-4",
        "type": "drip",
-       "name": "4-zone drip system · PVC",
+       "name": "4-zone PVC system",
        "blurb": "",
        "details": [
         "4 drip valves, each with a filter and pressure regulator",
@@ -241,7 +241,7 @@
       {
        "id": "dr-pvc-5",
        "type": "drip",
-       "name": "5-zone drip system · PVC",
+       "name": "5-zone PVC system",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
@@ -280,7 +280,7 @@
       {
        "id": "dr-mix-1-1",
        "type": "drip",
-       "name": "2-zone drip system · 1 PVC + 1 poly",
+       "name": "2-zone poly & PVC system",
        "blurb": "",
        "details": [
         "2 drip valves, each with a filter and pressure regulator",
@@ -307,7 +307,7 @@
       {
        "id": "dr-mix-2-2",
        "type": "drip",
-       "name": "4-zone drip system · 2 PVC + 2 poly",
+       "name": "4-zone poly & PVC system",
        "blurb": "",
        "details": [
         "4 drip valves, each with a filter and pressure regulator",
@@ -334,7 +334,7 @@
       {
        "id": "dr-mix-3pvc-2poly",
        "type": "drip",
-       "name": "5-zone drip system · 3 PVC + 2 poly",
+       "name": "5-zone poly & PVC system",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
@@ -361,7 +361,7 @@
       {
        "id": "dr-mix-2pvc-3poly",
        "type": "drip",
-       "name": "5-zone drip system · 2 PVC + 3 poly",
+       "name": "5-zone poly & PVC system",
        "blurb": "",
        "details": [
         "5 drip valves, each with a filter and pressure regulator",
