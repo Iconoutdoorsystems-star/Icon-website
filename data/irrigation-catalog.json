@@ -1,6 +1,6 @@
 {
  "_readme": "Irrigation build-your-estimate page (irrigation-builder.html). The visitor answers a few questions (js/irrigation-quiz.js) and the quiz fills in the poly, PVC and mixed system cards. Drip: 1 zone valve (with filter and pressure regulator) per plant type, 150 ft of pipe per drip valve. Grass: 1 valve per 200 sq ft, 3 sprinkler heads per 100 sq ft, 300 ft of PVC per grass valve, over 1,000 sq ft is custom pricing. Prices not set yet: everything is call for pricing. The leak detection meter (Flume) is offered at checkout as a cart add-on (js/schedule.js), not on this page.",
- "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
+ "note": "Your tech confirms the final design and price on site before any work starts.",
  "tiers": [
   {
    "id": "irr",
