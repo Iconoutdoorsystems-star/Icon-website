@@ -661,7 +661,7 @@
  ],
  "extras": [
   {
-   "title": "Transformers",
+   "title": "Add ons",
    "full": true,
    "lines": [
     {
@@ -723,52 +723,46 @@
         "assets/lights/lev-outlet-app.webp"
        ],
        "note": "Weather cover included"
+      },
+      {
+       "id": "kings-bistro",
+       "type": "upgrade",
+       "name": "Kings 12V Bistro String Lights",
+       "photo": "assets/lights/kings-bistro-1.webp",
+       "options": [
+        {
+         "id": "kings-bistro-48",
+         "label": "48 ft",
+         "price": 504
+        },
+        {
+         "id": "kings-bistro-96",
+         "label": "96 ft",
+         "price": 1008
+        },
+        {
+         "id": "kings-bistro-144",
+         "label": "144 ft",
+         "price": 1512
+        },
+        {
+         "id": "kings-bistro-192",
+         "label": "192 ft",
+         "price": 2016
+        },
+        {
+         "id": "kings-bistro-240",
+         "label": "240 ft",
+         "price": 2520
+        }
+       ],
+       "gallery": [
+        "assets/lights/kings-bistro-2.webp",
+        "assets/lights/kings-bistro-3.webp",
+        "assets/lights/kings-bistro-4.webp",
+        "assets/lights/kings-bistro-5.webp"
+       ]
       }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Patio string lights",
-   "tagline": "Warm café-style lights over your patio.",
-   "items": [
-    {
-     "id": "kings-bistro",
-     "type": "upgrade",
-     "name": "Kings 12V Bistro String Lights",
-     "photo": "assets/lights/kings-bistro-1.webp",
-     "options": [
-      {
-       "id": "kings-bistro-48",
-       "label": "48 ft",
-       "price": 504
-      },
-      {
-       "id": "kings-bistro-96",
-       "label": "96 ft",
-       "price": 1008
-      },
-      {
-       "id": "kings-bistro-144",
-       "label": "144 ft",
-       "price": 1512
-      },
-      {
-       "id": "kings-bistro-192",
-       "label": "192 ft",
-       "price": 2016
-      },
-      {
-       "id": "kings-bistro-240",
-       "label": "240 ft",
-       "price": 2520
-      }
-     ],
-     "gallery": [
-      "assets/lights/kings-bistro-2.webp",
-      "assets/lights/kings-bistro-3.webp",
-      "assets/lights/kings-bistro-4.webp",
-      "assets/lights/kings-bistro-5.webp"
      ]
     }
    ]
