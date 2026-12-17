@@ -535,33 +535,21 @@
     {
      "id": "sp-backflow",
      "type": "backflow",
-     "name": "New backflow preventer",
+     "name": "Backflow prevention device with fittings",
      "blurb": "Keeps yard water out of your drinking water",
-     "price": 495,
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
      "photo": ""
     },
     {
-     "id": "sp-breaker",
-     "type": "plug",
-     "name": "Wire timer to breaker panel",
-     "blurb": "Hard-wired power instead of a plug",
-     "price": 395,
-     "photo": ""
-    },
-    {
-     "id": "sp-deepbox",
-     "type": "box",
-     "name": "Deep protective valve box",
-     "blurb": "More room and protection for your valves",
-     "price": 145,
-     "photo": ""
-    },
-    {
-     "id": "sp-meter",
+     "id": "sp-flume",
      "type": "meter",
-     "name": "Irrigation water meter",
-     "blurb": "See how much water your system uses",
-     "price": 345,
+     "name": "Flume water meter",
+     "blurb": "See how much water your home uses, right on your phone",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
      "photo": ""
     }
    ]
