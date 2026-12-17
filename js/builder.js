@@ -183,15 +183,15 @@
   };
   const card = (it, group) => {
     if (Array.isArray(it.options)) return optionCard(it, group);
-    all[it.id] = { name: it.name, price: it.price, group, type: it.type, w: wattsOf(it) };
+    all[it.id] = { name: it.name, price: it.price, special: !!it.special, group, type: it.type, w: wattsOf(it) };
     const n = qty[it.id] || 0;
     return `<article class="bld-item${n ? ' on' : ''}" data-id="${it.id}">
       <p class="bld-name">${esc(it.name)}</p>
-      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${money(it.price)}</span></div>
+      <div class="bld-art${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `${icon(it.type)}${it.iconOnly ? '' : '<span class="bld-soon">Photo coming soon</span>'}`}<span class="bld-ptag">${priceTxt(it)}</span></div>
       ${it.watts && !LIGHT.has(it.type) ? `<p class="bld-watts">${esc(it.watts)}</p>` : ''}
       ${it.blurb && !LIGHT.has(it.type) ? `<p class="bld-blurb">${esc(it.blurb)}</p>` : ''}
       ${Array.isArray(it.details) ? `<ul class="bld-details">${it.details.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      <p class="bld-price">${money(it.price)}${it.unit ? ` <span>${esc(it.unit)}</span>` : ''}</p>
+      <p class="bld-price">${priceTxt(it)}${it.unit ? ` <span>${esc(it.unit)}</span>` : ''}</p>
       ${(it.included ?? cat.included) ? `<p class="bld-incl">${esc(it.included ?? cat.included)}</p>` : ''}
       <div class="stepper" role="group" aria-label="How many ${esc(it.name)}">
         <button type="button" data-step="-1" aria-label="One less">−</button>
@@ -414,7 +414,7 @@
       (inclLines.length ? `<li class="my-pkg-sub">Included with your lights</li>${inclLines.map(lineHtml).join('')}` : '');
     $('myPkgWas').textContent = custom ? '' : money(was);
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
-    const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? 'Copper and Tiki lights are call for pricing. We build a custom project estimate for you.' : 'Over 30 lights: we build a custom project estimate for you.') : '';
+    const pkgNote = $('myPkgNote'); if (pkgNote) pkgNote.textContent = custom ? (special ? (pk.specialNote || 'Copper and Tiki lights are call for pricing. We build a custom project estimate for you.') : 'Over 30 lights: we build a custom project estimate for you.') : '';
     $('buildBook').textContent = pk.button || (custom ? 'Request my estimate' : `Select package · ${money(total)}`);
     bar.count.textContent = items ? `${items} item${items === 1 ? '' : 's'} picked` : 'Nothing picked yet';
     bar.see.setAttribute('aria-disabled', items ? 'false' : 'true');
