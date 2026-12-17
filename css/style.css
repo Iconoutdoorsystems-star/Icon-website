@@ -931,3 +931,11 @@ body[data-service="lighting"] .bld-pick.is-off{visibility:hidden;}
 @media (max-width:600px){.own-tr-btn{font-size:.72rem;letter-spacing:.12em;padding:11px 16px;}.build-offer{font-size:.56rem;letter-spacing:.06em;}}
 @media (max-width:600px){.build-bar .build-offer{display:none !important;}}
 .my-pkg-cols.is-one{grid-template-columns:1fr;max-width:560px;margin:0 auto;}
+/* Irrigation cards use the lighting card look: thin left name above the photo, price tag on the photo. */
+body[data-service="irrigation"] .bld-item,body[data-service="irrigation"] .bld-item.on,body[data-service="irrigation"] .bld-item.sort-flash{background:transparent;border-color:transparent;box-shadow:none;}
+body[data-service="irrigation"] .bld-item .bld-art{transition:box-shadow .2s;}
+body[data-service="irrigation"] .bld-item.on .bld-art{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 18px -4px rgba(255,255,255,.3);}
+body[data-service="irrigation"] .bld-item .bld-name,
+body[data-service="irrigation"] .bld-line .bld-item .bld-name{display:flex;justify-content:flex-start;align-items:flex-end;text-align:left;font-weight:300;font-size:1.02rem;letter-spacing:.06em;line-height:1.3;margin:0 2px 10px;min-height:2.6em;color:#f1efe9;align-self:stretch;width:auto;}
+body[data-service="irrigation"] .bld-item .bld-price{display:none;}
+body[data-service="irrigation"] .bld-item .bld-details{text-align:left;align-self:stretch;}
