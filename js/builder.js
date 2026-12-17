@@ -445,6 +445,9 @@
     }
     const pr = e.target.closest('.bld-opt[data-photo]');
     if (pr) showPic(pr);
+    // Irrigation: tap a package card to pick it, tap again to take it off.
+    const pc = service === 'irrigation' && !e.target.closest('[data-step]') && e.target.closest('.bld-item[data-id]');
+    if (pc) { setQty(pc.dataset.id, qty[pc.dataset.id] ? 0 : 1); update(); return; }
     const b = e.target.closest('[data-step]');
     if (!b) return;
     const id = b.closest('[data-id]').dataset.id;
