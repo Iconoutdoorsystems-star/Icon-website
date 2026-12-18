@@ -20,8 +20,14 @@
      "gallery": [
       "assets/img/irrigation/valve-poly-diagram.webp",
       "assets/img/irrigation/valve-lid-gravel.webp",
-      "assets/img/irrigation/valve-lid-grass.webp"
-     ],
+      "assets/img/irrigation/valve-lid-grass.webp",
+      "assets/img/irrigation/prod-emitters-installed.webp",
+      "assets/img/irrigation/prod-emitters.webp",
+      "assets/img/irrigation/prod-bubbler-installed.webp",
+      "assets/img/irrigation/prod-bubbler.webp",
+      "assets/img/irrigation/prod-jet-spray-installed.webp",
+      "assets/img/irrigation/prod-jet-spray.webp"
+    ],
      "bleed": true
     },
     {
@@ -36,8 +42,14 @@
      "gallery": [
       "assets/img/irrigation/valve-pvc-diagram.webp",
       "assets/img/irrigation/valve-lid-gravel.webp",
-      "assets/img/irrigation/valve-lid-grass.webp"
-     ],
+      "assets/img/irrigation/valve-lid-grass.webp",
+      "assets/img/irrigation/prod-emitters-installed.webp",
+      "assets/img/irrigation/prod-emitters.webp",
+      "assets/img/irrigation/prod-bubbler-installed.webp",
+      "assets/img/irrigation/prod-bubbler.webp",
+      "assets/img/irrigation/prod-jet-spray-installed.webp",
+      "assets/img/irrigation/prod-jet-spray.webp"
+    ],
      "bleed": true
     },
     {
@@ -52,8 +64,10 @@
      "gallery": [
       "assets/img/irrigation/valve-pvc-diagram.webp",
       "assets/img/irrigation/valve-lid-grass.webp",
-      "assets/img/irrigation/valve-lid-gravel.webp"
-     ],
+      "assets/img/irrigation/valve-lid-gravel.webp",
+      "assets/img/irrigation/prod-mp-rotator-installed.webp",
+      "assets/img/irrigation/prod-mp-rotator.webp"
+    ],
      "bleed": true
     },
     {
@@ -68,8 +82,16 @@
      "gallery": [
       "assets/img/irrigation/valve-mix-diagram.webp",
       "assets/img/irrigation/valve-lid-grass.webp",
-      "assets/img/irrigation/valve-lid-gravel.webp"
-     ],
+      "assets/img/irrigation/valve-lid-gravel.webp",
+      "assets/img/irrigation/prod-emitters-installed.webp",
+      "assets/img/irrigation/prod-emitters.webp",
+      "assets/img/irrigation/prod-bubbler-installed.webp",
+      "assets/img/irrigation/prod-bubbler.webp",
+      "assets/img/irrigation/prod-jet-spray-installed.webp",
+      "assets/img/irrigation/prod-jet-spray.webp",
+      "assets/img/irrigation/prod-mp-rotator-installed.webp",
+      "assets/img/irrigation/prod-mp-rotator.webp"
+    ],
      "bleed": true
     },
     {
@@ -84,8 +106,16 @@
      "gallery": [
       "assets/img/irrigation/valve-pvc-diagram.webp",
       "assets/img/irrigation/valve-lid-grass.webp",
-      "assets/img/irrigation/valve-lid-gravel.webp"
-     ],
+      "assets/img/irrigation/valve-lid-gravel.webp",
+      "assets/img/irrigation/prod-emitters-installed.webp",
+      "assets/img/irrigation/prod-emitters.webp",
+      "assets/img/irrigation/prod-bubbler-installed.webp",
+      "assets/img/irrigation/prod-bubbler.webp",
+      "assets/img/irrigation/prod-jet-spray-installed.webp",
+      "assets/img/irrigation/prod-jet-spray.webp",
+      "assets/img/irrigation/prod-mp-rotator-installed.webp",
+      "assets/img/irrigation/prod-mp-rotator.webp"
+    ],
      "bleed": true
     }
    ]
