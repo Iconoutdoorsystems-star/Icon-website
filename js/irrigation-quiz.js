@@ -158,8 +158,9 @@
     show(document.getElementById('sec-plumbing'), A.done && A.plumb === 'yes');
     show(document.getElementById('sec-timers'), A.done && A.power === 'no');
     // Timers: the one that fits (phone or not), sized to the zones.
-    const st = zones <= 1 ? 1 : zones <= 2 ? 2 : zones <= 4 ? 4 : zones <= 6 ? 6 : 0;
-    [['sp-node-bt', 'yes', 'Hunter Node-BT'], ['sp-node', 'no', 'Hunter Node digital']].forEach(([id, ph, nm]) => {
+    // Node-BT (phone) comes in 1, 2 or 4 stations; the Node digital also comes in 6.
+    [['sp-node-bt', 'yes', 'Hunter Node-BT', 4], ['sp-node', 'no', 'Hunter Node digital', 6]].forEach(([id, ph, nm, max]) => {
+      const st = zones <= 1 ? 1 : zones <= 2 ? 2 : zones <= 4 ? 4 : zones <= max ? max : 0;
       const c = root.querySelector(`.bld-item[data-id="${id}"]`); if (!c) return;
       const on = A.done && A.power === 'no' && A.phone === ph;
       c.style.display = on ? '' : 'none'; if (!on && B.qty[id]) B.setQty(id, 0);
@@ -190,8 +191,8 @@
   function priced() {
     const B = window.iconBuilder; if (!B) return;
     const root = document.getElementById('builder');
-    const prices = Q && A.done ? Object.assign({}, Q.systems, Q.plumbing) : {};
-    [...SYS, 'sp-bf-full', 'sp-bf-reg', 'sp-bf-bib', 'sp-bf-only'].forEach((id) => {
+    const prices = Q && A.done ? Object.assign({}, Q.systems, Q.plumbing, Q.timers) : {};
+    [...SYS, 'sp-bf-full', 'sp-bf-reg', 'sp-bf-bib', 'sp-bf-only', 'sp-node-bt', 'sp-node'].forEach((id) => {
       const it = B.all[id]; if (!it) return;
       if (!BASE[id]) BASE[id] = { price: it.price, special: it.special };
       const v = prices[id];

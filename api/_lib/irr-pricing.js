@@ -39,6 +39,9 @@ const C = {
   valveBox: 38.29,            // 12" x 6" standard
   wifi4: 112.79,
   wifi6: 123.74,
+  // Battery timers by station count. Node-BT (phone) tops out at 4 stations.
+  nodeBT: { 1: 148.91, 2: 213.28, 4: 260.75 },
+  node: { 1: 148.91, 2: 213.28, 4: 260.75, 6: 207.41 },
   // Plumbing
   backflow: 147.99,
   regulator: 257.99,
@@ -127,6 +130,19 @@ function systemPrice(k, drip, withGrass, daysFn) {
   return r2(sell(cost) + flat + daysFn(v) * DAY + DELIVERY);
 }
 
+// Battery timers (no outlet): fill the zones with the fewest timers, biggest first.
+function timerPrice(table, zones) {
+  if (!zones) return 0;
+  const sizes = Object.keys(table).map(Number).sort((a, b) => a - b);
+  const max = sizes[sizes.length - 1];
+  let left = zones; let total = 0;
+  while (left > 0) {
+    const size = left >= max ? max : sizes.find((z) => z >= left);
+    total += sell(table[size]) + FLAT.timerInstall; left -= size;
+  }
+  return r2(total);
+}
+
 const PLUMB = {
   'sp-bf-full': { backflow: 1, regulator: 1, hoseBib: 1, shutoff: 1, cu90: 3, cuTee: 2, cuCoupling: 2, cuFemale: 1, cuMale: 3, ft: 7, labor: 700 },
   'sp-bf-reg': { backflow: 1, regulator: 1, hoseBib: 1, cu90: 3, cuTee: 2, cuCoupling: 2, cuFemale: 1, cuMale: 3, ft: 7, labor: 500 },
@@ -156,7 +172,9 @@ function quote(a) {
   }
   const plumbing = {};
   Object.keys(PLUMB).forEach((id) => { plumbing[id] = plumbPrice(PLUMB[id]); });
-  return { systems, plumbing };
+  const zones = k.dv + k.gv;
+  const timers = k.power === 'no' && !k.big ? { 'sp-node-bt': timerPrice(C.nodeBT, zones), 'sp-node': timerPrice(C.node, zones) } : {};
+  return { systems, plumbing, timers };
 }
 
 module.exports = { quote };
