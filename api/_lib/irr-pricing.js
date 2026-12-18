@@ -157,19 +157,37 @@ function plumbPrice(p) {
   return r2(sell(cost) + p.labor);
 }
 
+// Flat installed price per valve (Lucas, Dec 18): the first valve costs more, each
+// valve after it costs less. Covers parts, labor, Wi-Fi timer, delivery and setup.
+const RATE = {
+  poly: { first: 2250, more: 1750 },
+  pvc: { first: 2950, more: 2100 },
+  grass: { first: 3100, more: 2500 },
+};
+// Mixed jobs: every valve at its own "each more" price, and the first-valve price
+// once, from whichever kind has the biggest first-valve step up.
+function flatPrice(dv, drip, gv) {
+  const kinds = [];
+  if (dv) kinds.push([RATE[drip], dv]);
+  if (gv) kinds.push([RATE.grass, gv]);
+  let total = kinds.reduce((sum, [r, n]) => sum + n * r.more, 0);
+  total += Math.max(...kinds.map(([r]) => r.first - r.more));
+  return total;
+}
+
 // Answers in, final prices out. Over 1,000 sq ft of grass stays "call for pricing".
 function quote(a) {
   const k = counts(a || {});
   const systems = {};
   if (!k.big) {
     if (k.dv && !k.gv) {
-      systems['irr-poly'] = systemPrice(k, 'poly', false, polyDays);
-      systems['irr-pvc'] = systemPrice(k, 'pvc', false, pvcDays);
+      systems['irr-poly'] = flatPrice(k.dv, 'poly', 0);
+      systems['irr-pvc'] = flatPrice(k.dv, 'pvc', 0);
     } else if (k.gv && !k.dv) {
-      systems['irr-spr'] = systemPrice(k, '', true, pvcDays);
+      systems['irr-spr'] = flatPrice(0, '', k.gv);
     } else if (k.dv && k.gv) {
-      systems['irr-mix-poly'] = systemPrice(k, 'poly', true, mixDays);
-      systems['irr-mix-pvc'] = systemPrice(k, 'pvc', true, mixDays);
+      systems['irr-mix-poly'] = flatPrice(k.dv, 'poly', k.gv);
+      systems['irr-mix-pvc'] = flatPrice(k.dv, 'pvc', k.gv);
     }
   }
   const plumbing = {};
