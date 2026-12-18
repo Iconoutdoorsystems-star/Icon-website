@@ -400,7 +400,7 @@
     }
     if (special) custom = true;
     total = Math.round(total * 100) / 100;
-    const was = custom ? 0 : wasOf(total);
+    const was = custom || pk.noWas ? 0 : wasOf(total); // irrigation: no crossed-out price
     if (ownTr && items) {
       total = Math.round((total - trOff) * 100) / 100;
       lines.push({ id: 'own-tr', group: '', name: 'Your current transformer', qty: 0, price: 0, incl: true, tag: 'You keep it' });
@@ -413,14 +413,14 @@
     const callMsg = (ai && ai.customText) || 'Call to confirm custom pricing';
     if (custom) lines.forEach((l) => { l.noPrice = true; });
     bar.total.textContent = custom ? callMsg : money(total); bar.total.classList.toggle('is-call', custom);
-    bar.was.textContent = items && !custom ? money(was) : '';
-    if ($('buildOffer')) $('buildOffer').hidden = !(items && !custom);
+    bar.was.textContent = items && was ? money(was) : '';
+    if ($('buildOffer')) $('buildOffer').hidden = !(items && was);
     $('myPkg').hidden = !items;
     const lineHtml = (l) => `<li${l.incl ? ' class="is-incl"' : ''}><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? ` <small>${esc(l.group)}</small>` : ''}</span><span>${l.noPrice ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></li>`;
     const inclLines = lines.filter((l) => l.incl);
     $('myPkgItems').innerHTML = lines.filter((l) => !l.incl).map(lineHtml).join('') +
       (inclLines.length ? `<li class="my-pkg-sub">${esc(pk.inclTitle || 'Included with your lights')}</li>${inclLines.map(lineHtml).join('')}` : '');
-    $('myPkgWas').textContent = custom ? '' : money(was);
+    $('myPkgWas').textContent = was ? money(was) : '';
     $('myPkgNow').textContent = custom ? callMsg : money(total); $('myPkgNow').classList.toggle('is-call', custom);
     // Irrigation: no "call to confirm" lines on the package card, just the deposit button.
     const quiet = custom && pk.hideCustomNote;

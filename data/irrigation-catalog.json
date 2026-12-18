@@ -282,6 +282,7 @@
   "includesInList": true,
   "button": "Place deposit $100.00",
   "inclTitle": "Included with your system",
-  "hideCustomNote": true
+  "hideCustomNote": true,
+  "noWas": true
  }
 }

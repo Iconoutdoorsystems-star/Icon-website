@@ -167,11 +167,11 @@
     return b.lines.map((l) => (l.incl && !l.price ? `${l.qty ? l.qty + ' x ' : ''}${l.name} (${(l.tag || 'included').toLowerCase()})` : `${l.qty} x ${l.group} ${l.name} = ${money(l.lineTotal ?? l.qty * l.price)}`)).join('\n') + `\nEstimated total: ${money(b.total)}`;
   };
   // Irrigation: the leak detection meter is offered here, as an add-on to the cart.
-  const LEAK = { id: 'sp-flume', name: 'Leak detection meter, installed and set up', qty: 1, price: 566.91, photo: 'assets/img/irrigation/flume-kit.webp' };
+  const LEAK = { id: 'sp-flume', name: 'Leak detection meter, installed and set up', qty: 1, price: 676.92, photo: 'assets/img/irrigation/flume-kit.webp' };
   const cartExtra = (b) => {
     if (state.service !== 'irrigation') return '';
     const on = b.lines.some((l) => l.id === LEAK.id);
-    return `<div class="cart-addon${on ? ' is-on' : ''}"><img src="${LEAK.photo}" alt="" width="64" height="64" loading="lazy"><div><p class="cart-addon-t">Add a leak detection meter</p><p class="cart-addon-s">Watch your water use and get leak alerts on your phone. $566.91 installed and set up.</p></div><button type="button" class="cart-addon-btn" id="cartLeak" aria-pressed="${on}">${on ? '✓ Added' : 'Add'}</button></div>`;
+    return `<div class="cart-addon${on ? ' is-on' : ''}"><img src="${LEAK.photo}" alt="" width="64" height="64" loading="lazy"><div><p class="cart-addon-t">Add a leak detection meter</p><p class="cart-addon-s">Watch your water use and get leak alerts on your phone. $676.92 installed and set up.</p></div><button type="button" class="cart-addon-btn" id="cartLeak" aria-pressed="${on}">${on ? '✓ Added' : 'Add'}</button></div>`;
   };
   function renderCart() {
     const c = cart(); const el = $('sideCart');
