@@ -1,0 +1,876 @@
+{
+ "_readme": "Lighting builder catalog. Lights: ceil(material cost x 1.09 x 3.70). Transformers/controllers: ceil(material x 1.09 + $250 install), listed separately. Call-for-pricing items (Sollos Copper, Brilliance Tiki) are special: true, price 0, and make the estimate custom. Wire: see autoIncluded.",
+ "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
+ "included": "Delivery & installation included",
+ "tiers": [
+  {
+   "id": "brilliance",
+   "brand": "Brilliance",
+   "collection": "Luxury collection",
+   "tagline": "Solid brass and copper, built to last a lifetime.",
+   "lines": [
+    {
+     "title": "Design package 2",
+     "items": [
+      {
+       "id": "bri-bd-pl",
+       "type": "path",
+       "name": "Black Diamond Path Light",
+       "watts": "3 W LED",
+       "blurb": "18 inch brass path light for walkways. Tap a color to see it.",
+       "photo": "assets/lights/bd2-pl-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-pl-bz",
+         "label": "Brass",
+         "price": 398,
+         "photo": "assets/lights/bd2-pl-ab.webp"
+        },
+        {
+         "id": "bri-bd-pl-bk",
+         "label": "Black",
+         "price": 398,
+         "photo": "assets/lights/bd2-pl-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd2-pl-bk-dusk.webp",
+        "assets/lights/bd2-pl-bk-day.webp",
+        "assets/lights/bd2-pl-ab-dusk.webp",
+        "assets/lights/bd2-pl-ab-day.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      },
+      {
+       "id": "bri-bd-dl",
+       "type": "spot",
+       "name": "Black Diamond Spotlight",
+       "watts": "4 W LED",
+       "blurb": "Solid brass spotlight. Our most popular pick. Tap a color to see it.",
+       "photo": "assets/lights/bd2-dl-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-dl-bz",
+         "label": "Brass",
+         "price": 271,
+         "photo": "assets/lights/bd2-dl-ab.webp"
+        },
+        {
+         "id": "bri-bd-dl-bk",
+         "label": "Black",
+         "price": 271,
+         "photo": "assets/lights/bd2-dl-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd3-dl-bk-dusk.webp",
+        "assets/lights/bd2-dl-bk-day.webp",
+        "assets/lights/bd2-dl-ab-dusk.webp",
+        "assets/lights/bd2-dl-ab-day.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      },
+      {
+       "id": "bri-yos-wella",
+       "type": "well",
+       "name": "Black Diamond Well Light · Angled Top",
+       "watts": "7 W LED",
+       "blurb": "Tilted top aims light at walls and tall trees. Tap a color to see it.",
+       "photo": "assets/lights/bd2-wella-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wella-bz",
+         "label": "Brass",
+         "price": 628,
+         "photo": "assets/lights/bd2-wella-ab.webp"
+        },
+        {
+         "id": "bri-yos-wella-bk",
+         "label": "Black",
+         "price": 628,
+         "photo": "assets/lights/bd2-wella-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd2-wella-bk-dusk.webp",
+        "assets/lights/bd2-wella-bk-day.webp",
+        "assets/lights/bd2-wella-ab-dusk.webp",
+        "assets/lights/bd2-wella-ab-day.webp",
+        "assets/lights/bri-yos-wella-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Design package 3",
+     "items": [
+      {
+       "id": "bri-bd-mpl",
+       "type": "path",
+       "name": "Black Diamond Modern Path Light",
+       "watts": "3 W LED",
+       "blurb": "20 inch modern, clean-lined brass path light. Tap a color to see it.",
+       "photo": "assets/lights/bd2-mpl-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-mpl-bz",
+         "label": "Brass",
+         "price": 513,
+         "photo": "assets/lights/bd2-mpl-ab.webp"
+        },
+        {
+         "id": "bri-bd-mpl-bk",
+         "label": "Black",
+         "price": 513,
+         "photo": "assets/lights/bd2-mpl-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd2-mpl-bk-dusk.webp",
+        "assets/lights/bd2-mpl-bk-day.webp",
+        "assets/lights/bd2-mpl-ab-dusk.webp",
+        "assets/lights/bd2-mpl-ab-day.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      },
+      {
+       "id": "bri-bd-ww",
+       "type": "wall",
+       "name": "Black Diamond Wall Wash",
+       "watts": "3 W LED",
+       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
+       "photo": "assets/lights/bri-bd-ww-bk.webp",
+       "options": [
+        {
+         "id": "bri-bd-ww-br",
+         "label": "Brass",
+         "price": 264,
+         "photo": "assets/lights/bri-bd-ww-br.webp"
+        },
+        {
+         "id": "bri-bd-ww-bk",
+         "label": "Black",
+         "price": 264,
+         "photo": "assets/lights/bri-bd-ww-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bri-bd-ww-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      },
+      {
+       "id": "bri-yos-well",
+       "type": "well",
+       "name": "Black Diamond Well Light · Flat Top",
+       "watts": "7 W LED",
+       "blurb": "Sits flush in the ground and lights up trees from below. Tap a color to see it.",
+       "photo": "assets/lights/bd2-wellf-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-well-bz",
+         "label": "Brass",
+         "price": 628,
+         "photo": "assets/lights/bd2-wellf-ab.webp"
+        },
+        {
+         "id": "bri-yos-well-bk",
+         "label": "Black",
+         "price": 628,
+         "photo": "assets/lights/bd2-wellf-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd2-wellf-bk-dusk.webp",
+        "assets/lights/bd2-wellf-bk-day.webp",
+        "assets/lights/bd2-wellf-ab-dusk.webp",
+        "assets/lights/bd2-wellf-ab-day.webp",
+        "assets/lights/bri-yos-well-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Design package 4",
+     "items": [
+      {
+       "id": "bri-tiki",
+       "type": "path",
+       "name": "Black Diamond Tiki Light",
+       "watts": "G4 LED bulb, 2–3 W",
+       "blurb": "2-in-1 tiki torch: use it as a real oil torch or a warm LED light. Tap a color to see it.",
+       "photo": "assets/lights/bd2-tiki-bk.webp",
+       "options": [
+        {
+         "id": "bri-tiki-ab",
+         "label": "Brass",
+         "price": 0,
+         "photo": "assets/lights/bd2-tiki-ab.webp",
+         "special": true,
+         "callText": "Call for pricing"
+        },
+        {
+         "id": "bri-tiki-bk",
+         "label": "Black",
+         "price": 0,
+         "photo": "assets/lights/bd2-tiki-bk.webp",
+         "special": true,
+         "callText": "Call for pricing"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd2-tiki-bk-dusk.webp",
+        "assets/lights/bd2-tiki-bk-day.webp",
+        "assets/lights/bd2-tiki-bk-flame.webp",
+        "assets/lights/bd2-tiki-ab-dusk.webp",
+        "assets/lights/bd2-tiki-ab-day.webp",
+        "assets/lights/bd2-tiki-ab-flame.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      },
+      {
+       "id": "bri-bd-down",
+       "type": "down",
+       "name": "Black Diamond Down Light",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree and shines down like moonlight. Comes in bronze.",
+       "photo": "assets/lights/bd2-down-ab.webp",
+       "options": [
+        {
+         "id": "bri-bd-down-bz",
+         "label": "Brass",
+         "price": 470,
+         "photo": "assets/lights/bd2-down-ab.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd2-down-ab-dusk.webp",
+        "assets/lights/bd2-down-ab-day.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      },
+      {
+       "id": "bri-yos-wellg",
+       "type": "well",
+       "name": "Black Diamond Well Light · Grate Top",
+       "watts": "7 W LED",
+       "blurb": "Sits in the ground with a grate on top to block glare. Tap a color to see it.",
+       "photo": "assets/lights/bd2-wellg-bk.webp",
+       "options": [
+        {
+         "id": "bri-yos-wellg-bz",
+         "label": "Brass",
+         "price": 587,
+         "photo": "assets/lights/bd2-wellg-ab.webp"
+        },
+        {
+         "id": "bri-yos-wellg-bk",
+         "label": "Black",
+         "price": 587,
+         "photo": "assets/lights/bd2-wellg-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/bd2-wellg-bk-dusk.webp",
+        "assets/lights/bd2-wellg-bk-day.webp",
+        "assets/lights/bd2-wellg-ab-dusk.webp",
+        "assets/lights/bd2-wellg-ab-day.webp",
+        "assets/lights/bri-yos-wellg-scene.webp",
+        "assets/lights/black-diamond-specs.webp"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sollos",
+   "brand": "Sollos",
+   "collection": "Premium collection",
+   "tagline": "Pro-grade lights with clean, modern style.",
+   "lines": [
+    {
+     "title": "Spot & path lights",
+     "items": [
+      {
+       "id": "sol-bsb",
+       "type": "spot",
+       "name": "Traditional Up Lights",
+       "watts": "4.5 W LED",
+       "blurb": "Spotlight for trees and walls. Tap a color to see it.",
+       "photo": "assets/lights/sol-up-bk.webp",
+       "options": [
+        {
+         "id": "sol-bsb-cu",
+         "label": "Copper",
+         "price": 0,
+         "photo": "assets/lights/sol-up-cu.webp",
+         "special": true
+        },
+        {
+         "id": "sol-bsb-ab",
+         "label": "Brass",
+         "price": 264,
+         "photo": "assets/lights/sol-up-ab.webp"
+        },
+        {
+         "id": "sol-bsb060-tb",
+         "label": "Black",
+         "price": 202,
+         "photo": "assets/lights/sol-up-bk.webp"
+        },
+        {
+         "id": "sol-bsb060-tz",
+         "label": "Bronze",
+         "price": 199,
+         "photo": "assets/lights/sol-up-tz.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/sol-up-bk-dusk.webp",
+        "assets/lights/sol-up-bk-day.webp",
+        "assets/lights/sol-up-tz-dusk.webp",
+        "assets/lights/sol-up-tz-day.webp",
+        "assets/lights/sol-up-ab-dusk.webp",
+        "assets/lights/sol-up-ab-day.webp",
+        "assets/lights/sol-up-cu-dusk.webp",
+        "assets/lights/sol-up-cu-day.webp"
+       ]
+      },
+      {
+       "id": "sol-psh",
+       "type": "path",
+       "name": "Traditional Path Light",
+       "watts": "2.5 W LED",
+       "blurb": "Path light. Pick a color. Tap one to see it.",
+       "photo": "assets/lights/sol-tp-bk.webp",
+       "options": [
+        {
+         "id": "sol-trad-cu-sm",
+         "label": "Copper",
+         "price": 0,
+         "photo": "assets/lights/sol-tp-cu.webp",
+         "special": true
+        },
+        {
+         "id": "sol-pth040-ab",
+         "label": "Brass",
+         "price": 261,
+         "photo": "assets/lights/sol-tp-ab.webp"
+        },
+        {
+         "id": "sol-trad-bk-sm",
+         "label": "Black",
+         "price": 200,
+         "photo": "assets/lights/sol-tp-bk.webp"
+        },
+        {
+         "id": "sol-psh040",
+         "label": "Bronze",
+         "price": 196,
+         "photo": "assets/lights/sol-tp-bz.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/sol-tp-bk-dusk.webp",
+        "assets/lights/sol-tp-bk-day.webp",
+        "assets/lights/sol-tp-bz-dusk.webp",
+        "assets/lights/sol-tp-bz-day.webp",
+        "assets/lights/sol-tp-ab-dusk.webp",
+        "assets/lights/sol-tp-ab-day.webp",
+        "assets/lights/sol-tp-cu-dusk.webp",
+        "assets/lights/sol-tp-cu-day.webp"
+       ]
+      },
+      {
+       "id": "sol-tpl",
+       "type": "path",
+       "name": "Traditional Large Path Light",
+       "watts": "2.5 W LED",
+       "blurb": "Taller path light with a wide top. Tap a color to see it.",
+       "photo": "assets/lights/sol-tpl2-bk.webp",
+       "options": [
+        {
+         "id": "sol-tpl-cu",
+         "label": "Copper",
+         "price": 0,
+         "special": true,
+         "photo": "assets/lights/sol-tpl2-cu.webp"
+        },
+        {
+         "id": "sol-trad-bk-lg",
+         "label": "Black",
+         "price": 246,
+         "photo": "assets/lights/sol-tpl2-bk.webp"
+        },
+        {
+         "id": "sol-pth055-ab",
+         "label": "Brass",
+         "price": 218,
+         "photo": "assets/lights/sol-tpl2-ab.webp"
+        },
+        {
+         "id": "sol-psh055",
+         "label": "Bronze",
+         "price": 218,
+         "photo": "assets/lights/sol-tpl2-bz.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/sol-tpl2-bk-dusk.webp",
+        "assets/lights/sol-tpl2-bk-day.webp",
+        "assets/lights/sol-tpl2-bz-dusk.webp",
+        "assets/lights/sol-tpl2-bz-day.webp",
+        "assets/lights/sol-tpl2-ab-dusk.webp",
+        "assets/lights/sol-tpl2-ab-day.webp",
+        "assets/lights/sol-tpl2-cu-dusk.webp",
+        "assets/lights/sol-tpl2-cu-day.webp"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "landscape-products",
+   "brand": "Landscape Products",
+   "collection": "Value collection",
+   "tagline": "Great lights at a friendly price.",
+   "lines": [
+    {
+     "title": "Lights",
+     "items": [
+      {
+       "id": "lp-pl",
+       "type": "path",
+       "name": "Path Light",
+       "watts": "2.1 W LED",
+       "blurb": "Short path light for flower beds and edges. Tap a color to see it.",
+       "photo": "assets/lights/lp2-cp-bk.webp",
+       "options": [
+        {
+         "id": "lp-pl1-ab",
+         "label": "Brass",
+         "photo": "assets/lights/lp2-cp-ab.webp",
+         "price": 265
+        },
+        {
+         "id": "lp-pl1-bz",
+         "label": "Bronze",
+         "photo": "assets/lights/lp2-cp-bz.webp",
+         "price": 200
+        },
+        {
+         "id": "lp-pl1-bk",
+         "label": "Black",
+         "photo": "assets/lights/lp2-cp-bk.webp",
+         "price": 200
+        }
+       ],
+       "gallery": [
+        "assets/lights/lp2-cp-bk-dusk.webp",
+        "assets/lights/lp2-cp-bk-day.webp",
+        "assets/lights/lp2-cp-bz-dusk.webp",
+        "assets/lights/lp2-cp-bz-day.webp",
+        "assets/lights/lp2-cp-ab-dusk.webp",
+        "assets/lights/lp2-cp-ab-day.webp"
+       ]
+      },
+      {
+       "id": "lp-wpl",
+       "type": "path",
+       "name": "Large Path Light",
+       "watts": "2.1 W LED",
+       "blurb": "Taller path light with a wide top. Tap a color to see it.",
+       "photo": "assets/lights/lp2-wp-bk.webp",
+       "options": [
+        {
+         "id": "lp-pl2-ab",
+         "label": "Brass",
+         "price": 353,
+         "photo": "assets/lights/lp2-wp-ab.webp"
+        },
+        {
+         "id": "lp-pl2-bz",
+         "label": "Bronze",
+         "price": 232,
+         "photo": "assets/lights/lp2-wp-bz.webp"
+        },
+        {
+         "id": "lp-pl2-bk",
+         "label": "Black",
+         "price": 222,
+         "photo": "assets/lights/lp2-wp-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/lp2-wp-bk-dusk.webp",
+        "assets/lights/lp2-wp-bk-day.webp",
+        "assets/lights/lp2-wp-bz-dusk.webp",
+        "assets/lights/lp2-wp-bz-day.webp",
+        "assets/lights/lp2-wp-ab-dusk.webp",
+        "assets/lights/lp2-wp-ab-day.webp"
+       ]
+      },
+      {
+       "id": "lp-bul1",
+       "type": "spot",
+       "name": "Spotlight",
+       "watts": "4 W LED",
+       "blurb": "Spotlight for trees and walls. Tap a color to see it.",
+       "photo": "assets/lights/lp2-up-bk.webp",
+       "options": [
+        {
+         "id": "lp-bul1-ab",
+         "label": "Brass",
+         "price": 252,
+         "photo": "assets/lights/lp2-up-ab.webp"
+        },
+        {
+         "id": "lp-bul1-bz",
+         "label": "Bronze",
+         "price": 189,
+         "photo": "assets/lights/lp2-up-bz.webp"
+        },
+        {
+         "id": "lp-bul1-bk",
+         "label": "Black",
+         "price": 189,
+         "photo": "assets/lights/lp2-up-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/lp2-up-bk-dusk.webp",
+        "assets/lights/lp2-up-bk-day.webp",
+        "assets/lights/lp2-up-bz-dusk.webp",
+        "assets/lights/lp2-up-bz-day.webp",
+        "assets/lights/lp2-up-ab-dusk.webp",
+        "assets/lights/lp2-up-ab-day.webp"
+       ]
+      },
+      {
+       "id": "lp-ww",
+       "type": "wall",
+       "name": "Flood Light",
+       "watts": "4 W LED",
+       "blurb": "Wide, soft light that washes a wall or hedge. Tap a color to see it.",
+       "photo": "assets/lights/lp2-ww-bk.webp",
+       "options": [
+        {
+         "id": "lp-ww-ab",
+         "label": "Brass",
+         "price": 263,
+         "photo": "assets/lights/lp2-ww-ab.webp"
+        },
+        {
+         "id": "lp-ww-bz",
+         "label": "Bronze",
+         "price": 198,
+         "photo": "assets/lights/lp2-ww-bz.webp"
+        },
+        {
+         "id": "lp-ww-bk",
+         "label": "Black",
+         "price": 198,
+         "photo": "assets/lights/lp2-ww-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/lp2-ww-bk-dusk.webp",
+        "assets/lights/lp2-ww-bk-day.webp",
+        "assets/lights/lp2-ww-bz-dusk.webp",
+        "assets/lights/lp2-ww-bz-day.webp",
+        "assets/lights/lp2-ww-ab-dusk.webp",
+        "assets/lights/lp2-ww-ab-day.webp"
+       ]
+      },
+      {
+       "id": "lp-mp1",
+       "type": "path",
+       "name": "Modern Path Light",
+       "watts": "3 W LED",
+       "blurb": "Clean, modern path light. Tap a color to see it.",
+       "photo": "assets/lights/lp2-mp-bk.webp",
+       "options": [
+        {
+         "id": "lp-mp1-ab",
+         "label": "Brass",
+         "price": 309,
+         "photo": "assets/lights/lp3-mp-ab.webp"
+        },
+        {
+         "id": "lp-mp1-bz",
+         "label": "Bronze",
+         "price": 231,
+         "photo": "assets/lights/lp3-mp-bz.webp"
+        },
+        {
+         "id": "lp-mp1-bk",
+         "label": "Black",
+         "price": 231,
+         "photo": "assets/lights/lp2-mp-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/lp2-mp-bk-dusk.webp",
+        "assets/lights/lp2-mp-bk-day.webp",
+        "assets/lights/lp3-mp-bz-dusk.webp",
+        "assets/lights/lp3-mp-bz-day.webp",
+        "assets/lights/lp3-mp-ab-dusk.webp",
+        "assets/lights/lp3-mp-ab-day.webp"
+       ]
+      },
+      {
+       "id": "lp-dl1",
+       "type": "down",
+       "name": "Down Light",
+       "watts": "4 W LED",
+       "blurb": "Mounts in a tree or wall and shines down. Tap a color to see it.",
+       "photo": "assets/lights/lp2-dl-bk.webp",
+       "options": [
+        {
+         "id": "lp-dl1-ab",
+         "label": "Brass",
+         "price": 308,
+         "photo": "assets/lights/lp2-dl-ab.webp"
+        },
+        {
+         "id": "lp-dl1-bz",
+         "label": "Bronze",
+         "price": 251,
+         "photo": "assets/lights/lp2-dl-bz.webp"
+        },
+        {
+         "id": "lp-dl1-bk",
+         "label": "Black",
+         "price": 251,
+         "photo": "assets/lights/lp2-dl-bk.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/lp2-dl-bk-dusk.webp",
+        "assets/lights/lp2-dl-bk-day.webp",
+        "assets/lights/lp2-dl-bz-dusk.webp",
+        "assets/lights/lp2-dl-bz-day.webp",
+        "assets/lights/lp2-dl-ab-dusk.webp",
+        "assets/lights/lp2-dl-ab-day.webp"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "title": "Add ons",
+   "full": true,
+   "lines": [
+    {
+     "title": "",
+     "items": [
+      {
+       "id": "sv-tr-x",
+       "type": "transformer",
+       "name": "ICON Transformer",
+       "photo": "assets/lights/svt2-main.webp",
+       "options": [
+        {
+         "id": "sv-tr-120",
+         "label": "120 W · single zone · about 24 lights",
+         "price": 359,
+         "photo": "assets/lights/svt4-120-1zone.webp"
+        },
+        {
+         "id": "sv-tr-200",
+         "label": "200 W · 3-zone · about 40 lights",
+         "price": 468,
+         "photo": "assets/lights/svt2-main.webp"
+        },
+        {
+         "id": "sv-tr-300",
+         "label": "300 W · 3-zone · about 60 lights",
+         "price": 523,
+         "photo": "assets/lights/svt2-main.webp"
+        },
+        {
+         "id": "sv-tr-600",
+         "label": "600 W · 3-zone · about 120 lights",
+         "price": 707,
+         "photo": "assets/lights/svt2-main.webp"
+        }
+       ],
+       "gallery": [
+        "assets/lights/svt2-panel.webp",
+        "assets/lights/svt2-wall.webp",
+        "assets/lights/svt2-rain.webp",
+        "assets/lights/svt2-app.webp"
+       ],
+       "keepCover": true
+      },
+      {
+       "id": "smart-outlet",
+       "type": "plug",
+       "name": "Smart Wi-Fi Outdoor Outlet linked to iPhone or Android",
+       "options": [
+        {
+         "id": "smart-outlet-1",
+         "label": "ICON Wi-Fi Outdoor Outlet",
+         "price": 375
+        }
+       ],
+       "photo": "assets/lights/lev-outlet-main.webp",
+       "gallery": [
+        "assets/lights/lev-outlet-cover.webp",
+        "assets/lights/lev-outlet-app.webp"
+       ],
+       "note": "Weather cover included"
+      },
+      {
+       "id": "kings-bistro",
+       "type": "upgrade",
+       "name": "Kings 12V Bistro String Lights",
+       "photo": "assets/lights/kings-bistro-1.webp",
+       "options": [
+        {
+         "id": "kings-bistro-48",
+         "label": "48 ft",
+         "price": 504
+        },
+        {
+         "id": "kings-bistro-96",
+         "label": "96 ft",
+         "price": 1008
+        },
+        {
+         "id": "kings-bistro-144",
+         "label": "144 ft",
+         "price": 1512
+        },
+        {
+         "id": "kings-bistro-192",
+         "label": "192 ft",
+         "price": 2016
+        },
+        {
+         "id": "kings-bistro-240",
+         "label": "240 ft",
+         "price": 2520
+        }
+       ],
+       "gallery": [
+        "assets/lights/kings-bistro-2.webp",
+        "assets/lights/kings-bistro-3.webp",
+        "assets/lights/kings-bistro-4.webp",
+        "assets/lights/kings-bistro-5.webp"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "package": {
+  "title": "Your custom lighting package",
+  "markup": 1.4,
+  "includes": [
+   "Delivery, installation & clean-up",
+   "Sales tax",
+   "2-year warranty"
+  ],
+  "includesInList": true,
+  "button": "Place deposit $100.00"
+ },
+ "minRules": [
+  {
+   "kind": "watts",
+   "load": 0.8,
+   "countTypes": [
+    "spot",
+    "path",
+    "well",
+    "down",
+    "wall"
+   ],
+   "brands": {
+    "ICON": {
+     "sv-tr-120": 120,
+     "sv-tr-200": 200,
+     "sv-tr-300": 300,
+     "sv-tr-600": 600
+    }
+   },
+   "message": "Your {lights} light{s} use about {watts} watts. A transformer should only be filled to 80%, so you need at least {min} watts of transformer. We added {need} watts for you. You can add more if you like."
+  }
+ ],
+ "autoIncluded": {
+  "_readme": "Wire and wire nuts: one allowance per job by light count N (all brands, transformers not counted): 1-7 = $195 (100 ft 12/2 $150 + 25-pack $45), 8-15 = $390 (250 ft 12/2 $325 + 50-pack $65), 16-30 = $792 (500 ft 10/2 $707 + 100-pack $85). Final prices, no more tax or markup. Spread over the lights: floor(A/N) each, +$1 to the first A mod N lights. 31+ lights: no automatic price, show customText.",
+  "countTypes": [
+   "spot",
+   "path",
+   "well",
+   "down",
+   "wall"
+  ],
+  "items": [
+   {
+    "name": "Bulb and lens",
+    "perLight": 1,
+    "price": 0
+   },
+   {
+    "name": "Stake",
+    "perLight": 1,
+    "price": 0
+   }
+  ],
+  "customOver": 30,
+  "wireTiers": [
+   {
+    "upTo": 7,
+    "allowance": 195,
+    "parts": [
+     [
+      "100 ft roll of 12/2 wire · Direct Burial UF, 100% copper (CU), weather rated IP65",
+      1
+     ],
+     [
+      "25 pack of wire nuts · Weatherproof R3 gel-filled UF nuts",
+      1
+     ]
+    ]
+   },
+   {
+    "upTo": 15,
+    "allowance": 390,
+    "parts": [
+     [
+      "250 ft roll of 12/2 wire · Direct Burial UF, 100% copper (CU), weather rated IP65",
+      1
+     ],
+     [
+      "50 pack of wire nuts · Weatherproof R3 gel-filled UF nuts",
+      1
+     ]
+    ]
+   },
+   {
+    "upTo": 30,
+    "allowance": 792,
+    "parts": [
+     [
+      "500 ft roll of 10/2 wire · Direct Burial UF, 100% copper (CU), weather rated IP65",
+      1
+     ],
+     [
+      "100 pack of wire nuts · Weatherproof R3 gel-filled UF nuts",
+      1
+     ]
+    ]
+   }
+  ],
+  "customText": "Call to confirm custom pricing"
+ }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Irrigation Estimate — Icon Irrigation &amp; Lighting</title>
+<meta name="description" content="Pick your drip or sprinkler system, timer and extras and see your estimate change as you build it.">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="assets/img/icon-mark-official.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261221s">
+<script src="js/site.js" defer></script>
+<script src="js/builder.js?v=20261221s" defer></script>
+<script src="js/irrigation-quiz.js?v=20261221s" defer></script>
+<script src="js/terms-modal.js" defer></script>
+</head>
+<body class="irr-locked" data-page="builder" data-service="irrigation">
+
+<div id="site-header"></div>
+
+<main class="section waves builder-main" style="padding-top:40px;">
+  <div class="wrap">
+    <a class="page-logo" href="index.html" aria-label="Icon Irrigation &amp; Lighting home"><img src="assets/img/icon-logo-official.png" alt="Icon Irrigation &amp; Lighting" width="924" height="206"></a>
+    <div class="section-head">
+      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);">Build a live estimate</h1>
+    </div>
+    <section class="irr-quiz" id="irrQuiz" aria-label="Tell us what needs water"></section>
+    <div id="builder" data-catalog="data/irrigation-catalog.json"></div>
+    <section class="my-pkg" id="myPkg" hidden aria-live="polite">
+      <h2 id="myPkgTitle">Schedule irrigation install</h2>
+      <div class="my-pkg-cols is-one">
+        <div>
+          <h3 class="my-pkg-h">Your system and parts <button type="button" class="pkg-more" id="myPkgMore" aria-expanded="false" aria-controls="myPkgItems">See what's included</button></h3>
+          <ul class="my-pkg-list" id="myPkgItems" hidden></ul>
+        </div>
+      </div>
+      <p class="my-pkg-price"><s class="pkg-was" id="myPkgWas"></s> <strong id="myPkgNow"></strong></p>
+      <p class="my-pkg-save" id="myPkgNote"></p>
+      <a class="btn btn-solid my-pkg-btn" id="buildBook" href="schedule.html?service=irrigation&amp;type=install&amp;package=build" data-terms="Irrigation · New installation · Custom irrigation package">Select package</a>
+      <p class="center note my-pkg-fine" id="builderNote"></p>
+    </section>
+    <p class="center" style="margin-top:28px;"><a class="btn btn-quiet" href="irrigation.html">&larr; Back</a></p>
+  </div>
+</main>
+
+<div class="build-bar" id="buildBar">
+  <div class="wrap build-bar-in">
+    <div>
+      <p class="build-count" id="buildCount">Nothing picked yet</p>
+      <p class="build-total"><span>Your estimate</span> <em class="build-offer" id="buildOffer" hidden>Limited time offer</em> <s class="build-was" id="buildWas"></s> <strong id="buildTotal">$0</strong></p>
+    </div>
+    <div class="build-actions">
+      <button class="btn btn-quiet" type="button" id="buildClear">Clear</button>
+      <button class="btn btn-solid is-off" type="button" id="buildSee" aria-disabled="true">See my package</button>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+</body>
+</html>

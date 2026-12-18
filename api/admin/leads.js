@@ -5,6 +5,11 @@
 // X-Admin-Secret header (same approach as Kiwi's admin). Marking a booking
 // "Cancelled" also removes its calendar event so the arrival window opens up.
 const crypto = require('crypto');
+const { ipOf, allow, hit, wait } = require('../_lib/ratelimit');
+
+// 5 wrong passwords in 15 minutes locks that visitor out for the rest of the 15 minutes.
+const FAIL_MAX = 5;
+const FAIL_WINDOW = 15 * 60 * 1000;
 const { getSheetValues, updateSheetValues, deleteCalendarEvent } = require('../_lib/google');
 const { COLUMNS, COL, STATUSES, colLetter, clean } = require('../_lib/leads');
 
@@ -16,7 +21,9 @@ function authorized(req) {
 }
 
 module.exports = async (req, res) => {
-  if (!authorized(req)) { res.status(401).json({ error: 'Unauthorized' }); return; }
+  const failKey = 'admin-fail:' + ipOf(req);
+  if (!allow(failKey, FAIL_MAX, FAIL_WINDOW, false)) { res.setHeader('Retry-After', '900'); res.status(429).json({ error: 'Too many tries. Wait 15 minutes.' }); return; }
+  if (!authorized(req)) { hit(failKey, FAIL_WINDOW); await wait(800); res.status(401).json({ error: 'Unauthorized' }); return; }
   res.setHeader('Cache-Control', 'no-store');
 
   const sheetId = process.env.GOOGLE_LEADS_SHEET_ID;

@@ -1,0 +1,308 @@
+{
+ "_readme": "Irrigation build-your-estimate page (irrigation-builder.html). The visitor answers a few questions (js/irrigation-quiz.js) and the quiz fills in the poly, PVC and mixed system cards. Drip: 1 zone valve (with filter and pressure regulator) per plant type, 150 ft of pipe per drip valve. Grass: 1 valve per 200 sq ft, 3 sprinkler heads per 100 sq ft, 300 ft of PVC per grass valve, over 1,000 sq ft is custom pricing. Prices not set yet: everything is call for pricing. The leak detection meter (Flume) is offered at checkout as a cart add-on (js/schedule.js), not on this page.",
+ "note": "Your tech confirms the final design and price on site before any work starts.",
+ "tiers": [
+  {
+   "id": "irr",
+   "brand": "Irrigation selection",
+   "collection": "",
+   "tagline": "",
+   "fixtures": [
+    {
+     "id": "irr-poly",
+     "type": "drip",
+     "name": "Thick-wall poly drip irrigation",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": "assets/img/irrigation/valve-poly-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-poly-diagram.webp",
+      "assets/img/irrigation/sheet-valve-boxes.webp",
+      "assets/img/irrigation/sheet-valves.webp",
+      "assets/img/irrigation/sheet-pipe-tubing.webp",
+      "assets/img/irrigation/sheet-products.webp",
+      "assets/img/irrigation/sheet-risers-manifolds.webp",
+      "assets/img/irrigation/sheet-controllers-wire.webp"
+    ],
+     "bleed": true
+    },
+    {
+     "id": "irr-pvc",
+     "type": "drip",
+     "name": "All-PVC drip irrigation",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": "assets/img/irrigation/valve-pvc-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-pvc-diagram.webp",
+      "assets/img/irrigation/sheet-valve-boxes.webp",
+      "assets/img/irrigation/sheet-valves.webp",
+      "assets/img/irrigation/sheet-pipe-tubing.webp",
+      "assets/img/irrigation/sheet-products.webp",
+      "assets/img/irrigation/sheet-risers-manifolds.webp",
+      "assets/img/irrigation/sheet-controllers-wire.webp"
+    ],
+     "bleed": true
+    },
+    {
+     "id": "irr-spr",
+     "type": "sprinkler",
+     "name": "PVC sprinkler irrigation",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": "assets/img/irrigation/valve-pvc-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-pvc-diagram.webp",
+      "assets/img/irrigation/sheet-valve-boxes.webp",
+      "assets/img/irrigation/sheet-valves.webp",
+      "assets/img/irrigation/sheet-pipe-tubing.webp",
+      "assets/img/irrigation/sheet-products.webp",
+      "assets/img/irrigation/sheet-risers-manifolds.webp",
+      "assets/img/irrigation/sheet-controllers-wire.webp"
+    ],
+     "bleed": true
+    },
+    {
+     "id": "irr-mix-poly",
+     "type": "drip",
+     "name": "Thick-wall poly drip + PVC sprinkler",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": "assets/img/irrigation/valve-mix-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-mix-diagram.webp",
+      "assets/img/irrigation/sheet-valve-boxes.webp",
+      "assets/img/irrigation/sheet-valves.webp",
+      "assets/img/irrigation/sheet-pipe-tubing.webp",
+      "assets/img/irrigation/sheet-products.webp",
+      "assets/img/irrigation/sheet-risers-manifolds.webp",
+      "assets/img/irrigation/sheet-controllers-wire.webp"
+    ],
+     "bleed": true
+    },
+    {
+     "id": "irr-mix-pvc",
+     "type": "sprinkler",
+     "name": "All-PVC drip + PVC sprinkler",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "oneOf": "system",
+     "photo": "assets/img/irrigation/valve-pvc-cutaway.webp",
+     "gallery": [
+      "assets/img/irrigation/valve-pvc-diagram.webp",
+      "assets/img/irrigation/sheet-valve-boxes.webp",
+      "assets/img/irrigation/sheet-valves.webp",
+      "assets/img/irrigation/sheet-pipe-tubing.webp",
+      "assets/img/irrigation/sheet-products.webp",
+      "assets/img/irrigation/sheet-risers-manifolds.webp",
+      "assets/img/irrigation/sheet-controllers-wire.webp"
+    ],
+     "bleed": true
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "title": "Plumbing",
+   "tagline": "Backflow devices with the copper pipe and fittings.",
+   "full": true,
+   "items": [
+    {
+     "id": "sp-bf-full",
+     "type": "backflow",
+     "name": "Backflow, regulator, hose bib & shut-off",
+     "details": [
+      "1 backflow preventer (3/4\")",
+      "1 pressure regulator (3/4\")",
+      "1 hose bib (1/2\")",
+      "1 shut-off valve (3/4\")",
+      "3 90° copper elbows",
+      "2 copper tees",
+      "2 copper couplers",
+      "1 female threaded adapter",
+      "3 male threaded adapters",
+      "7 ft of copper pipe"
+     ],
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": "assets/img/irrigation/bf-installed.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-pkg1.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-preventer.webp",
+      "assets/img/irrigation/bf-regulator.webp",
+      "assets/img/irrigation/bf-hose-bib.webp",
+      "assets/img/irrigation/bf-shutoff.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-female.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ],
+     "bleed": true,
+     "hideDetails": true,
+     "oneOf": "plumbing"
+    },
+    {
+     "id": "sp-bf-reg",
+     "type": "backflow",
+     "name": "Backflow, regulator & hose bib",
+     "details": [
+      "1 backflow preventer (3/4\")",
+      "1 pressure regulator (3/4\")",
+      "1 hose bib (1/2\")",
+      "3 90° copper elbows",
+      "2 copper tees",
+      "2 copper couplers",
+      "1 female threaded adapter",
+      "3 male threaded adapters",
+      "7 ft of copper pipe"
+     ],
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": "assets/img/irrigation/bf-installed.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-pkg2.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-preventer.webp",
+      "assets/img/irrigation/bf-regulator.webp",
+      "assets/img/irrigation/bf-hose-bib.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-female.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ],
+     "bleed": true,
+     "hideDetails": true,
+     "oneOf": "plumbing"
+    },
+    {
+     "id": "sp-bf-bib",
+     "type": "backflow",
+     "name": "Backflow & hose bib",
+     "details": [
+      "1 backflow preventer (3/4\")",
+      "1 hose bib (1/2\")",
+      "2 90° copper elbows",
+      "3 copper tees",
+      "2 copper couplers",
+      "3 male threaded adapters",
+      "5 ft of copper pipe"
+     ],
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": "assets/img/irrigation/bf-installed.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-pkg3.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-preventer.webp",
+      "assets/img/irrigation/bf-hose-bib.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ],
+     "bleed": true,
+     "hideDetails": true,
+     "oneOf": "plumbing"
+    },
+    {
+     "id": "sp-bf-only",
+     "type": "backflow",
+     "name": "Backflow device only",
+     "details": [
+      "1 backflow preventer (3/4\")",
+      "2 90° copper elbows",
+      "2 copper tees",
+      "2 copper couplers",
+      "2 male threaded adapters",
+      "3 ft of copper pipe"
+     ],
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": "assets/img/irrigation/bf-installed.webp",
+     "gallery": [
+      "assets/img/irrigation/bf-pkg4.webp",
+      "assets/img/irrigation/bf-diagram.webp",
+      "assets/img/irrigation/bf-preventer.webp",
+      "assets/img/irrigation/bf-cu-90.webp",
+      "assets/img/irrigation/bf-cu-tee.webp",
+      "assets/img/irrigation/bf-cu-coupling.webp",
+      "assets/img/irrigation/bf-cu-male.webp",
+      "assets/img/irrigation/bf-cu-pipe.webp"
+     ],
+     "bleed": true,
+     "hideDetails": true,
+     "oneOf": "plumbing"
+    }
+   ]
+  },
+  {
+   "title": "Timers",
+   "tagline": "For remote spots with no power. Batteries included.",
+   "items": [
+    {
+     "id": "sp-node-bt",
+     "type": "timer",
+     "name": "Hunter Node-BT wireless timer",
+     "blurb": "For remote spots with no power. Set it from your phone over Bluetooth. Batteries included.",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": "assets/img/irrigation/hunter-node-bt.webp",
+     "gallery": [
+      "assets/img/irrigation/hunter-node-bt-installed.webp"
+     ],
+     "hideDetails": true
+    },
+    {
+     "id": "sp-node",
+     "type": "timer",
+     "name": "Hunter Node digital timer",
+     "blurb": "For remote spots with no power. Set it by hand at the timer. Batteries included.",
+     "price": 0,
+     "special": true,
+     "callText": "Call for pricing",
+     "photo": "assets/img/irrigation/hunter-node-100.webp",
+     "gallery": [
+      "assets/img/irrigation/hunter-node-100-installed.webp"
+     ],
+     "hideDetails": true
+    }
+   ]
+  }
+ ],
+ "package": {
+  "title": "Schedule irrigation install",
+  "markup": 1.4,
+  "includes": [
+   "Delivery, installation & clean-up",
+   "Sales tax",
+   "2-year warranty"
+  ],
+  "specialNote": "Your tech confirms the final design and price. We build a custom project estimate for you.",
+  "includesInList": true,
+  "button": "Place deposit $100.00",
+  "inclTitle": "Included with your system",
+  "hideCustomNote": true,
+  "noWas": true
+ }
+}

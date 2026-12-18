@@ -1,0 +1,150 @@
+{
+  "_readme": "Drainage build-your-estimate page (drainage-builder.html). PLACEHOLDER PRICES: replace with Icon's real prices. To add a photo, put it in assets/img/drainage/ and set \"photo\".",
+  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
+  "tiers": [
+    {
+      "id": "strip",
+      "brand": "Strip drains",
+      "collection": "Catch water across hard surfaces",
+      "tagline": "A slim grate set flush in the ground that grabs water before it pools. Priced per 10 ft.",
+      "fixtures": [
+        {
+          "id": "st-paver",
+          "type": "strip",
+          "name": "Paver driveway strip drain",
+          "blurb": "Set right into your pavers",
+          "price": 450,
+          "photo": "",
+          "unit": "per 10 ft"
+        },
+        {
+          "id": "st-concrete",
+          "type": "strip",
+          "name": "Concrete driveway strip drain",
+          "blurb": "Cut into your concrete drive",
+          "price": 520,
+          "photo": "",
+          "unit": "per 10 ft"
+        },
+        {
+          "id": "st-patio",
+          "type": "strip",
+          "name": "Patio strip drain",
+          "blurb": "Keeps your patio dry",
+          "price": 380,
+          "photo": "",
+          "unit": "per 10 ft"
+        }
+      ]
+    },
+    {
+      "id": "tube",
+      "brand": "Drain tubing",
+      "collection": "Carry water away, underground",
+      "tagline": "Buried pipe that moves water away from your home. Priced per 25 ft.",
+      "fixtures": [
+        {
+          "id": "tb-flex",
+          "type": "pipe",
+          "name": "Standard flexible drain tubing",
+          "blurb": "Bends around trees and beds",
+          "price": 225,
+          "photo": "",
+          "unit": "per 25 ft"
+        },
+        {
+          "id": "tb-pvc",
+          "type": "pipe",
+          "name": "Rigid PVC straight drain tubing",
+          "blurb": "Strong, smooth flow, built to last",
+          "price": 325,
+          "photo": "",
+          "unit": "per 25 ft"
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "brand": "Downspout drain boxes",
+      "collection": "Catch water from your gutters",
+      "tagline": "A catch box at the bottom of each downspout, tied into your drain line.",
+      "fixtures": [
+        {
+          "id": "bx-6",
+          "type": "box",
+          "name": "6 inch drain box",
+          "blurb": "For a single downspout",
+          "price": 145,
+          "photo": ""
+        },
+        {
+          "id": "bx-9",
+          "type": "box",
+          "name": "9 inch drain box",
+          "blurb": "For heavier flow",
+          "price": 195,
+          "photo": ""
+        },
+        {
+          "id": "bx-12",
+          "type": "box",
+          "name": "12 inch drain box",
+          "blurb": "For big roofs or two downspouts",
+          "price": 265,
+          "photo": ""
+        },
+        {
+          "id": "bx-24",
+          "type": "box",
+          "name": "24 inch drain box",
+          "blurb": "For the heaviest water flow",
+          "price": 495,
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "title": "Upgrades",
+      "tagline": "Extras that keep water moving and your system clean.",
+      "items": [
+        {
+          "id": "up-sump",
+          "type": "pump",
+          "name": "Sump pump",
+          "blurb": "Pumps water out of low spots",
+          "price": 1295,
+          "photo": ""
+        },
+        {
+          "id": "up-popup",
+          "type": "popup",
+          "name": "Natural drainage pop-up",
+          "blurb": "Lets water out gently onto the lawn",
+          "price": 65,
+          "photo": ""
+        },
+        {
+          "id": "up-cap",
+          "type": "cap",
+          "name": "Drain outlet cap",
+          "blurb": "Keeps critters and debris out",
+          "price": 35,
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "package": {
+    "title": "Your custom drainage package",
+    "markup": 1.4,
+    "includes": [
+      "Your custom drainage design",
+      "The drains and parts you picked",
+      "Pro install by our own crew",
+      "Full clean-up when we're done",
+      "Backed by a 2-year limited warranty"
+    ]
+  }
+}
