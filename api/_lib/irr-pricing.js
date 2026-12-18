@@ -41,7 +41,7 @@ const C = {
   wifi6: 123.74,
   // Battery timers by station count. Node-BT (phone) tops out at 4 stations.
   nodeBT: { 1: 148.91, 2: 213.28, 4: 260.75 },
-  node: { 1: 148.91, 2: 213.28, 4: 260.75, 6: 207.41 },
+  node: { 1: 148.91, 2: 213.28, 4: 260.75, 6: 274.14 },
   // Plumbing
   backflow: 147.99,
   regulator: 257.99,
