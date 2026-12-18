@@ -164,15 +164,11 @@ const RATE = {
   pvc: { first: 2950, more: 2100 },
   grass: { first: 3100, more: 2500 },
 };
-// Mixed jobs: every valve at its own "each more" price, and the first-valve price
-// once, from whichever kind has the biggest first-valve step up.
+// One valve: the single-valve price. Two or more: every valve at its multi-valve
+// price, from the first one. Mixed jobs add up each kind at its multi-valve price.
 function flatPrice(dv, drip, gv) {
-  const kinds = [];
-  if (dv) kinds.push([RATE[drip], dv]);
-  if (gv) kinds.push([RATE.grass, gv]);
-  let total = kinds.reduce((sum, [r, n]) => sum + n * r.more, 0);
-  total += Math.max(...kinds.map(([r]) => r.first - r.more));
-  return total;
+  if (dv + gv === 1) return (dv ? RATE[drip] : RATE.grass).first;
+  return dv * (dv ? RATE[drip].more : 0) + gv * RATE.grass.more;
 }
 
 // Answers in, final prices out. Over 1,000 sq ft of grass stays "call for pricing".
