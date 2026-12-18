@@ -127,7 +127,9 @@ function systemCost(k, drip, withGrass) {
 
 function systemPrice(k, drip, withGrass, daysFn) {
   const { cost, flat, v } = systemCost(k, drip, withGrass);
-  return r2(sell(cost) + flat + daysFn(v) * DAY + DELIVERY);
+  // Plus 1 more labor day ($975) for every valve past the first.
+  const days = daysFn(v) + Math.max(0, v - 1);
+  return r2(sell(cost) + flat + days * DAY + DELIVERY);
 }
 
 // Battery timers (no outlet): fill the zones with the fewest timers, biggest first.
