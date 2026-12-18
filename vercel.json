@@ -138,28 +138,6 @@
       "has": [
         {
           "type": "host",
-          "value": "iconoutdoorsystems.com"
-        }
-      ],
-      "destination": "https://iconirrigationandlighting.com/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.iconoutdoorsystems.com"
-        }
-      ],
-      "destination": "https://iconirrigationandlighting.com/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
           "value": "www.iconirrigationandlighting.com"
         }
       ],
