@@ -97,18 +97,18 @@ function systemCost(k, drip, withGrass) {
   const dv = drip ? k.dv : 0; const gv = withGrass ? k.gv : 0; const v = dv + gv;
   let cost = 0;
   if (drip === 'poly') {
-    cost += dv * C.pczValve + Math.ceil(dv * 150 / 100) * 100 * C.polyFt;
+    cost += dv * C.pczValve + Math.ceil(dv * 100 / 100) * 100 * C.polyFt;
     cost += dv * (C.polyAdapter + 4 * C.compTee + 2 * C.compCoupling + 2 * C.comp90 + 2 * C.polyCap);
     cost += emitterCost(k.plants) + 100 * C.spaghettiFt;
   } else if (drip === 'pvc') {
     const risers = Math.ceil(k.plants / 6);
-    cost += dv * C.pczValve + Math.ceil(dv * 150 / 20) * C.pvcStick;
+    cost += dv * C.pczValve + Math.ceil(dv * 100 / 20) * C.pvcStick;
     cost += dv * (4 * C.pvcTee + 4 * C.pvc90 + 3 * C.pvcCoupling + 2 * C.pvcCap);
     cost += risers * (C.pvcTeeHalf + C.pvcRedHalf + C.riserBox);
     cost += emitterCost(k.plants) + 200 * C.spaghettiFt;
   }
   if (gv) {
-    cost += gv * C.valve + Math.ceil(gv * 300 / 20) * C.pvcStick;
+    cost += gv * C.valve + Math.ceil(gv * 150 / 20) * C.pvcStick;
     cost += gv * (4 * C.pvc90 + 3 * C.pvcCoupling + 2 * C.pvcCap);
     cost += k.heads * C.pvcTeeHalf;
   }

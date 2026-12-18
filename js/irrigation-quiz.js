@@ -4,11 +4,11 @@
    sessionStorage ("iconIrrQuiz") so they stay when the page reloads.
    Rules (from Icon):
    - Drip: 1 zone valve (with filter and pressure regulator) per plant type picked.
-     Each drip valve gets up to 150 ft of pipe (poly or PVC).
+     Each drip valve gets up to 100 ft of pipe (poly or PVC).
    - Emitters by total plants: up to 20 -> 25 pack, up to 50 -> 50 pack, over 50 -> 100 pack.
    - PVC drip: 1 riser per 6 plants (6 ports each), each with a port head and an in-ground cover.
    - Grass: 1 valve per 200 sq ft, 3 sprinkler heads (swing riser + extension) per 100 sq ft,
-     up to 300 ft of PVC per grass valve. Over 1,000 sq ft: call for custom pricing.
+     up to 150 ft of PVC per grass valve. Over 1,000 sq ft: call for custom pricing.
    - "New or existing" and "Where" are asked but don't change the package.
    - Only the system(s) that fit stay clear: drip only -> poly or PVC; grass only -> PVC; both -> mixed.
    - Plumbing shows only if they need plumbing work. Timers show only if the timer
@@ -112,7 +112,7 @@
     const dripValves = dv ? [`${plural(dv, 'drip zone valve')} with a filter and pressure regulator`] : [];
     const grassParts = gv ? [
       `${plural(gv, 'grass zone valve')}`,
-      `Up to ${ft(gv * 300)} ft of PVC pipe for the grass`,
+      `Up to ${ft(gv * 150)} ft of PVC pipe for the grass`,
       `${heads} sprinkler heads with swing risers and extensions`,
     ] : [];
     const emitters = dv ? [`${emit}-pack of drip emitters`] : [];
@@ -123,8 +123,8 @@
       ? `${d + g}-zone all-PVC system: ${zn(d)} PVC drip + ${zn(g)} PVC sprinkler`
       : `${d + g}-zone system: ${zn(d)} thick-wall poly drip + ${zn(g)} PVC sprinkler`;
     const out = {};
-    const polyDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/4" emitter tubing'] : [];
-    const pvcDrip = dv ? [`Up to ${ft(dv * 150)} ft of thick-wall PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/4" emitter tubing'] : [];
+    const polyDrip = dv ? [`Up to ${ft(dv * 100)} ft of thick-wall poly pipe for the drip`, ...emitters, 'Up to 100 ft of 1/4" emitter tubing'] : [];
+    const pvcDrip = dv ? [`Up to ${ft(dv * 100)} ft of thick-wall PVC pipe for the drip`, `${plural(risers, 'riser')} with 6-port outlet heads`, `${plural(risers, 'in-ground riser cover')}`, ...emitters, 'Up to 200 ft of 1/4" emitter tubing'] : [];
     // Drip only: poly or PVC drip, side by side. Grass only: PVC sprinklers.
     // Grass and drip: sprinklers with poly drip, or sprinklers with PVC drip.
     if (dv && !gv) {
