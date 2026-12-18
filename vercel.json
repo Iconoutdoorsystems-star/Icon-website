@@ -43,5 +43,128 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "iconirrigationaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/irrigation",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "iconirrigationaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iconirrigationaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/irrigation",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iconirrigationaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "iconlightingaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/lighting",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "iconlightingaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iconlightingaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/lighting",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iconlightingaz.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "iconoutdoorsystems.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iconoutdoorsystems.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.iconirrigationandlighting.com"
+        }
+      ],
+      "destination": "https://iconirrigationandlighting.com/:path*",
+      "permanent": true
+    }
   ]
 }
