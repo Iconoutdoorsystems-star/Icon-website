@@ -26,16 +26,16 @@
   bar.setAttribute('role', 'dialog');
   bar.setAttribute('aria-label', 'Cookie choices');
   bar.innerHTML = `
-    <p class="consent-text">We use essential cookies and storage to run this site. With your OK we may also use analytics and marketing cookies to improve it. See our <a href="privacy.html#cookies">privacy policy</a>.</p>
+    <p class="consent-text">We use cookies to run and improve this site. <a href="privacy.html#cookies">Learn more</a></p>
     <div class="consent-opts" hidden>
       <label class="check"><input type="checkbox" checked disabled> Essential (always on)</label>
       <label class="check"><input type="checkbox" data-k="analytics"> Analytics</label>
       <label class="check"><input type="checkbox" data-k="marketing"> Marketing</label>
     </div>
     <div class="consent-btns">
-      <button type="button" class="btn btn-white" data-a="deny">Deny</button>
-      <button type="button" class="btn btn-white" data-a="settings">Settings</button>
-      <button type="button" class="btn btn-solid" data-a="accept">Accept all</button>
+      <button type="button" data-a="accept">Accept all</button>
+      <button type="button" data-a="deny">Deny</button>
+      <button type="button" data-a="settings">Settings</button>
     </div>`;
   const opts = bar.querySelector('.consent-opts');
   const box = (k) => bar.querySelector(`[data-k="${k}"]`);

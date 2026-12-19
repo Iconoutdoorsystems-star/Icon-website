@@ -41,7 +41,7 @@
   // Cookie choices banner and the 10%-off pop-up (not on the admin page).
   if (document.body.dataset.page !== 'admin') {
     ['js/consent.js', 'js/promo.js'].forEach((src) => {
-      const sc = document.createElement('script'); sc.src = src + '?v=20261219a'; sc.defer = true; document.body.appendChild(sc);
+      const sc = document.createElement('script'); sc.src = src + '?v=20261219b'; sc.defer = true; document.body.appendChild(sc);
     });
   }
 

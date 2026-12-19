@@ -1062,14 +1062,17 @@ body.irr-locked #builder{display:none;}
 .iq-info-btn{color:rgba(255,255,255,.55);font-size:.8rem;font-weight:500;text-decoration:underline;text-underline-offset:3px;}
 .iq-info-btn:hover{color:rgba(255,255,255,.85);}
 
-/* ---------- Cookie choices banner (js/consent.js) ---------- */
-.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:180;max-width:760px;margin:0 auto;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.5);}
-.consent-text{font-size:.85rem;color:#cfc8bc;line-height:1.5;margin:0 0 12px;}
-.consent-text a{color:var(--accent);text-decoration:underline;}
-.consent-opts{display:grid;gap:8px;margin:0 0 12px;}
-.consent-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;}
-.consent-btns .btn{padding:10px 16px;font-size:.85rem;min-width:0;}
-@media (max-width:520px){.consent-btns .btn{flex:1 1 30%;}}
+/* ---------- Cookie choices banner (js/consent.js) ----------
+   Small and quiet on purpose. All three buttons look the same so no
+   choice is pushed harder than another. */
+.consent{position:fixed;left:10px;bottom:10px;z-index:180;width:min(340px,calc(100vw - 20px));background:rgba(17,19,23,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.consent-text{font-size:.72rem;color:#b9b2a6;line-height:1.4;margin:0 0 8px;}
+.consent-text a{color:inherit;text-decoration:underline;}
+.consent-opts{display:grid;gap:4px;margin:0 0 8px;}
+.consent-opts .check{font-size:.72rem;}
+.consent-btns{display:flex;gap:6px;}
+.consent-btns button{flex:1;background:none;border:1px solid var(--line);border-radius:6px;color:#e9e4da;font:inherit;font-size:.72rem;padding:6px 4px;cursor:pointer;white-space:nowrap;}
+.consent-btns button:hover{border-color:#e9e4da;}
 
 /* ---------- 10%-off pop-up (js/promo.js) ---------- */
 .promo-overlay{z-index:190;}
@@ -1106,5 +1109,3 @@ body.irr-locked #builder{display:none;}
 .video.reel .reel-empty{position:absolute;inset:auto 0 0 0;padding:16px;text-align:center;font-size:.85rem;color:#e9e4da;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));}
 .video .play[hidden]{display:none;}
 .consent-opts[hidden]{display:none;}
-.consent-btns .btn{letter-spacing:.06em;white-space:nowrap;}
-@media (max-width:520px){.consent-btns{display:grid;grid-template-columns:1fr 1fr;}.consent-btns [data-a="accept"]{grid-column:1 / -1;order:-1;}}

@@ -1,4 +1,4 @@
-/* 10%-off pop-up. Opens about 7 seconds after a visitor lands, once per
+/* 10%-off pop-up. Opens about 12 seconds after a visitor lands, once per
    visit. They can close it with the X, the "No thanks" link, Esc, or by
    tapping outside. To get code LUCKYICON they enter first name, last name
    and email (sent to /api/promo-signup, which also emails them the code).
@@ -90,5 +90,5 @@
     }
   });
 
-  setTimeout(show, 7000);
+  setTimeout(show, 12000);
 })();
