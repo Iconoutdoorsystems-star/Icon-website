@@ -196,4 +196,27 @@ async function deleteCalendarEvent(eventId) {
   }
 }
 
-module.exports = { getGoogleAccessToken, createCalendarEvent, listCalendarEvents, deleteCalendarEvent, appendSheetRow, getSheetValues, updateSheetValues };
+// Makes sure a tab with this name exists in the spreadsheet, creating it
+// (with the given header row) the first time. Remembered per warm instance.
+const knownTabs = new Set();
+async function ensureSheetTab(sheetId, title, header) {
+  const key = sheetId + '|' + title;
+  if (knownTabs.has(key)) return;
+  const accessToken = await getGoogleAccessToken('https://www.googleapis.com/auth/spreadsheets');
+  const meta = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}?fields=sheets.properties.title`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  }).then((r) => r.json());
+  const exists = (meta.sheets || []).some((sh) => sh.properties && sh.properties.title === title);
+  if (!exists) {
+    const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}:batchUpdate`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requests: [{ addSheet: { properties: { title } } }] }),
+    });
+    if (!res.ok) throw new Error('Could not add sheet tab: ' + res.status);
+    if (header) await appendSheetRow(sheetId, header, encodeURIComponent(`'${title}'!A1`));
+  }
+  knownTabs.add(key);
+}
+
+module.exports = { getGoogleAccessToken, createCalendarEvent, listCalendarEvents, deleteCalendarEvent, appendSheetRow, getSheetValues, updateSheetValues, ensureSheetTab };

@@ -144,5 +144,35 @@
       "destination": "https://iconirrigationandlighting.com/:path*",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/card",
+      "destination": "/api/qr?c=card"
+    },
+    {
+      "source": "/truck",
+      "destination": "/api/qr?c=truck"
+    },
+    {
+      "source": "/truck-video",
+      "destination": "/api/qr?c=truck-video"
+    },
+    {
+      "source": "/truck-reviews",
+      "destination": "/api/qr?c=truck-reviews"
+    },
+    {
+      "source": "/web",
+      "destination": "/api/qr?c=web"
+    },
+    {
+      "source": "/video",
+      "destination": "/api/qr?c=video"
+    },
+    {
+      "source": "/reviews",
+      "destination": "/api/qr?c=reviews"
+    }
   ]
 }
