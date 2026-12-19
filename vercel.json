@@ -56,6 +56,21 @@
       "permanent": false
     },
     {
+      "source": "/web",
+      "destination": "/?utm_source=business-card&utm_medium=qr&utm_content=website",
+      "permanent": false
+    },
+    {
+      "source": "/video",
+      "destination": "/?utm_source=business-card&utm_medium=qr&utm_content=video",
+      "permanent": false
+    },
+    {
+      "source": "/reviews",
+      "destination": "/?utm_source=business-card&utm_medium=qr&utm_content=reviews",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
