@@ -1,12 +1,11 @@
-/* 10%-off pop-up. Opens about 12 seconds after a visitor lands, once per
+/* 10%-off pop-up. Opens about 11 seconds after a visitor lands, once per
    visit. They can close it with the X, the "No thanks" link, Esc, or by
    tapping outside. To get code LUCKYICON they enter first name, last name
    and email (sent to /api/promo-signup, which also emails them the code).
    Once they get the code, or close it twice, it stops showing in that
-   browser. Not shown on the admin, privacy, terms or booking pages. */
+   browser. Shows on every page a visitor lands on (not the admin page). */
 (function () {
-  const page = document.body.dataset.page || '';
-  if (['admin', 'privacy', 'terms', 'schedule'].includes(page)) return;
+  if (document.body.dataset.page === 'admin') return;
   const KEY = 'iconPromo';
   let st = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
@@ -90,5 +89,5 @@
     }
   });
 
-  setTimeout(show, 12000);
+  setTimeout(show, 11000);
 })();
