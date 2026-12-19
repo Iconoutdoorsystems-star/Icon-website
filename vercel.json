@@ -56,6 +56,16 @@
       "permanent": false
     },
     {
+      "source": "/truck-video",
+      "destination": "/?utm_source=truck-magnet&utm_medium=qr&utm_content=video",
+      "permanent": false
+    },
+    {
+      "source": "/truck-reviews",
+      "destination": "/?utm_source=truck-magnet&utm_medium=qr&utm_content=reviews",
+      "permanent": false
+    },
+    {
       "source": "/web",
       "destination": "/?utm_source=business-card&utm_medium=qr&utm_content=website",
       "permanent": false
