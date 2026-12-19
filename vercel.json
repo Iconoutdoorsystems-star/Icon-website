@@ -46,41 +46,6 @@
   ],
   "redirects": [
     {
-      "source": "/card",
-      "destination": "/?utm_source=business-card&utm_medium=qr",
-      "permanent": false
-    },
-    {
-      "source": "/truck",
-      "destination": "/?utm_source=truck-magnet&utm_medium=qr",
-      "permanent": false
-    },
-    {
-      "source": "/truck-video",
-      "destination": "/?utm_source=truck-magnet&utm_medium=qr&utm_content=video",
-      "permanent": false
-    },
-    {
-      "source": "/truck-reviews",
-      "destination": "/?utm_source=truck-magnet&utm_medium=qr&utm_content=reviews",
-      "permanent": false
-    },
-    {
-      "source": "/web",
-      "destination": "/?utm_source=business-card&utm_medium=qr&utm_content=website",
-      "permanent": false
-    },
-    {
-      "source": "/video",
-      "destination": "/?utm_source=business-card&utm_medium=qr&utm_content=video",
-      "permanent": false
-    },
-    {
-      "source": "/reviews",
-      "destination": "/?utm_source=business-card&utm_medium=qr&utm_content=reviews",
-      "permanent": false
-    },
-    {
       "source": "/",
       "has": [
         {
@@ -178,6 +143,36 @@
       ],
       "destination": "https://iconirrigationandlighting.com/:path*",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/card",
+      "destination": "/api/qr?c=card"
+    },
+    {
+      "source": "/truck",
+      "destination": "/api/qr?c=truck"
+    },
+    {
+      "source": "/truck-video",
+      "destination": "/api/qr?c=truck-video"
+    },
+    {
+      "source": "/truck-reviews",
+      "destination": "/api/qr?c=truck-reviews"
+    },
+    {
+      "source": "/web",
+      "destination": "/api/qr?c=web"
+    },
+    {
+      "source": "/video",
+      "destination": "/api/qr?c=video"
+    },
+    {
+      "source": "/reviews",
+      "destination": "/api/qr?c=reviews"
     }
   ]
 }
