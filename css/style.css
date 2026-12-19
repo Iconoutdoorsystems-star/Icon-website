@@ -1080,7 +1080,6 @@ body.irr-locked #builder{display:none;}
 .promo-kicker{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;margin:0 0 6px;}
 .promo h2{margin-bottom:18px;}
 .promo .field{margin-bottom:12px;}
-.promo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .promo .check{margin:4px 0 14px;}
 .promo-fine{font-size:.72rem;color:var(--muted);line-height:1.5;margin:12px 0 0;}
 .promo-fine a{text-decoration:underline;}
@@ -1109,3 +1108,28 @@ body.irr-locked #builder{display:none;}
 .video.reel .reel-empty{position:absolute;inset:auto 0 0 0;padding:16px;text-align:center;font-size:.85rem;color:#e9e4da;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));}
 .video .play[hidden]{display:none;}
 .consent-opts[hidden]{display:none;}
+
+/* ---------- Scratch card (js/promo.js) ---------- */
+.scratch{position:relative;height:150px;border-radius:12px;overflow:hidden;margin:0 0 10px;border:1px dashed var(--line);user-select:none;-webkit-user-select:none;}
+.scratch-prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 70%),#0d0f12;}
+.scratch-big{font-size:2.6rem;font-weight:800;letter-spacing:.06em;color:var(--accent);line-height:1;}
+.scratch-small{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#e9e4da;margin-top:8px;}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .4s;}
+.scratch canvas.gone{opacity:0;pointer-events:none;}
+.scratch-hint{font-size:.8rem;color:var(--muted);text-align:center;margin:0 0 4px;}
+.promo-win{color:#e9e4da;margin:6px 0 14px;font-size:.92rem;}
+
+/* Scratch pop-up: clean, centered layout */
+.promo{max-width:360px;text-align:center;padding:28px 22px 20px;}
+.promo:focus{outline:none;}
+.promo h2{font-size:1.5rem;margin:0 0 16px;}
+.promo .scratch{transition:height .35s;}
+.promo.won .scratch{height:96px;margin-bottom:14px;}
+.promo.won .scratch-big{font-size:2rem;}
+.promo-in{display:block;width:100%;margin:0 0 10px;padding:13px 14px;border-radius:8px;border:1px solid var(--line);background:#0d0f12;color:var(--text);font:inherit;font-size:.95rem;}
+.promo-in:focus{outline:none;border-color:var(--accent);}
+.promo .promo-check{justify-content:center;font-size:.78rem;margin:2px 0 12px;}
+.promo .promo-fine{margin-top:10px;text-align:center;}
+.promo .promo-skip{margin-top:12px;}
+.promo .err{text-align:center;}
+.promo-note{font-size:.85rem;color:var(--muted);margin:0 0 16px;}
