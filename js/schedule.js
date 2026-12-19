@@ -76,9 +76,21 @@
     const fixed = typeof i.p.price === 'number' || dep;
     lines.push([dep ? `${i.p.name} ${i.p.depositLabel || 'deposit'}` : i.p.name, dep ? i.p.deposit : fixed ? i.p.price : i.p.startingAt]);
     pickedAddons().forEach((a) => lines.push([a.name, a.price]));
-    const total = lines.reduce((n, l) => n + (typeof l[1] === 'number' ? l[1] : 0), 0);
-    return { lines, total, fixed };
+    let total = lines.reduce((n, l) => n + (typeof l[1] === 'number' ? l[1] : 0), 0);
+    // Promo code: a fixed price comes down right away. A deposit stays the
+    // same and the savings come off the final bill (shown in the cart).
+    let savings = 0;
+    if (state.promo && fixed && !dep) {
+      savings = r2(total * state.promo.percent / 100);
+      lines.push([`Promo ${state.promo.code} (${state.promo.percent}% off)`, -savings]);
+      total = r2(total - savings);
+    }
+    return { lines, total, fixed, dep, savings };
   };
+  const r2 = (x) => Math.round(x * 100) / 100;
+  // Known promo codes. The server checks the code again before charging.
+  const PROMOS = { LUCKYICON: 10 };
+  const findPromo = (code) => { const k = String(code || '').trim().toUpperCase().replace(/\s+/g, ''); return PROMOS[k] ? { code: k, percent: PROMOS[k] } : null; };
   const winLabel = (id) => (cfg.windows.find((w) => w.id === id) || {}).label || '';
 
   function setStep(step) {
@@ -180,15 +192,19 @@
       el.innerHTML = b.lines.map((l) => `<div><span>${l.qty ? `${l.qty} × ` : ''}${esc(l.name)}${l.group ? `<small>${esc(l.group)}</small>` : ''}</span><span>${b.custom ? '' : l.incl && !l.price ? (l.tag || 'Included') : money(l.lineTotal ?? l.qty * l.price)}</span></div>`).join('') +
         (b.custom ? `<div class="cart-total"><span>${esc(b.message || 'Call to confirm custom pricing')}</span><span></span></div>` + (c && c.fixed ? `<div class="cart-total cart-due"><span>Deposit due today</span><span>${money(c.total)}</span></div>` : '') + `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>` : '') +
         (b.custom ? '' : (b.was > b.total ? `<div class="cart-was"><span>Limited time offer</span><s>${money(b.was)}</s></div>` : '') +
-        `<div class="cart-total"><span>Your price</span><span>${money(b.total)}</span></div>` +
+        (state.promo ? `<div class="cart-promo"><span>Promo ${esc(state.promo.code)} (${state.promo.percent}% off)</span><span>−${money(r2(b.total * state.promo.percent / 100))}</span></div>` : '') +
+        `<div class="cart-total"><span>Your price</span><span>${money(state.promo ? r2(b.total - r2(b.total * state.promo.percent / 100)) : b.total)}</span></div>` +
+        (state.promo ? `<p class="cart-save">You save ${money(r2(b.total * state.promo.percent / 100))}. It comes off your final bill.</p>` : '') +
         (c && typeof c.total === 'number' && c.fixed ? `<div class="cart-total cart-due"><span>Deposit due today</span><span>${money(c.total)}</span></div>` : '') +
         `<a class="cart-edit" href="${state.service}-builder.html">Change my picks</a>`) +
         cartExtra(b);
       el.hidden = false; return;
     }
     if (!c || !c.fixed) { el.hidden = true; el.innerHTML = ''; return; }
-    el.innerHTML = c.lines.map(([n, v]) => `<div><span>${esc(n)}</span><span>${money(v)}</span></div>`).join('') +
+    el.innerHTML = c.lines.map(([n, v]) => `<div${v < 0 ? ' class="cart-promo"' : ''}><span>${esc(n)}</span><span>${v < 0 ? '−' + money(-v) : money(v)}</span></div>`).join('') +
       `<div class="cart-total"><span>Total</span><span>${money(c.total)}</span></div>` +
+      (c.savings ? `<p class="cart-save">You save ${money(c.savings)} with ${esc(state.promo.code)}.</p>` : '') +
+      (state.promo && c.dep ? `<p class="cart-save">Promo ${esc(state.promo.code)}: ${state.promo.percent}% off comes off your final bill.</p>` : '') +
       (addonsOf() ? `<button type="button" class="cart-edit" id="cartEdit">Change add-ons</button>` : '');
     el.hidden = false;
   }
@@ -312,11 +328,36 @@
     $('detailsSummary').textContent = `${info.s.name} ${info.t.name.toLowerCase()}, ${info.p.name} — ${dateLabel(state.date)}, ${winLabel(state.windowId)} (Arizona time)`;
     const c = cart();
     $('detailsTotal').hidden = !(c && c.fixed);
-    if (c && c.fixed) $('detailsTotal').textContent = `${c.lines.map(([n, v]) => `${n} ${money(v)}`).join(' + ')} · Total due: ${money(c.total)}`;
+    showDetailsTotal();
     setStep('details');
     setupPayment().then(() => { $('bookBtn').textContent = bookLabel(); });
     $('fName').focus({ preventScroll: true });
   });
+  function showDetailsTotal() {
+    const c = cart();
+    $('detailsTotal').hidden = !(c && c.fixed);
+    if (c && c.fixed) $('detailsTotal').textContent = `${c.lines.map(([n, v]) => (v < 0 ? `${n} −${money(-v)}` : `${n} ${money(v)}`)).join(' + ')} · Total due: ${money(c.total)}`;
+  }
+  // Promo code box: applies the discount right away and shows the savings.
+  function applyPromo(code, quiet) {
+    const msg = $('promoMsg');
+    const p = findPromo(code);
+    if (!code.trim()) { state.promo = null; msg.hidden = true; }
+    else if (!p) { state.promo = null; if (!quiet) { msg.textContent = 'That code isn\'t valid.'; msg.className = 'promo-msg bad'; msg.hidden = false; } }
+    else {
+      state.promo = p;
+      const c = cart(); const b = buildOf();
+      const save = c && c.savings ? c.savings : b && !b.custom && typeof b.total === 'number' ? r2(b.total * p.percent / 100) : 0;
+      msg.textContent = save ? `${p.code} applied: ${p.percent}% off. You save ${money(save)}.` : `${p.code} applied: ${p.percent}% off your first service comes off your final bill.`;
+      msg.className = 'promo-msg good'; msg.hidden = false;
+    }
+    renderCart(); showDetailsTotal();
+    $('bookBtn').textContent = bookLabel();
+  }
+  $('promoApply').addEventListener('click', () => applyPromo($('fPromo').value, false));
+  $('fPromo').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyPromo($('fPromo').value, false); } });
+  // Someone who got the code from the pop-up has it filled in for them.
+  try { if (JSON.parse(localStorage.getItem('iconPromo') || '{}').claimed) { $('fPromo').value = 'LUCKYICON'; applyPromo('LUCKYICON', true); } } catch (e) {}
   $('backToDate').addEventListener('click', () => setStep('date'));
 
   // ---------- step 3: details + submit ----------
@@ -353,7 +394,7 @@
           sourceId: token ? token.token : undefined, verificationToken: token && token.verificationToken ? token.verificationToken : undefined,
           date: state.date, windowId: state.windowId,
           name: $('fName').value.trim(), phone: $('fPhone').value.trim(), email: $('fEmail').value.trim(),
-          address: $('fAddress').value.trim(), notes: $('fNotes').value.trim(),
+          address: $('fAddress').value.trim(), notes: $('fNotes').value.trim(), promoCode: state.promo ? state.promo.code : undefined,
           marketingConsent: $('fConsent').checked, termsAccepted: $('fTerms').checked, company: form.company.value,
         }),
       });

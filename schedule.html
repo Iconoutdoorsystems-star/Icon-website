@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261221s">
+<link rel="stylesheet" href="css/style.css?v=20261219p">
 <script src="js/site.js" defer></script>
 <script src="js/address.js" defer></script>
-<script src="js/schedule.js?v=20261221s" defer></script>
+<script src="js/schedule.js?v=20261219p" defer></script>
 </head>
 <body data-page="schedule" data-service="lighting">
 
@@ -90,6 +90,7 @@
         <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="fAddress">Service address</label><input id="fAddress" name="address" autocomplete="street-address" placeholder="Start typing your address" data-address-suggest required></div>
         <div class="field full"><label for="fNotes">Anything we should know? (optional)</label><textarea id="fNotes" name="notes" placeholder="Gate code, what's not working, pets in the yard…"></textarea></div>
+        <div class="field full"><label for="fPromo">Promo code (optional)</label><div class="promo-box"><input id="fPromo" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn btn-white" id="promoApply">Apply</button></div><p class="promo-msg" id="promoMsg" hidden></p></div>
         <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
         <label class="check full"><input type="checkbox" id="fTerms" required> I agree to the pricing terms and the <a href="terms.html" target="_blank" rel="noopener">terms of service</a>.</label>
         <label class="check full"><input type="checkbox" id="fConsent"> I agree to receive texts and emails from Icon Irrigation &amp; Lighting about offers and updates. Message and data rates may apply. Reply STOP to opt out. (Optional. You'll get your booking confirmation either way.)</label>
