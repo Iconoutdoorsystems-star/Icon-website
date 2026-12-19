@@ -47,12 +47,12 @@
   "redirects": [
     {
       "source": "/card",
-      "destination": "/get-started?utm_source=business-card&utm_medium=qr",
+      "destination": "/?utm_source=business-card&utm_medium=qr",
       "permanent": false
     },
     {
       "source": "/truck",
-      "destination": "/get-started?utm_source=truck-magnet&utm_medium=qr",
+      "destination": "/?utm_source=truck-magnet&utm_medium=qr",
       "permanent": false
     },
     {
