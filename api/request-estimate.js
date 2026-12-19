@@ -16,6 +16,7 @@ const { upsertContact, createDeal } = require('./_lib/hubspot');
 const { sendEmail, wrapEmail, detailsTable, escapeHtml } = require('./_lib/email');
 const { SERVICE_NAMES, TYPE_NAMES } = require('./_lib/catalog');
 const { sendLeadWebhook } = require('./_lib/webhook');
+const { findPromo } = require('./_lib/promo');
 const { ipOf, allow } = require('./_lib/ratelimit');
 
 module.exports = async (req, res) => {
@@ -34,6 +35,9 @@ module.exports = async (req, res) => {
   // The "Talk to our tech on call" page sends the same form with via: 'tech'.
   const viaTech = body.via === 'tech';
   const kind = viaTech ? 'Tech on call request' : 'Estimate request';
+  const promo = findPromo(body.promoCode);
+  const promoText = promo ? `${promo.code}: ${promo.percent}% off first service` : '';
+  if (promoText) contact.notes = `Promo code ${promoText}${contact.notes ? '\n' + contact.notes : ''}`;
   const hasCalendar = process.env.GOOGLE_SERVICE_ACCOUNT_JSON && process.env.GOOGLE_CALENDAR_ID;
 
   const tasks = {

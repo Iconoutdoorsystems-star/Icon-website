@@ -1061,3 +1061,51 @@ body.irr-locked #builder{display:none;}
 .iq-info{margin:12px 0 0;}
 .iq-info-btn{color:rgba(255,255,255,.55);font-size:.8rem;font-weight:500;text-decoration:underline;text-underline-offset:3px;}
 .iq-info-btn:hover{color:rgba(255,255,255,.85);}
+
+/* ---------- Cookie choices banner (js/consent.js) ----------
+   Small and quiet on purpose. All three buttons look the same so no
+   choice is pushed harder than another. */
+.consent{position:fixed;left:10px;bottom:10px;z-index:180;width:min(340px,calc(100vw - 20px));background:rgba(17,19,23,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.consent-text{font-size:.72rem;color:#b9b2a6;line-height:1.4;margin:0 0 8px;}
+.consent-text a{color:inherit;text-decoration:underline;}
+.consent-opts{display:grid;gap:4px;margin:0 0 8px;}
+.consent-opts .check{font-size:.72rem;}
+.consent-btns{display:flex;gap:6px;}
+.consent-btns button{flex:1;background:none;border:1px solid var(--line);border-radius:6px;color:#e9e4da;font:inherit;font-size:.72rem;padding:6px 4px;cursor:pointer;white-space:nowrap;}
+.consent-btns button:hover{border-color:#e9e4da;}
+
+/* ---------- 10%-off pop-up (js/promo.js) ---------- */
+.promo-overlay{z-index:190;}
+.promo{max-width:440px;text-align:left;}
+.promo-kicker{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;margin:0 0 6px;}
+.promo h2{margin-bottom:18px;}
+.promo .field{margin-bottom:12px;}
+.promo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.promo .check{margin:4px 0 14px;}
+.promo-fine{font-size:.72rem;color:var(--muted);line-height:1.5;margin:12px 0 0;}
+.promo-fine a{text-decoration:underline;}
+.promo-skip{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;}
+.promo-code{font-size:2rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin:4px 0 10px;}
+#promoDone .muted{margin-bottom:16px;}
+
+/* ---------- Promo code at checkout ---------- */
+.promo-box{display:flex;gap:8px;}
+.promo-box input{flex:1;text-transform:uppercase;}
+.promo-box .btn{padding:0 18px;min-width:0;}
+.promo-msg{font-size:.85rem;margin:8px 0 0;}
+.promo-msg.good{color:#7ee0a1;}
+.promo-msg.bad{color:#ff8a7a;}
+.side .cart .cart-promo span:last-child{color:#7ee0a1;}
+.cart-save{color:#7ee0a1;font-size:.82rem;margin:8px 0 0;}
+
+/* ---------- Footer legal line ---------- */
+.foot-legal{font-size:.75rem;color:var(--muted);margin:6px 0 0;}
+
+/* ---------- Phone-style 9:16 video (Credentials page) ----------
+   Shaped like a reel, but never full screen: it stays a little narrower
+   than the phone and shorter than the screen, with rounded corners. */
+#introVideo.reel,.video.reel{aspect-ratio:9/16;width:min(88vw,380px,calc((100svh - 64px) * 9 / 16));max-width:none;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);border:1px solid var(--line);}
+.video.reel img,.video.reel video,.video.reel iframe{object-fit:cover;}
+.video.reel .reel-empty{position:absolute;inset:auto 0 0 0;padding:16px;text-align:center;font-size:.85rem;color:#e9e4da;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));}
+.video .play[hidden]{display:none;}
+.consent-opts[hidden]{display:none;}

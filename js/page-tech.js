@@ -43,3 +43,6 @@
       }
     });
   })();
+
+// Fill in the pop-up's promo code for visitors who already got it.
+try { if (JSON.parse(localStorage.getItem('iconPromo') || '{}').claimed) { const el = document.getElementById('ePromo'); if (el && !el.value) el.value = 'LUCKYICON'; } } catch (e) {}

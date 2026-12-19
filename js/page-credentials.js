@@ -6,7 +6,12 @@
     if (!yt) {
       try { hasFile = (await fetch(box.dataset.src, { method: 'HEAD' })).ok; } catch (e) {}
     }
-    if (!yt && !hasFile) return;
+    if (!yt && !hasFile) {
+      const note = document.createElement('p');
+      note.className = 'reel-empty'; note.textContent = 'Video coming soon';
+      box.appendChild(note);
+      return;
+    }
     btn.hidden = false;
     btn.addEventListener('click', () => {
       box.innerHTML = yt

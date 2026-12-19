@@ -5,6 +5,8 @@
 (function () {
   const PHONE_DISPLAY = '480-263-1930';
   const PHONE_TEL = '4802631930';
+  // Arizona Registrar of Contractors license. State law says it must show on our ads and website.
+  const ROC = '353641';
   window.ICON = { PHONE_DISPLAY, PHONE_TEL };
 
   // No top bar: the site opens clean, with nothing across the top.
@@ -22,7 +24,7 @@
     document.body.appendChild(home);
   }
 
-  // Footer: just the Privacy and Terms links.
+  // Footer: Privacy, Terms, Cookie settings, and the ROC license number.
   const footer = document.getElementById('site-footer');
   if (footer) {
     footer.outerHTML = `
@@ -30,8 +32,17 @@
   <div class="foot-links">
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
+    <a href="#" data-consent-open>Cookie settings</a>
   </div>
+  <p class="foot-legal">AZ ROC #${ROC} · Licensed, bonded &amp; insured</p>
 </footer>`;
+  }
+
+  // Cookie choices banner and the 10%-off pop-up (not on the admin page).
+  if (document.body.dataset.page !== 'admin') {
+    ['js/consent.js', 'js/promo.js'].forEach((src) => {
+      const sc = document.createElement('script'); sc.src = src + '?v=20261219c'; sc.defer = true; document.body.appendChild(sc);
+    });
   }
 
   // With no top bar, the big Icon logo at the top of an inner page takes you home.
