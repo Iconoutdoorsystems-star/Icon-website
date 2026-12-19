@@ -1,7 +1,7 @@
 // POST /api/promo-signup
-// Body: { firstName, lastName, email, marketingConsent, company (spam trap) }
+// Body: { firstName, email, marketingConsent, company (spam trap) }  (lastName optional)
 //
-// The 10%-off pop-up. Saves the signup to a "Promo Signups" tab in the
+// The scratch-to-reveal 10%-off pop-up. Saves the signup to a "Promo Signups" tab in the
 // Leads sheet, emails the code to the visitor, and returns the code so the
 // pop-up can show it right away. Marketing emails go out only to people who
 // ticked the optional box.
@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
   const last = clean(body.lastName, 60);
   const email = clean(body.email, 200);
   const ok = body.marketingConsent === true;
-  if (!first || !last || !email) { res.status(400).json({ error: 'Please enter your first name, last name and email.' }); return; }
+  if (!first || !email) { res.status(400).json({ error: 'Please enter your first name and email.' }); return; }
   if (!EMAIL_RE.test(email)) { res.status(400).json({ error: 'That email address doesn\'t look right. Please check it.' }); return; }
 
   const sheetId = process.env.GOOGLE_LEADS_SHEET_ID;
