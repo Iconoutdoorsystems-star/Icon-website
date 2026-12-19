@@ -173,6 +173,10 @@
     {
       "source": "/reviews",
       "destination": "/api/qr?c=reviews"
+    },
+    {
+      "source": "/magnet",
+      "destination": "/api/qr?c=magnet"
     }
   ]
 }

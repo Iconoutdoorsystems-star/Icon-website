@@ -1,6 +1,6 @@
 // GET /api/qr?c=<code>  (reached through the /truck, /card, /web ... links)
 //
-// The QR codes on Icon's business cards and truck magnets point at short
+// The QR codes on Icon's business cards, truck magnets and round magnets point at short
 // links on this site. Each scan lands here: we log one row (time, which
 // code, rough city from Vercel) to a "QR Scans" tab in the Leads sheet,
 // then send the visitor on. Only the codes listed below work; anything else
@@ -17,6 +17,7 @@ const DESTINATIONS = {
   truck: '/?utm_source=truck-magnet&utm_medium=qr',
   'truck-video': '/?utm_source=truck-magnet&utm_medium=qr&utm_content=video',
   'truck-reviews': '/?utm_source=truck-magnet&utm_medium=qr&utm_content=reviews',
+  magnet: '/?utm_source=round-magnet&utm_medium=qr',
 };
 
 const TAB = 'QR Scans';
