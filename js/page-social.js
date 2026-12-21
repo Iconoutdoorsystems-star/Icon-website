@@ -10,7 +10,7 @@
   const VIDEOS = [];
 
   // ---- scrolling banner ----
-  const A = ['Landscape lighting', 'Irrigation', 'Drainage', 'Arizona built', 'Follow ICON'];
+  const A = ['Landscape Lighting', 'Irrigation', 'Drainage', 'Arizona Built', 'Follow ICON'];
   const B = ['Before & after', 'Night shots', 'Job site reels', 'Tips & fixes', 'New work weekly'];
   function fill(id, words) {
     const el = document.getElementById(id);
