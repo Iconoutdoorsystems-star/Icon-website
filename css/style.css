@@ -1204,3 +1204,14 @@ body.irr-locked #builder{display:none;}
   .hs-icons .social-icon{width:30px;height:30px;border-radius:9px;}
   .hs-text{white-space:nowrap;font-size:.72rem;letter-spacing:.14em;}
 }
+
+/* Parent company banner on the Social page */
+.parent-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1180px;margin:0 auto 70px;padding:28px 36px;border-radius:16px;border:1px solid rgba(214,180,120,.28);background:linear-gradient(110deg,rgba(242,140,40,.10),rgba(13,16,20,.9) 45%,rgba(26,167,236,.10));transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.parent-banner:hover,.parent-banner:focus-visible{transform:translateY(-3px);border-color:rgba(214,180,120,.55);box-shadow:0 0 30px -6px rgba(214,180,120,.45);}
+.pb-copy{display:flex;flex-direction:column;gap:6px;}
+.pb-kicker{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:#d6b478;}
+.pb-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.3rem,2.6vw,1.9rem);letter-spacing:.03em;color:#f3ece0;}
+.pb-go{display:inline-flex;align-items:center;gap:10px;flex:none;padding:12px 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;}
+.pb-go svg{width:18px;height:18px;transition:transform .2s ease;}
+.parent-banner:hover .pb-go svg{transform:translateX(4px);}
+@media (max-width:700px){.parent-banner{flex-direction:column;align-items:flex-start;padding:22px 22px;gap:16px;}.pb-go{align-self:stretch;justify-content:center;}}
