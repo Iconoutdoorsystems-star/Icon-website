@@ -4,10 +4,20 @@
    VIDEOS: put the newest first. Each one plays muted, on a loop.
      { youtube: 'VIDEO_ID' }              a YouTube video or Short (the ID is the
                                            part after youtube.com/shorts/ or ?v=)
+     { instagram: 'REEL_CODE' }           an Instagram reel (the code after /reel/)
+     { facebook: 'VIDEO_URL' }            a public Facebook video link
      { file: 'assets/video/social/1.mp4' } a video file uploaded to the site
-   Leave the list empty and the page shows "Videos coming soon". */
+   YouTube and uploaded files play muted on a loop. Instagram and Facebook
+   show their own player (tap to play); those sites don't allow auto-looping.
+   The newest YouTube video (and Instagram reel, once connected) is added
+   automatically in front of these, from /api/latest-videos.
+   With nothing to show, the page shows "Videos coming soon". */
 (function () {
-  const VIDEOS = [];
+  const VIDEOS = [
+    { instagram: 'DcL1PMGhnnp' },
+    { instagram: 'DdM_iVMSQ5s' },
+    { youtube: 'oxFviPHb0P4' },
+  ];
 
   // ---- scrolling banner ----
   const A = ['Landscape Lighting', 'Irrigation', 'Drainage', 'Arizona Built', 'Follow ICON'];
@@ -31,8 +41,9 @@
   // ---- latest videos ----
   const row = document.getElementById('reelRow');
   if (!row) return;
-  const list = VIDEOS.slice(0, 6);
-  if (!list.length) {
+
+  function placeholders() {
+    row.textContent = '';
     for (let i = 0; i < 3; i++) {
       const card = document.createElement('div');
       card.className = 'video reel social-reel empty';
@@ -42,30 +53,61 @@
       card.appendChild(p);
       row.appendChild(card);
     }
-    return;
   }
-  list.forEach((v, i) => {
-    const card = document.createElement('div');
-    card.className = 'video reel social-reel';
+
+  function card(v, i) {
+    const c = document.createElement('div');
+    c.className = 'video reel social-reel';
+    let f;
     if (v.youtube && /^[\w-]{6,20}$/.test(v.youtube)) {
-      const id = v.youtube;
-      const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id +
-        '?autoplay=1&mute=1&loop=1&playlist=' + id + '&playsinline=1&controls=0&rel=0&modestbranding=1';
-      f.title = 'Icon video ' + (i + 1);
+      f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube +
+        '?autoplay=1&mute=1&loop=1&playlist=' + v.youtube + '&playsinline=1&controls=0&rel=0&modestbranding=1';
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
-      f.loading = 'lazy';
-      card.appendChild(f);
+    } else if (v.instagram && /^[\w-]{5,20}$/.test(v.instagram)) {
+      f = document.createElement('iframe');
+      f.src = 'https://www.instagram.com/p/' + v.instagram + '/embed/';
+      f.setAttribute('scrolling', 'no');
+      c.classList.add('embed');
+    } else if (v.facebook && /^https:\/\/www\.facebook\.com\/[\w.\/-]+$/.test(v.facebook)) {
+      f = document.createElement('iframe');
+      f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(v.facebook) + '&show_text=false&autoplay=true&mute=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      c.classList.add('embed');
     } else if (v.file && /^assets\/video\/[\w\/.-]+\.mp4$/.test(v.file)) {
-      const vid = document.createElement('video');
-      vid.src = v.file;
-      vid.muted = true; vid.loop = true; vid.autoplay = true; vid.playsInline = true;
-      vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
-      vid.preload = 'metadata';
-      card.appendChild(vid);
+      f = document.createElement('video');
+      f.src = v.file;
+      f.muted = true; f.loop = true; f.autoplay = true; f.playsInline = true;
+      f.setAttribute('muted', ''); f.setAttribute('playsinline', '');
+      f.preload = 'metadata';
     } else {
-      return;
+      return null;
     }
-    row.appendChild(card);
-  });
+    if (f.tagName === 'IFRAME') { f.title = 'Icon video ' + (i + 1); f.loading = 'lazy'; }
+    c.appendChild(f);
+    return c;
+  }
+
+  function render(list) {
+    const seen = new Set();
+    const items = list.filter((v) => {
+      const k = JSON.stringify(v);
+      if (seen.has(k)) return false;
+      seen.add(k); return true;
+    }).slice(0, 6);
+    row.textContent = '';
+    items.forEach((v, i) => { const c = card(v, i); if (c) row.appendChild(c); });
+    if (!row.children.length) placeholders();
+  }
+
+  render(VIDEOS);
+  fetch('/api/latest-videos')
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((auto) => {
+      const fresh = [];
+      if (auto && auto.instagram) fresh.push({ instagram: auto.instagram });
+      if (auto && auto.youtube) fresh.push({ youtube: auto.youtube });
+      if (fresh.length) render(fresh.concat(VIDEOS));
+    })
+    .catch(() => {});
 })();
