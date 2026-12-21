@@ -16,7 +16,6 @@
 (function () {
   const VIDEOS = [
     { youtube: 'V_1jay2OA60', start: 11 }, // starts at the fire water feature
-    { instagram: 'DgtTfZnBFhj' },
     { youtube: 'oxFviPHb0P4' },
   ];
 
