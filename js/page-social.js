@@ -15,6 +15,7 @@
 (function () {
   const VIDEOS = [
     { instagram: 'DcL1PMGhnnp' },
+    { youtube: 'oxFviPHb0P4' },
   ];
 
   // ---- scrolling banner ----
