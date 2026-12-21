@@ -15,6 +15,7 @@
 (function () {
   const VIDEOS = [
     { instagram: 'DcL1PMGhnnp' },
+    { instagram: 'DdM_iVMSQ5s' },
     { youtube: 'oxFviPHb0P4' },
   ];
 
