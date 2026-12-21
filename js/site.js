@@ -10,7 +10,7 @@
   // Social media links. Paste the full link to each page between the quotes.
   // Leave one empty and its button shows "Coming soon" and its footer icon hides.
   const SOCIAL = {
-    instagram: '',
+    instagram: 'https://www.instagram.com/icon.irrigation.and.lighting/',
     facebook: '',
     youtube: '',
   };
