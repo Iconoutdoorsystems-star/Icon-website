@@ -11,7 +11,7 @@
   // Leave one empty and its button shows "Coming soon" and its footer icon hides.
   const SOCIAL = {
     instagram: 'https://www.instagram.com/icon.irrigation.and.lighting/',
-    facebook: '',
+    facebook: 'https://www.facebook.com/lucas.splittorff',
     youtube: '',
   };
   window.ICON = { PHONE_DISPLAY, PHONE_TEL, SOCIAL };
