@@ -15,6 +15,8 @@
     youtube: 'https://www.youtube.com/@merakilandscapes',
     google: '', // Google review link, once the Google Business Profile is verified
   };
+  // Parent company banner on the Social page.
+  const PARENT = { name: 'Meraki Landscape Builders', url: 'https://www.youtube.com/@merakilandscapes' };
   window.ICON = { PHONE_DISPLAY, PHONE_TEL, SOCIAL };
   const SOCIAL_OK = {
     instagram: /^https:\/\/(www\.)?instagram\.com\//,
@@ -72,6 +74,14 @@
     a.setAttribute('aria-disabled', 'true');
     const go = a.querySelector('.social-go');
     if (go) go.textContent = 'Coming soon';
+  });
+
+  // Parent company banner: <a data-parent> gets its name and link.
+  document.querySelectorAll('[data-parent]').forEach((a) => {
+    if (!/^https:\/\/[\w.-]+\//.test(PARENT.url)) { a.remove(); return; }
+    a.href = PARENT.url;
+    const n = a.querySelector('[data-parent-name]');
+    if (n) n.textContent = PARENT.name;
   });
 
   // "Follow us on social" button: drop <div data-social-pill></div> on any page.
