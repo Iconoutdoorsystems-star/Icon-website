@@ -14,8 +14,7 @@
    With nothing to show, the page shows "Videos coming soon". */
 (function () {
   const VIDEOS = [
-    { instagram: 'DcL1PMGhnnp' },
-    { instagram: 'DdM_iVMSQ5s' },
+    { instagram: 'DgtTfZnBFhj' },
     { youtube: 'oxFviPHb0P4' },
   ];
 
