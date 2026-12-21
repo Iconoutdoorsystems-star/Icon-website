@@ -4,10 +4,16 @@
    VIDEOS: put the newest first. Each one plays muted, on a loop.
      { youtube: 'VIDEO_ID' }              a YouTube video or Short (the ID is the
                                            part after youtube.com/shorts/ or ?v=)
+     { instagram: 'REEL_CODE' }           an Instagram reel (the code after /reel/)
+     { facebook: 'VIDEO_URL' }            a public Facebook video link
      { file: 'assets/video/social/1.mp4' } a video file uploaded to the site
+   YouTube and uploaded files play muted on a loop. Instagram and Facebook
+   show their own player (tap to play); those sites don't allow auto-looping.
    Leave the list empty and the page shows "Videos coming soon". */
 (function () {
-  const VIDEOS = [];
+  const VIDEOS = [
+    { instagram: 'DgtTfZnBFhj' },
+  ];
 
   // ---- scrolling banner ----
   const A = ['Landscape Lighting', 'Irrigation', 'Drainage', 'Arizona Built', 'Follow ICON'];
@@ -55,6 +61,22 @@
       f.title = 'Icon video ' + (i + 1);
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.loading = 'lazy';
+      card.appendChild(f);
+    } else if (v.instagram && /^[\w-]{5,20}$/.test(v.instagram)) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.instagram.com/reel/' + v.instagram + '/embed/';
+      f.title = 'Icon on Instagram';
+      f.loading = 'lazy';
+      f.setAttribute('scrolling', 'no');
+      card.classList.add('embed');
+      card.appendChild(f);
+    } else if (v.facebook && /^https:\/\/www\.facebook\.com\/[\w.\/-]+$/.test(v.facebook)) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(v.facebook) + '&show_text=false&autoplay=true&mute=1';
+      f.title = 'Icon on Facebook';
+      f.loading = 'lazy';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      card.classList.add('embed');
       card.appendChild(f);
     } else if (v.file && /^assets\/video\/[\w\/.-]+\.mp4$/.test(v.file)) {
       const vid = document.createElement('video');

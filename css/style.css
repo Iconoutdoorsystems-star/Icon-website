@@ -1192,3 +1192,5 @@ body.irr-locked #builder{display:none;}
 .foot-social a:hover{color:var(--text);}
 .foot-social svg{width:22px;height:22px;}
 .foot-social-all{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;}
+.video.reel.social-reel.embed{aspect-ratio:auto;height:680px;max-height:calc(100svh - 40px);background:#fff;}
+.video.reel.social-reel.embed iframe{width:100%;height:100%;}
