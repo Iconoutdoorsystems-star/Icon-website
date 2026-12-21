@@ -1133,3 +1133,62 @@ body.irr-locked #builder{display:none;}
 .promo .promo-skip{margin-top:12px;}
 .promo .err{text-align:center;}
 .promo-note{font-size:.85rem;color:var(--muted);margin:0 0 16px;}
+
+/* ---------- Social page ---------- */
+.social-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;color:#fff;flex:none;}
+.social-icon svg{width:58%;height:58%;}
+.social-icon.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);}
+.social-icon.fb{background:#1877f2;}
+.social-icon.yt{background:#fff;color:#ff0000;}
+.social-icon.yt svg{width:70%;height:70%;}
+.social-title{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 34px;}
+
+.marquee{overflow:hidden;border-top:1px solid rgba(214,180,120,.22);border-bottom:1px solid rgba(214,180,120,.22);background:linear-gradient(180deg,rgba(13,16,20,.9),rgba(7,9,12,.9));padding:22px 0 18px;margin:0 0 60px;}
+.marquee-row{overflow:hidden;white-space:nowrap;}
+.marquee-row + .marquee-row{margin-top:12px;}
+.marquee-track{display:inline-flex;animation:marquee 60s linear infinite;}
+.marquee-row.rev .marquee-track{animation-direction:reverse;animation-duration:70s;}
+.marquee-set{display:inline-flex;flex:none;align-items:center;}
+.marquee-set span{display:inline-flex;align-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-weight:600;font-size:clamp(1.25rem,2.8vw,1.9rem);letter-spacing:.08em;color:#f3ece0;padding:0 34px;}
+.marquee-set span::after{content:'';width:5px;height:5px;margin-left:60px;transform:rotate(45deg);border:1px solid rgba(214,180,120,.7);flex:none;}
+.marquee-row.rev .marquee-set span{font-family:var(--font);font-style:normal;font-weight:400;font-size:clamp(.66rem,1.3vw,.8rem);letter-spacing:.42em;text-transform:uppercase;color:var(--muted);padding:0 26px;}
+.marquee-row.rev .marquee-set span::after{width:18px;height:1px;border:0;transform:none;background:rgba(214,180,120,.6);margin-left:52px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none;}}
+
+.social-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:980px;margin:0 auto 70px;}
+.social-tile{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:34px 18px 26px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg-2));transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.social-tile .social-icon{width:84px;height:84px;border-radius:24px;margin-bottom:8px;}
+.social-tile strong{font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;}
+.social-sub{font-size:.85rem;color:var(--muted);}
+.social-go{white-space:nowrap;margin-top:12px;padding:9px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;}
+.social-tile[href]:hover,.social-tile[href]:focus-visible{transform:translateY(-4px);border-color:rgba(255,255,255,.35);box-shadow:0 0 30px -4px rgba(255,255,255,.35);}
+.social-tile.soon{cursor:default;}
+.social-tile.soon .social-icon{opacity:.6;}
+.social-tile.soon .social-go{border-color:var(--line);color:var(--dim);}
+
+.social-videos h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 26px;}
+.reel-row{display:flex;gap:20px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;-webkit-overflow-scrolling:touch;}
+.video.reel.social-reel{flex:none;width:min(72vw,300px);scroll-snap-align:center;}
+.video.reel.social-reel.empty{background:linear-gradient(160deg,var(--panel-2),#000);}
+@media (max-width:860px){
+  .social-tiles{grid-template-columns:1fr;max-width:420px;gap:16px;}
+  .social-tile{display:grid;grid-template-columns:60px 1fr auto;align-items:center;text-align:left;padding:18px 20px;gap:4px 16px;}
+  .social-tile .social-icon{width:60px;height:60px;border-radius:18px;margin:0;grid-row:1 / span 2;}
+  .social-tile strong{grid-column:2;align-self:end;font-size:1rem;}
+  .social-sub{grid-column:2;align-self:start;}
+  .social-go{grid-column:3;grid-row:1 / span 2;margin:0;padding:8px 14px;font-size:.68rem;letter-spacing:.12em;}
+  .reel-row{justify-content:flex-start;}
+}
+
+/* Home page "Follow us on social" link and footer icons */
+.home-social{align-self:center;display:inline-flex;align-items:center;gap:16px;margin:34px auto 0;padding:10px 22px 10px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(7,9,12,.6);transition:transform .2s ease,border-color .2s ease;}
+.home-social:hover,.home-social:focus-visible{transform:translateY(-2px);border-color:rgba(255,255,255,.4);}
+.hs-icons{display:inline-flex;gap:8px;}
+.hs-icons .social-icon{width:34px;height:34px;border-radius:10px;}
+.hs-text{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;}
+.foot-social{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 18px;}
+.foot-social a{color:var(--muted);display:inline-flex;}
+.foot-social a:hover{color:var(--text);}
+.foot-social svg{width:22px;height:22px;}
+.foot-social-all{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;}
