@@ -4,6 +4,7 @@
    VIDEOS: put the newest first. Each one plays muted, on a loop.
      { youtube: 'VIDEO_ID' }              a YouTube video or Short (the ID is the
                                            part after youtube.com/shorts/ or ?v=)
+     { youtube: 'VIDEO_ID', start: 11 }   same, starting 11 seconds in
      { instagram: 'REEL_CODE' }           an Instagram reel (the code after /reel/)
      { facebook: 'VIDEO_URL' }            a public Facebook video link
      { file: 'assets/video/social/1.mp4' } a video file uploaded to the site
@@ -14,6 +15,7 @@
    With nothing to show, the page shows "Videos coming soon". */
 (function () {
   const VIDEOS = [
+    { youtube: 'V_1jay2OA60', start: 11 }, // starts at the fire water feature
     { instagram: 'DgtTfZnBFhj' },
     { youtube: 'oxFviPHb0P4' },
   ];
@@ -61,7 +63,8 @@
     if (v.youtube && /^[\w-]{6,20}$/.test(v.youtube)) {
       f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube +
-        '?autoplay=1&mute=1&loop=1&playlist=' + v.youtube + '&playsinline=1&controls=0&rel=0&modestbranding=1';
+        '?autoplay=1&mute=1&loop=1&playlist=' + v.youtube + '&playsinline=1&controls=0&rel=0&modestbranding=1' +
+        (Number.isInteger(v.start) && v.start > 0 ? '&start=' + v.start : '');
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
     } else if (v.instagram && /^[\w-]{5,20}$/.test(v.instagram)) {
       f = document.createElement('iframe');
