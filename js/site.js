@@ -12,7 +12,7 @@
   const SOCIAL = {
     instagram: 'https://www.instagram.com/icon.irrigation.and.lighting/',
     facebook: 'https://www.facebook.com/lucas.splittorff',
-    youtube: '',
+    youtube: 'https://www.youtube.com/@merakilandscapes',
   };
   window.ICON = { PHONE_DISPLAY, PHONE_TEL, SOCIAL };
   const SOCIAL_OK = {
