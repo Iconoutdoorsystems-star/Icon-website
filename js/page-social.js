@@ -13,7 +13,9 @@
    automatically in front of these, from /api/latest-videos.
    With nothing to show, the page shows "Videos coming soon". */
 (function () {
-  const VIDEOS = [];
+  const VIDEOS = [
+    { instagram: 'DcL1PMGhnnp' },
+  ];
 
   // ---- scrolling banner ----
   const A = ['Landscape Lighting', 'Irrigation', 'Drainage', 'Arizona Built', 'Follow ICON'];
