@@ -1240,3 +1240,24 @@ body.irr-locked #builder{display:none;}
 @media (max-width:900px){.fin-steps{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:520px){.fin-steps{grid-template-columns:1fr;}}
 @media (max-width:600px){.fin-actions{flex-direction:column;align-items:center;}.fin-actions .btn{width:100%;max-width:320px;white-space:normal;}}
+
+/* ---------- City (service area) pages ---------- */
+.city-duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.city-card{border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:28px 24px;background:linear-gradient(160deg,rgba(255,255,255,.012),rgba(255,255,255,.004));display:flex;flex-direction:column;gap:14px;}
+.city-card h2{font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:500;margin:0;}
+.city-card p{margin:0;color:var(--muted);line-height:1.6;}
+.city-card ul{margin:0;padding-left:20px;color:var(--text);line-height:1.8;}
+.city-card .btn{align-self:flex-start;margin-top:auto;}
+.city-zips,.city-note,.city-call{max-width:720px;margin:0 auto 12px;color:var(--muted);line-height:1.6;}
+.city-zips strong{color:var(--text);font-weight:500;}
+.city-page a:not(.btn):not(.page-logo):not(.city-tile){color:var(--accent);}
+.city-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px;}
+.city-links a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;}
+.city-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.city-tile{border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:24px 20px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);transition:border-color .18s;}
+.city-tile:hover{border-color:var(--accent);}
+.city-tile strong{font-size:1.2rem;font-weight:500;}
+.city-tile span{color:var(--muted);font-size:.92rem;}
+.city-tile .city-tile-zip{font-size:.8rem;}
+@media (max-width:860px){.city-duo{grid-template-columns:1fr;}.city-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.city-grid{grid-template-columns:1fr;}.city-card .btn{align-self:stretch;}}
