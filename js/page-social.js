@@ -17,6 +17,7 @@
   const VIDEOS = [
     { youtube: 'V_1jay2OA60', start: 11 }, // starts at the fire water feature
     { youtube: 'oxFviPHb0P4' },
+    { youtube: '8R6JjmiXfl8' }, // newest upload on the channel (Dec 2026)
   ];
 
   // ---- scrolling banner ----
