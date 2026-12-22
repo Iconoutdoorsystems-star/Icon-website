@@ -1216,3 +1216,27 @@ body.irr-locked #builder{display:none;}
 .pb-go svg{width:18px;height:18px;transition:transform .2s ease;}
 .parent-banner:hover .pb-go svg{transform:translateX(4px);}
 @media (max-width:700px){.parent-banner{flex-direction:column;align-items:flex-start;padding:22px 22px;gap:16px;}.pb-go{align-self:stretch;justify-content:center;}}
+
+/* ---------- Financing page ---------- */
+.fin-hero{max-width:720px;margin:0 auto 56px;}
+.fin-kicker{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;}
+.fin-hero h1{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:400;margin:0 0 16px;}
+.fin-lead{color:var(--muted,#b9bdc4);font-size:1.05rem;line-height:1.6;margin:0 auto 28px;max-width:560px;}
+.fin-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn.soon{opacity:.55;cursor:default;pointer-events:none;}
+.fin-block{max-width:1000px;margin:0 auto 56px;}
+.fin-block h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:400;margin:0 0 28px;}
+.fin-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.fin-steps li{border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:26px 20px;background:linear-gradient(160deg,rgba(255,255,255,.012),rgba(255,255,255,.004));text-align:center;}
+.fin-num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-weight:600;margin-bottom:14px;}
+.fin-steps h3{font-size:1.1rem;font-weight:500;margin:0 0 8px;}
+.fin-steps p{margin:0;color:var(--muted,#b9bdc4);line-height:1.5;font-size:.95rem;}
+.fin-faq{max-width:720px;margin:0 auto;}
+.fin-faq details{border-bottom:1px solid var(--line);padding:16px 4px;}
+.fin-faq summary{cursor:pointer;font-weight:500;}
+.fin-faq p{margin:10px 0 0;color:var(--muted,#b9bdc4);line-height:1.55;}
+.fin-faq a{color:var(--accent);}
+.fin-fine{max-width:720px;margin:24px auto 0;font-size:.82rem;color:var(--muted,#8d929a);text-align:center;}
+@media (max-width:900px){.fin-steps{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.fin-steps{grid-template-columns:1fr;}}
+@media (max-width:600px){.fin-actions{flex-direction:column;align-items:center;}.fin-actions .btn{width:100%;max-width:320px;white-space:normal;}}

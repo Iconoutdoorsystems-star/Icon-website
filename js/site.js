@@ -15,6 +15,9 @@
     youtube: 'https://www.youtube.com/@merakilandscapes',
     google: '', // Google review link, once the Google Business Profile is verified
   };
+  // Financing partner link (the "Check your rate" button). Paste Icon's own HFS
+  // link between the quotes. Empty means the button says "Coming soon".
+  const FINANCE = '';
   // Parent company banner on the Social page.
   const PARENT = { name: 'Meraki Landscape Builders', url: 'https://www.youtube.com/@merakilandscapes' };
   window.ICON = { PHONE_DISPLAY, PHONE_TEL, SOCIAL };
@@ -57,6 +60,7 @@
 <footer class="site-footer">
   <div class="foot-social">${socialIcons}<a class="foot-social-all" href="social.html">Follow us</a></div>
   <div class="foot-links">
+    <a href="financing.html">Financing</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="#" data-consent-open>Cookie settings</a>
@@ -74,6 +78,15 @@
     a.setAttribute('aria-disabled', 'true');
     const go = a.querySelector('.social-go');
     if (go) go.textContent = 'Coming soon';
+  });
+
+  // "Check your rate" buttons: <a data-finance> gets the FINANCE link, or "Coming soon".
+  document.querySelectorAll('[data-finance]').forEach((a) => {
+    if (/^https:\/\/[\w.-]+\/[\w\/.-]*$/.test(FINANCE)) {
+      a.href = FINANCE; a.target = '_blank'; a.rel = 'noopener'; return;
+    }
+    a.removeAttribute('href'); a.classList.add('soon'); a.setAttribute('aria-disabled', 'true');
+    a.textContent = 'Rates coming soon';
   });
 
   // Parent company banner: <a data-parent> gets its name and link.
