@@ -19,7 +19,7 @@
   // link between the quotes. Empty means the button says "Coming soon".
   const FINANCE = '';
   // Parent company banner on the Social page.
-  const PARENT = { name: 'Meraki Landscape Builders', url: 'https://www.youtube.com/@merakilandscapes' };
+  const PARENT = { name: 'Meraki Landscape and Design', url: 'https://www.youtube.com/@merakilandscapes' };
   window.ICON = { PHONE_DISPLAY, PHONE_TEL, SOCIAL };
   const SOCIAL_OK = {
     instagram: /^https:\/\/(www\.)?instagram\.com\//,
