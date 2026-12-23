@@ -53,7 +53,7 @@ module.exports = async (req, res) => {
     return;
   }
   if (!process.env.GOOGLE_SERVICE_ACCOUNT_JSON || !process.env.GOOGLE_CALENDAR_ID) {
-    res.status(503).json({ error: 'Online booking isn\'t switched on yet. Please call 480-263-1930 or request an estimate.' });
+    res.status(503).json({ error: 'Online booking isn\'t switched on yet. Please call 480-228-9163 or request an estimate.' });
     return;
   }
 
@@ -208,6 +208,6 @@ module.exports = async (req, res) => {
     res.status(200).json({ success: true, eventId: event.id, date, window: win.label, paid: !!payment });
   } catch (err) {
     console.error('[create-booking]', err.message);
-    res.status(500).json({ error: `We couldn't save your booking${payment ? ', and your card payment has been refunded' : ''}. Please try again or call 480-263-1930.` });
+    res.status(500).json({ error: `We couldn't save your booking${payment ? ', and your card payment has been refunded' : ''}. Please try again or call 480-228-9163.` });
   }
 };

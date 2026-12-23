@@ -3,8 +3,8 @@
    and sets data-page (and optionally data-service) on <body>.
    Change the phone number or footer links here once and every page updates. */
 (function () {
-  const PHONE_DISPLAY = '480-263-1930';
-  const PHONE_TEL = '4802631930';
+  const PHONE_DISPLAY = '480-228-9163';
+  const PHONE_TEL = '4802289163';
   // Arizona Registrar of Contractors license. State law says it must show on our ads and website.
   const ROC = '353641';
   // Social media links. Paste the full link to each page between the quotes.
@@ -60,6 +60,7 @@
 <footer class="site-footer">
   <div class="foot-social">${socialIcons}<a class="foot-social-all" href="social.html">Follow us</a></div>
   <div class="foot-links">
+    <a href="service-areas.html">Service areas</a>
     <a href="financing.html">Financing</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
