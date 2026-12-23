@@ -1,5 +1,5 @@
 {
- "_readme": "Lighting builder catalog. Lights: ceil(material cost x 1.09 x 3.70). Transformers/controllers: ceil(material x 1.09 + $250 install), listed separately. Call-for-pricing items (Sollos Copper, Brilliance Tiki) are special: true, price 0, and make the estimate custom. Wire: see autoIncluded.",
+ "_readme": "Lighting builder catalog. Lights: ceil(material cost x 1.09 x 3.70). Transformers/controllers: ceil(material x 1.09 + $250 install), listed separately. Call-for-pricing items (Sollos Copper, Brilliance Tiki) are special: true, price 0, and make the estimate custom. Wire: see autoIncluded. Brilliance light prices were lowered 15% on 2026-12-23 (rounded up to the dollar).",
  "note": "Installed prices. Your tech confirms the final design and price on site before any work starts.",
  "included": "Delivery & installation included",
  "tiers": [
@@ -23,13 +23,13 @@
         {
          "id": "bri-bd-pl-bz",
          "label": "Brass",
-         "price": 398,
+         "price": 339,
          "photo": "assets/lights/bd2-pl-ab.webp"
         },
         {
          "id": "bri-bd-pl-bk",
          "label": "Black",
-         "price": 398,
+         "price": 339,
          "photo": "assets/lights/bd2-pl-bk.webp"
         }
        ],
@@ -52,13 +52,13 @@
         {
          "id": "bri-bd-dl-bz",
          "label": "Brass",
-         "price": 271,
+         "price": 231,
          "photo": "assets/lights/bd2-dl-ab.webp"
         },
         {
          "id": "bri-bd-dl-bk",
          "label": "Black",
-         "price": 271,
+         "price": 231,
          "photo": "assets/lights/bd2-dl-bk.webp"
         }
        ],
@@ -81,13 +81,13 @@
         {
          "id": "bri-yos-wella-bz",
          "label": "Brass",
-         "price": 628,
+         "price": 534,
          "photo": "assets/lights/bd2-wella-ab.webp"
         },
         {
          "id": "bri-yos-wella-bk",
          "label": "Black",
-         "price": 628,
+         "price": 534,
          "photo": "assets/lights/bd2-wella-bk.webp"
         }
        ],
@@ -116,13 +116,13 @@
         {
          "id": "bri-bd-mpl-bz",
          "label": "Brass",
-         "price": 513,
+         "price": 437,
          "photo": "assets/lights/bd2-mpl-ab.webp"
         },
         {
          "id": "bri-bd-mpl-bk",
          "label": "Black",
-         "price": 513,
+         "price": 437,
          "photo": "assets/lights/bd2-mpl-bk.webp"
         }
        ],
@@ -145,13 +145,13 @@
         {
          "id": "bri-bd-ww-br",
          "label": "Brass",
-         "price": 264,
+         "price": 225,
          "photo": "assets/lights/bri-bd-ww-br.webp"
         },
         {
          "id": "bri-bd-ww-bk",
          "label": "Black",
-         "price": 264,
+         "price": 225,
          "photo": "assets/lights/bri-bd-ww-bk.webp"
         }
        ],
@@ -171,13 +171,13 @@
         {
          "id": "bri-yos-well-bz",
          "label": "Brass",
-         "price": 628,
+         "price": 534,
          "photo": "assets/lights/bd2-wellf-ab.webp"
         },
         {
          "id": "bri-yos-well-bk",
          "label": "Black",
-         "price": 628,
+         "price": 534,
          "photo": "assets/lights/bd2-wellf-bk.webp"
         }
        ],
@@ -241,7 +241,7 @@
         {
          "id": "bri-bd-down-bz",
          "label": "Brass",
-         "price": 470,
+         "price": 400,
          "photo": "assets/lights/bd2-down-ab.webp"
         }
        ],
@@ -262,13 +262,13 @@
         {
          "id": "bri-yos-wellg-bz",
          "label": "Brass",
-         "price": 587,
+         "price": 499,
          "photo": "assets/lights/bd2-wellg-ab.webp"
         },
         {
          "id": "bri-yos-wellg-bk",
          "label": "Black",
-         "price": 587,
+         "price": 499,
          "photo": "assets/lights/bd2-wellg-bk.webp"
         }
        ],

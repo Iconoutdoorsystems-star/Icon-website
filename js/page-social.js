@@ -10,14 +10,18 @@
      { file: 'assets/video/social/1.mp4' } a video file uploaded to the site
    YouTube and uploaded files play muted on a loop. Instagram and Facebook
    show their own player (tap to play); those sites don't allow auto-looping.
-   The newest YouTube video (and Instagram reel, once connected) is added
-   automatically in front of these, from /api/latest-videos.
+   Video files are used instead of YouTube players because players load slowly.
+   To add a new video: compress it to assets/video/social/N.mp4 (plus N.jpg as the
+   first frame) and list it below, newest first.
    With nothing to show, the page shows "Videos coming soon". */
 (function () {
+  // Videos play from files on this site so the page loads fast. Tapping one opens
+  // the YouTube channel.
+  const CHANNEL = 'https://www.youtube.com/@merakilandscapes';
   const VIDEOS = [
-    { youtube: 'V_1jay2OA60', start: 11 }, // starts at the fire water feature
-    { youtube: 'oxFviPHb0P4' },
-    { youtube: '8R6JjmiXfl8' }, // newest upload on the channel (Dec 2026)
+    { file: 'assets/video/social/1.mp4', poster: 'assets/video/social/1.jpg' }, // lit stone water feature
+    { file: 'assets/video/social/2.mp4', poster: 'assets/video/social/2.jpg' }, // who you hire
+    { file: 'assets/video/social/3.mp4', poster: 'assets/video/social/3.jpg' }, // landscape design vision
   ];
 
   // ---- scrolling banner ----
@@ -79,6 +83,7 @@
     } else if (v.file && /^assets\/video\/[\w\/.-]+\.mp4$/.test(v.file)) {
       f = document.createElement('video');
       f.src = v.file;
+      if (v.poster && /^assets\/video\/[\w\/.-]+\.jpg$/.test(v.poster)) f.poster = v.poster;
       f.muted = true; f.loop = true; f.autoplay = true; f.playsInline = true;
       f.setAttribute('muted', ''); f.setAttribute('playsinline', '');
       f.preload = 'metadata';
@@ -87,6 +92,13 @@
     }
     if (f.tagName === 'IFRAME') { f.title = 'Icon video ' + (i + 1); f.loading = 'lazy'; }
     c.appendChild(f);
+    if (f.tagName === 'VIDEO') {
+      const a = document.createElement('a');
+      a.className = 'reel-link'; a.href = CHANNEL; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Watch more on our YouTube channel');
+      const tag = document.createElement('span'); tag.className = 'reel-tag'; tag.textContent = 'Watch on YouTube';
+      a.appendChild(tag); c.appendChild(a);
+    }
     return c;
   }
 
@@ -103,13 +115,4 @@
   }
 
   render(VIDEOS);
-  fetch('/api/latest-videos')
-    .then((r) => (r.ok ? r.json() : {}))
-    .then((auto) => {
-      const fresh = [];
-      if (auto && auto.instagram) fresh.push({ instagram: auto.instagram });
-      if (auto && auto.youtube) fresh.push({ youtube: auto.youtube });
-      if (fresh.length) render(fresh.concat(VIDEOS));
-    })
-    .catch(() => {});
 })();
