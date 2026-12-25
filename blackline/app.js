@@ -33,7 +33,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let n=0;setInterval((
 
 // Muted, looping YouTube players once a card scrolls into view. The private claude.ai
 // preview blocks YouTube players, so there the moving stills above stay instead.
-const preview=!!window.claude||/claude/.test(location.hostname)||location.protocol==='file:';
+const preview=!!window.claude||/(claude|claudeusercontent|anthropic)\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 if(!preview){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
  const id=e.target.dataset.id,f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture';f.tabIndex=-1;f.title='Car film';f.referrerPolicy='strict-origin-when-cross-origin';
  f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0`;
