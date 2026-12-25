@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blackline Detailing</title>
+<meta name="claude:search" content="A one-page website mockup for an auto detailing business in blue, black and white. It shows a video game car hero, eight detailing packages with photos, a row of cinematic car edit videos that open on YouTube, and a sample quote form that sends nothing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070b;--panel:#0e131b;--blue:#1f7bff;--deep:#0a55d6;--white:#fff;--muted:#a9b4c4;--line:rgba(255,255,255,.14);--font:'Montserrat',-apple-system,'Segoe UI',sans-serif;--wide:'Archivo','Montserrat',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h2{font-weight:300;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;text-wrap:balance}
+h3{font-weight:600;font-size:1.25rem;line-height:1.25}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* Hero, same layout as the Icon home page */
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:48px 0 64px;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;z-index:-1;pointer-events:none;width:min(520px,60vw);aspect-ratio:600/240;background:url(/blackline/img/waves.svg) no-repeat center/contain;opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35% 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35% 80%,transparent)}
+.hero::before{top:40px;right:-40px}
+.hero::after{bottom:0;left:-60px;transform:scaleX(-1) rotate(180deg);opacity:.45}
+.topo{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 100%,rgba(31,123,255,.2),transparent 60%),url(/blackline/img/topo.svg) center/cover}
+.logo{display:flex;align-items:center;gap:.26em;justify-content:center;font-size:clamp(2.2rem,6.6vw,5rem);line-height:1}
+.logo i{display:flex;gap:.09em;height:1.18em;transform:skewX(-18deg)}
+.logo i b{width:.13em;background:var(--blue)}
+.logo i b:first-child{background:var(--white)}
+.logo span{display:block}
+.logo strong{display:block;font-family:var(--wide);font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:.86}
+.logo small{display:flex;justify-content:space-between;font:800 .34em/1 var(--wide);font-stretch:125%;margin-top:.5em}
+.logo small em{font-style:normal}
+.rule{width:min(560px,70vw);height:2px;margin:30px auto 24px;background:linear-gradient(90deg,transparent,var(--blue),transparent);box-shadow:0 0 12px var(--blue)}
+.ask{text-align:center;font-size:clamp(1rem,2vw,1.35rem);letter-spacing:.5em;padding-left:.5em;margin-bottom:36px;text-transform:uppercase}
+.game{position:relative;display:block;width:min(820px,calc(100% - 150px));aspect-ratio:2.35;margin:0 auto;border-radius:18px;overflow:hidden;transform:skewX(-12deg);border:2px solid var(--blue);box-shadow:0 0 26px -2px var(--blue);transition:transform .25s,box-shadow .25s}
+.game .pic{position:absolute;inset:-4px -60px;transform:skewX(12deg);background:linear-gradient(0deg,rgba(5,7,11,.92) 6%,transparent 48%),url(/blackline/img/hero.jpg) 50% 62%/cover}
+.game .txt{position:absolute;inset:auto 0 22px;transform:skewX(12deg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 9% 0 10%}
+.game strong{font-weight:500;font-size:1.1rem;letter-spacing:.3em;text-transform:uppercase}
+svg.ar{width:26px;height:26px;flex:none;transition:transform .2s}
+a:hover>svg.ar,a:hover>.txt svg.ar{transform:translateX(5px)}
+.game:hover{transform:skewX(-12deg) translateY(-4px);box-shadow:0 0 44px 0 var(--blue)}
+.acts{display:flex;justify-content:center;gap:28px;width:100%;max-width:1060px;margin:40px auto 0;padding:0 40px}
+.wide{flex:0 1 480px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 28px;border-radius:8px;border:2px solid #fff;background:rgba(5,7,11,.7);font-weight:500;font-size:.92rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 0 16px -2px rgba(255,255,255,.6);transition:transform .2s,box-shadow .2s}
+.wide:hover{transform:translateY(-3px);box-shadow:0 0 28px 0 rgba(255,255,255,.75)}
+.pill{align-self:center;display:inline-flex;align-items:center;gap:16px;margin:32px auto 0;padding:10px 24px 10px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(5,7,11,.6);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.pill:hover{border-color:#fff}
+.ics{display:inline-flex;gap:8px}
+.ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;color:#05070b}
+.ic:nth-child(2n){background:var(--blue);color:#fff}
+.ic svg{width:58%;height:58%}
+
+section{scroll-margin-top:0}
+.band{padding:clamp(72px,9vw,120px) 0}
+.head{max-width:680px;margin-bottom:44px}
+.head p{margin-top:16px;font-size:1.06rem}
+
+/* Packages */
+#packages{background:#fff;color:#0a0e15}
+#packages .head p{color:#465163}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.pk{grid-column:span 2;display:flex;flex-direction:column;background:#0a0e15;color:#fff;border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+.pk.big{grid-column:span 3}
+.pk.on{box-shadow:0 0 0 4px var(--blue)}
+.pk .ph{overflow:hidden;aspect-ratio:16/10}
+.pk.big .ph{aspect-ratio:16/8.6}
+.pk img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pk:hover img{transform:scale(1.04)}
+.pk .bd{display:flex;flex-direction:column;flex:1;padding:24px 24px 22px}
+.pk.big h3{font-size:1.6rem}
+.pk p{margin:10px 0 22px;color:#c3ccd9;font-size:.98rem}
+button,.btn{font:600 .95rem/1.2 var(--font);min-height:48px;padding:12px 22px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.add{margin-top:auto;align-self:flex-start;background:var(--deep);color:#fff}
+.add:hover{background:var(--blue)}
+.on .add{background:#fff;color:#0a0e15}
+
+/* Studio strip */
+.studio{position:relative;min-height:min(78svh,640px);display:flex;align-items:flex-end;background:linear-gradient(0deg,rgba(5,7,11,.97) 12%,rgba(5,7,11,.82) 34%,rgba(5,7,11,.1) 75%),url(/blackline/img/studio.jpg) 50% 45%/cover}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-top:200px;padding-bottom:52px}
+.steps h3{font-size:1.4rem;margin-bottom:8px}
+.steps p{color:#d6dde8}
+
+/* Videos */
+#videos .head{margin-inline:auto;text-align:center}
+#videos .head p{color:var(--muted)}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vid{display:block;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.vid:hover{border-color:var(--blue);transform:translateY(-3px)}
+.vid.big{grid-column:1/-1;display:grid;grid-template-columns:2.1fr 1fr}
+.scr{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;animation:pan 9s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.03)}to{transform:scale(1.16) translateX(-2.5%)}}
+.scr img.s{opacity:1}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}.live .play{display:none}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+.play svg{width:26px;height:26px;margin-left:4px}
+.vid:not(.big) .play{width:48px;height:48px;margin:-24px}
+.cap{padding:16px 18px 20px}
+.cap h3{font-size:1.02rem}
+.cap p{color:var(--muted);font-size:.88rem;margin-top:4px}
+.big .cap{align-self:end;padding:32px}
+.big .cap h3{font-size:1.7rem;font-weight:500}
+.big .cap p{font-size:1rem;margin-top:8px}
+
+/* Credentials */
+#credentials{background:var(--deep)}
+.cred{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.cred ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.4)}
+.cred li{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.cred li p{margin-top:4px}
+.rev{margin-top:20px;font-size:1.06rem}
+
+/* Quote */
+#quote{background:#fff;color:#0a0e15}
+.q{display:grid;grid-template-columns:1fr 1.2fr;gap:64px}
+.q .head{margin:0}
+.q .head p{color:#465163}
+.pick{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pick li{background:#0a0e15;color:#fff;border-radius:8px;padding:9px 14px;font-weight:500;font-size:.92rem}
+.pick .none{background:#e8eef8;color:#0a0e15}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:7px}
+.full{grid-column:1/-1}
+input,textarea{font:400 16px/1.4 var(--font);width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #8b97a8;border-radius:8px;background:#fff;color:#0a0e15}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid rgba(31,123,255,.35);border-color:var(--deep)}
+.send{background:var(--deep);color:#fff;min-height:54px}
+.send:hover{background:#0a0e15}
+.done{grid-column:1/-1;font-weight:600;color:var(--deep);min-height:1.6em}
+
+footer{padding:48px 24px 44px;text-align:center}
+footer .logo{font-size:1.8rem;margin-bottom:26px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
+footer nav a{padding:10px 0;color:#d6dde8}
+footer nav a:hover{color:#fff;text-decoration:underline}
+footer p{margin-top:18px;color:var(--muted);font-size:.88rem}
+
+@media(max-width:1000px){.pk,.pk.big{grid-column:span 3}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.cred,.q{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:860px){.game{width:min(460px,calc(100% - 48px));aspect-ratio:16/10;transform:none}.game:hover{transform:translateY(-3px)}.game .pic,.game .txt{transform:none}.game .pic{inset:0}.game .txt{padding:0 20px;bottom:18px}.game strong{font-size:.92rem;letter-spacing:.16em}.acts{flex-direction:column;align-items:stretch;max-width:508px;padding:0 24px;gap:16px;margin-top:24px}.wide{flex:none;padding:16px 20px;letter-spacing:.12em;font-size:.82rem}.ask{letter-spacing:.26em;padding-left:.26em;margin-bottom:26px}.vid.big{grid-template-columns:minmax(0,1fr)}.big .cap{padding:20px}.big .cap h3{font-size:1.3rem}.steps{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:320px}.studio{background:linear-gradient(0deg,#05070b 46%,rgba(5,7,11,.1) 72%),url(/blackline/img/studio.jpg) 50% 0/auto 420px no-repeat,#05070b}}
+@media(max-width:600px){.grid{gap:18px}.pk,.pk.big{grid-column:1/-1}.vids{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.pill{gap:12px;letter-spacing:.12em;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol></svg>
+
+<main>
+<section class="hero" id="top">
+  <div class="topo" aria-hidden="true"></div>
+  <h1 class="sr">Blackline Detailing</h1>
+  <div class="logo" aria-hidden="true"><i><b></b><b></b></i><span><strong>BLACKLINE</strong><small></small></span></div>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="ask">Purchase packages below</p>
+  <a class="game" href="#packages"><span class="pic"></span><span class="txt"><strong>Auto detailing packages</strong><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></a>
+  <div class="acts">
+    <a class="wide" href="#quote"><span>Talk to our tech on call</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+    <a class="wide" href="#credentials"><span>Credentials &amp; reviews</span><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+  </div>
+  <a class="pill" href="#videos"><span class="ics" aria-hidden="true">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg></span>
+    <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></span>
+    <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5 5h14a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm5 4v6l5-3z"/></svg></span>
+  </span>Follow us on social</a>
+</section>
+
+<section class="band" id="packages"><div class="wrap">
+  <div class="head"><h2>Auto detailing packages</h2><p>Choose one service or combine several. Each is quoted for your vehicle's size and condition before any work begins.</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="studio" aria-label="How it works"><div class="wrap steps">
+  <div><h3>Choose your packages</h3><p>Add the services you want. They carry over to your quote request.</p></div>
+  <div><h3>Approve your quote</h3><p>We review the vehicle and confirm the price and time in writing.</p></div>
+  <div><h3>Pick up a finished car</h3><p>We walk around it with you, and you sign off on the result.</p></div>
+</div></section>
+
+<section class="band" id="videos"><div class="wrap">
+  <div class="head"><h2>Follow the work</h2><p>Tap a video to watch the full film on YouTube.</p></div>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<section class="band" id="credentials"><div class="wrap cred">
+  <div><h2>Why Blackline is right for you</h2><p class="rev">Customer reviews coming soon.</p></div>
+  <ul>
+    <li><h3>One detailer, start to finish</h3><p>The person who inspects your car is the person who works on it.</p></li>
+    <li><h3>Safe on your finish</h3><p>Clean mitts, soft towels and products matched to your paint, trim and leather.</p></li>
+    <li><h3>No surprise charges</h3><p>If something needs extra work, we ask before we do it.</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="quote"><div class="wrap q">
+  <div class="head"><h2>Request your quote</h2><p>Tell us about the vehicle and we will reply with a price and the next open day.</p><ul class="pick" id="pick" aria-live="polite"></ul></div>
+  <form id="form">
+    <label>Name<input id="name" autocomplete="name" required></label>
+    <label>Phone<input id="phone" type="tel" autocomplete="tel" required></label>
+    <label class="full">Year, make and model<input id="vehicle" placeholder="2024 BMW M4" required></label>
+    <label class="full">Anything we should know?<textarea id="notes"></textarea></label>
+    <button class="send full" type="submit">Request quote</button>
+    <p class="done" id="done" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="logo" aria-hidden="true"><i><b></b><b></b></i><span><strong>BLACKLINE</strong><small></small></span></div>
+  <nav aria-label="Footer"><a href="#packages">Packages</a><a href="#videos">Videos</a><a href="#credentials">Credentials</a><a href="#quote">Request a quote</a><a href="#top">Back to top</a></nav>
+  <p>Practice design. Blackline is a made-up business, and the photos and videos belong to their owners.</p>
+</footer>
+
+<script src="/blackline/app.js"></script>
+</body>
+</html>
